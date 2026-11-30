@@ -148,6 +148,14 @@
 /* ── COMPARE SECTION ── */
 .compare-section { padding: 3.5rem 6% 2rem; }
 .compare-inner { max-width: 1280px; margin: 0 auto; }
+/* Narrower side margins on smaller desktop screens so the 9-column table fits without scrolling */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .compare-section { padding-left: 3%; padding-right: 3%; }
+  .compare-section thead th, .compare-section td { padding-left: 0.55rem; padding-right: 0.55rem; }
+  .compare-section .lender-cell { min-width: 130px; gap: 0.5rem; }
+  .compare-section td.bc-notes { min-width: 125px; }
+  .compare-section td[data-label="Balance transfer"] { min-width: 150px; }
+}
 .section-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1a6e42; margin-bottom: 0.5rem; }
 .section-title { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: #0d1b2a; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
 .section-sub { font-size: 0.9rem; color: #4a5568; margin-bottom: 1.25rem; line-height: 1.65; }
@@ -169,13 +177,13 @@
 /* ── TABLE ── */
 .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #eef0f3; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
 
-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 1060px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 
 thead th {
-  background: #f8fafc; padding: 0.85rem 1rem; text-align: left;
+  background: #f8fafc; padding: 0.85rem 0.75rem; text-align: left;
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
   text-transform: uppercase; color: #a0aec0; border-bottom: 1px solid #eef0f3;
-  white-space: nowrap;
+  line-height: 1.35; vertical-align: bottom;
 }
 thead th:first-child { padding-left: 1.5rem; }
 thead th:last-child { padding-right: 1.5rem; }
@@ -185,7 +193,7 @@ tbody tr { border-bottom: 1px solid #f0f4f8; transition: background 0.12s; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: #fafcff !important; }
 
-td { padding: 1rem 1rem; vertical-align: middle; }
+td { padding: 1rem 0.75rem; vertical-align: middle; }
 td:first-child { padding-left: 1.5rem; }
 td:last-child { padding-right: 1.5rem; }
 
@@ -194,7 +202,7 @@ td:last-child { padding-right: 1.5rem; }
 .rank.top { color: #1a6e42; font-size: 0.85rem; }
 
 /* lender cell */
-.lender-cell { display: flex; align-items: center; gap: 0.75rem; min-width: 180px; }
+.lender-cell { display: flex; align-items: center; gap: 0.75rem; min-width: 150px; }
 .l-icon {
   width: 36px; height: 36px; border-radius: 9px; background: #fff;
   object-fit: contain; padding: 4px; box-sizing: border-box; flex-shrink: 0;
@@ -210,7 +218,7 @@ td:last-child { padding-right: 1.5rem; }
 
 /* cost cells */
 .cell-mono { font-weight: 600; color: #0d1b2a; white-space: nowrap; }
-.cell-sub  { font-weight: 400; color: #718096; white-space: nowrap; }
+.cell-sub  { font-weight: 400; color: #718096; }
 
 /* badges */
 .badges { display: flex; flex-direction: column; gap: 4px; }
