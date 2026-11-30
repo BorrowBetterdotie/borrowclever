@@ -34,6 +34,10 @@ const loansMeta = readMeta('loans.json');
 const cardsMeta = readMeta('cards.json');
 const savingsMeta = readMeta('savings.json');
 
+// A folder's index.html is listed by its folder URL (/guides/), matching the
+// page's canonical tag.
+const pagePath = (file) => (file === 'index.html' ? '' : file);
+
 function buildSitemap() {
   const buildDate = today();
   const pages = [
@@ -55,7 +59,7 @@ function buildSitemap() {
     for (const file of fs.readdirSync(guidesDir).sort()) {
       if (!file.endsWith('.html')) continue;
       if (isNoindex(path.join(guidesDir, file))) continue;
-      pages.push({ loc: `/guides/${file}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.7' });
+      pages.push({ loc: `/guides/${pagePath(file)}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.7' });
     }
   }
 
@@ -65,7 +69,7 @@ function buildSitemap() {
     for (const file of fs.readdirSync(examplesDir).sort()) {
       if (!file.endsWith('.html')) continue;
       if (isNoindex(path.join(examplesDir, file))) continue;
-      pages.push({ loc: `/examples/${file}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.7' });
+      pages.push({ loc: `/examples/${pagePath(file)}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.7' });
     }
   }
 
@@ -75,7 +79,7 @@ function buildSitemap() {
     for (const file of fs.readdirSync(newsDir).sort()) {
       if (!file.endsWith('.html')) continue;
       if (isNoindex(path.join(newsDir, file))) continue;
-      pages.push({ loc: `/news/${file}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.6' });
+      pages.push({ loc: `/news/${pagePath(file)}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.6' });
     }
   }
 
