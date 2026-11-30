@@ -27,7 +27,7 @@ function formatDate(dateIso) {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-function renderCard({ dateIso, title, slug, metaDescription, tags = [] }) {
+export function renderCard({ dateIso, title, slug, metaDescription, tags = [] }) {
   const href = `/news/${dateIso}-${slug}.html`;
   const tagList = tags.length
     ? `\n      <span class="news-card-tags">${tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('')}</span>`
