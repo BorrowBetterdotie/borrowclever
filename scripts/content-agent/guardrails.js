@@ -11,7 +11,7 @@
  * a bad figure through silently, which is the trade-off this stage wants.
  */
 
-const RATE_PATTERN = /\d+(\.\d+)?\s*%/;
+export const RATE_PATTERN = /\d+(\.\d+)?\s*%/;
 const FORBIDDEN_MARKUP = /<\s*(script|iframe|style|object|embed|link|meta)\b|\son\w+\s*=|javascript:/i;
 
 export function checkGuardrails(bodyHtml) {
