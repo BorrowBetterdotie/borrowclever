@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { insertNewsCard } from './update-news-index.js';
+import fs from 'node:fs';
 
 const FIXTURE = `<script type="application/ld+json">
 [
@@ -91,4 +92,13 @@ test('insertNewsCard throws if the news-list marker is missing', () => {
       metaDescription: 'desc',
     });
   }, /Could not find/);
+});
+
+test('news/index.html links every published article', () => {
+  const repoRoot = new URL('../../', import.meta.url);
+  const newsDir = new URL('news/', repoRoot);
+  const index = fs.readFileSync(new URL('index.html', newsDir), 'utf8');
+  const articles = fs.readdirSync(newsDir).filter((f) => /^\d{4}-\d{2}-\d{2}-.+\.html$/.test(f));
+  const missing = articles.filter((f) => !index.includes(`href="/news/${f}"`));
+  assert.deepEqual(missing, [], `articles not linked from news/index.html: ${missing.join(', ')}`);
 });
