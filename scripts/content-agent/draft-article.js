@@ -6,7 +6,9 @@
  * fetch-news.js earlier in the same CI job), asks the Claude API to draft
  * one weekly roundup article synthesizing the relevant items, and writes a
  * publish-ready HTML page to news/. Writes nothing if there's nothing
- * relevant to draft, or if the draft fails the guardrail check.
+ * relevant to draft. A draft that fails validation or the guardrail check is
+ * sent back to Claude to fix (see draft-loop.js); the job fails only if it
+ * still fails after the last attempt.
  *
  * Usage:
  *   node draft-article.js              (calls the real Claude API — needs ANTHROPIC_API_KEY)
@@ -19,7 +21,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import Anthropic from '@anthropic-ai/sdk';
-import { checkGuardrails } from './guardrails.js';
+import { draftWithRetries, validateDraft, DraftRejectedError } from './draft-loop.js';
 import { articleFilePath, renderArticle } from './article-template.js';
 import { updateNewsIndex } from './update-news-index.js';
 
@@ -82,26 +84,17 @@ function dryRunDraft() {
 
 async function draftFromClaude(items) {
   const anthropic = new Anthropic(); // reads ANTHROPIC_API_KEY from env
-  const message = await anthropic.messages.create({
+  const createMessage = (messages) => anthropic.messages.create({
     model: 'claude-sonnet-5',
-    // A 400-700 word roundup as HTML inside a tool call runs close to 2,048
-    // tokens; that limit truncated the 19 and 26 Oct 2026 runs.
-    max_tokens: 4096,
+    // A 400-700 word article plus HTML markup and the tool-call JSON
+    // overflowed 2048 tokens on some weeks; leave plenty of headroom.
+    max_tokens: 8192,
     system: SYSTEM_PROMPT,
     tools: [DRAFT_TOOL],
     tool_choice: { type: 'tool', name: 'submit_draft' },
-    messages: [{ role: 'user', content: JSON.stringify(items, null, 2) }],
+    messages,
   });
-
-  if (message.stop_reason === 'max_tokens') {
-    throw new Error('Claude response hit max_tokens — draft is truncated.');
-  }
-
-  const toolUse = message.content.find((block) => block.type === 'tool_use');
-  if (!toolUse) {
-    throw new Error('Claude response did not include a submit_draft tool call.');
-  }
-  return toolUse.input;
+  return draftWithRetries(createMessage, JSON.stringify(items, null, 2), { maxAttempts: 3 });
 }
 
 async function main() {
@@ -111,25 +104,21 @@ async function main() {
     return;
   }
 
-  const draft = isDryRun() ? dryRunDraft() : await draftFromClaude(items);
-
-  for (const field of ['title', 'slug', 'metaDescription', 'bodyHtml']) {
-    if (!draft[field] || typeof draft[field] !== 'string') {
-      throw new Error(`Draft is missing required field: ${field}`);
+  let draft;
+  try {
+    draft = isDryRun() ? dryRunDraft() : await draftFromClaude(items);
+  } catch (err) {
+    if (err instanceof DraftRejectedError) {
+      console.error(err.message);
+      process.exit(1);
     }
-  }
-  if (!Array.isArray(draft.tags) || draft.tags.length === 0 || !draft.tags.every((t) => typeof t === 'string' && t)) {
-    throw new Error('Draft is missing required field: tags (non-empty array of strings)');
+    throw err;
   }
 
-  const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-  if (!SLUG_PATTERN.test(draft.slug)) {
-    throw new Error(`Draft slug is not valid kebab-case: "${draft.slug}"`);
-  }
-
-  const guardrailResult = checkGuardrails(draft.bodyHtml);
-  if (!guardrailResult.ok) {
-    console.error(`Draft rejected: ${guardrailResult.reason}`);
+  // Re-check here too, so the dry-run draft goes through the same gate.
+  const problem = validateDraft(draft);
+  if (problem) {
+    console.error(`Draft rejected: ${problem}`);
     process.exit(1);
   }
 
