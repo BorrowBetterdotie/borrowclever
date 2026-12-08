@@ -65,15 +65,14 @@
 <style>
 /* ── PAGE HEADER OVERRIDES (narrower layout) ── */
 .page-header { padding: 4rem 6%; }
-.page-header-inner { max-width: 860px; }
+.page-header-inner { max-width: none; margin: 0; } /* align with the full-width news list */
 .page-header h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 0.75rem; }
-.page-header-sub { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 0; }
+.page-header-sub { max-width: 640px; font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 0; }
 .eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4ade80; margin-bottom: 1rem; }
 
 /* ── NEWS LIST ── */
+/* Full width: the list spans the page, inset by the same 6% as the header. */
 .content {
-  max-width: 860px;
-  margin: 0 auto;
   padding: 4rem 6%;
 }
 
