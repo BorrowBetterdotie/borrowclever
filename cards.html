@@ -14,7 +14,12 @@
 <meta property="og:url" content="https://borrowclever.ie/cards.html">
 <meta property="og:title" content="Credit Card Comparison Ireland 2026 | BorrowClever">
 <meta property="og:description" content="Compare Irish credit cards by representative APR with balance-transfer intro offers. Banks and fintechs, ranked independently. Verified fortnightly.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://borrowclever.ie/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BorrowClever — Compare Irish loans by what they really cost">
+<meta name="twitter:image" content="https://borrowclever.ie/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Credit Card Comparison Ireland 2026 | BorrowClever">
 <meta name="twitter:description" content="Compare Irish credit cards by representative APR with balance-transfer intro offers. Banks and fintechs, ranked independently. Verified fortnightly.">
 <!-- JSONLD_START -->
@@ -24,7 +29,6 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "BorrowClever",
-    "legalName": "BorrowClever Ireland Limited",
     "url": "https://borrowclever.ie",
     "logo": "https://borrowclever.ie/logo.svg",
     "description": "Ireland's independent personal loan and credit card comparison service. Rates verified fortnightly from lender websites and CCPC.ie."
@@ -35,7 +39,7 @@
     "url": "https://borrowclever.ie/cards.html",
     "name": "Credit Card Comparison Ireland 2026 | BorrowClever",
     "description": "Compare Irish credit cards by representative APR with balance-transfer intro offers. Banks and fintechs, ranked independently. Verified fortnightly.",
-    "dateModified": "2026-10-15",
+    "dateModified": "2026-12-02",
     "inLanguage": "en-IE",
     "isPartOf": {
       "@type": "WebSite",
@@ -121,7 +125,7 @@
     "name": "Irish Credit Card Rates 2026",
     "description": "Representative APRs and balance-transfer offers for all Irish credit cards, ranked by total cost of credit. Verified fortnightly from CCPC.ie and issuer websites.",
     "url": "https://borrowclever.ie/cards.html",
-    "dateModified": "2026-10-15",
+    "dateModified": "2026-12-02",
     "creator": {
       "@type": "Organization",
       "name": "BorrowClever",
@@ -148,6 +152,14 @@
 /* ── COMPARE SECTION ── */
 .compare-section { padding: 3.5rem 6% 2rem; }
 .compare-inner { max-width: 1280px; margin: 0 auto; }
+/* Narrower side margins on smaller desktop screens so the 9-column table fits without scrolling */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .compare-section { padding-left: 3%; padding-right: 3%; }
+  .compare-section thead th, .compare-section td { padding-left: 0.55rem; padding-right: 0.55rem; }
+  .compare-section .lender-cell { min-width: 130px; gap: 0.5rem; }
+  .compare-section td.bc-notes { min-width: 125px; }
+  .compare-section td[data-label="Balance transfer"] { min-width: 150px; }
+}
 .section-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1a6e42; margin-bottom: 0.5rem; }
 .section-title { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: #0d1b2a; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
 .section-sub { font-size: 0.9rem; color: #4a5568; margin-bottom: 1.25rem; line-height: 1.65; }
@@ -169,13 +181,13 @@
 /* ── TABLE ── */
 .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #eef0f3; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
 
-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 1060px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 
 thead th {
-  background: #f8fafc; padding: 0.85rem 1rem; text-align: left;
+  background: #f8fafc; padding: 0.85rem 0.75rem; text-align: left;
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
   text-transform: uppercase; color: #a0aec0; border-bottom: 1px solid #eef0f3;
-  white-space: nowrap;
+  line-height: 1.35; vertical-align: bottom;
 }
 thead th:first-child { padding-left: 1.5rem; }
 thead th:last-child { padding-right: 1.5rem; }
@@ -185,7 +197,7 @@ tbody tr { border-bottom: 1px solid #f0f4f8; transition: background 0.12s; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: #fafcff !important; }
 
-td { padding: 1rem 1rem; vertical-align: middle; }
+td { padding: 1rem 0.75rem; vertical-align: middle; }
 td:first-child { padding-left: 1.5rem; }
 td:last-child { padding-right: 1.5rem; }
 
@@ -194,7 +206,7 @@ td:last-child { padding-right: 1.5rem; }
 .rank.top { color: #1a6e42; font-size: 0.85rem; }
 
 /* lender cell */
-.lender-cell { display: flex; align-items: center; gap: 0.75rem; min-width: 180px; }
+.lender-cell { display: flex; align-items: center; gap: 0.75rem; min-width: 150px; }
 .l-icon {
   width: 36px; height: 36px; border-radius: 9px; background: #fff;
   object-fit: contain; padding: 4px; box-sizing: border-box; flex-shrink: 0;
@@ -210,7 +222,7 @@ td:last-child { padding-right: 1.5rem; }
 
 /* cost cells */
 .cell-mono { font-weight: 600; color: #0d1b2a; white-space: nowrap; }
-.cell-sub  { font-weight: 400; color: #718096; white-space: nowrap; }
+.cell-sub  { font-weight: 400; color: #718096; }
 
 /* badges */
 .badges { display: flex; flex-direction: column; gap: 4px; }
@@ -376,11 +388,13 @@ tbody tr:hover { background: #1c1c1c !important; }
 <nav>
   <a href="/" class="nav-logo">Borrow<span>Clever</span></a>
   <ul class="nav-links">
-    <li><a href="loans.html">Compare loans</a></li>
-    <li><a href="cards.html" class="active">Compare cards</a></li>
-    <li><a href="savings.html">Compare savings</a></li>
+    <li><a href="/loans.html">Compare loans</a></li>
+    <li><a href="/cards.html" class="active">Compare cards</a></li>
+    <li><a href="/savings.html">Compare savings</a></li>
     <li><a href="/rate-tracker/">Rate tracker</a></li>
     <li><a href="/calculator/">Calculator</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li><a href="/news/">News</a></li>
     <li><a href="/#signup" class="nav-cta">Newsletter</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
@@ -390,11 +404,13 @@ tbody tr:hover { background: #1c1c1c !important; }
 
 <!-- MOBILE NAV DROPDOWN -->
 <div class="mobile-nav" id="mobile-nav">
-  <a href="loans.html">Compare loans</a>
-  <a href="cards.html" class="active">Compare cards</a>
-  <a href="savings.html">Compare savings</a>
+  <a href="/loans.html">Compare loans</a>
+  <a href="/cards.html" class="active">Compare cards</a>
+  <a href="/savings.html">Compare savings</a>
   <a href="/rate-tracker/">Rate tracker</a>
   <a href="/calculator/">Calculator</a>
+  <a href="/guides/">Guides</a>
+  <a href="/news/">News</a>
   <a href="/#signup" class="mobile-cta">Newsletter</a>
 </div>
 <!-- Mobile segmented nav (Loans | Cards | Savings) — ADDED; shown on mobile only -->
@@ -409,7 +425,7 @@ tbody tr:hover { background: #1c1c1c !important; }
   <div class="page-header-inner">
     <div class="eyebrow">Ireland's independent comparison platform</div>
     <h1>Credit cards compared</h1>
-    <p class="page-header-sub">Every Irish credit card ranked by representative APR, with the balance-transfer intro offers other comparison sites bury. Banks and fintechs. Rates verified <!-- LAST_VERIFIED_START -->15 October 2026<!-- LAST_VERIFIED_END -->.</p>
+    <p class="page-header-sub">Every Irish credit card ranked by representative APR, with the balance-transfer intro offers other comparison sites bury. Banks and fintechs. Rates verified <!-- LAST_VERIFIED_START -->2 December 2026<!-- LAST_VERIFIED_END -->.</p>
     <div class="header-stats">
       <div>
         <div class="header-stat-val">13.8%</div>
@@ -434,7 +450,7 @@ tbody tr:hover { background: #1c1c1c !important; }
     <h2 class="section-title">All cards ranked by representative APR</h2>
     <p class="section-sub">Unlike a personal loan, a credit card has no fixed term or balance — so there's no meaningful "total cost of credit" to rank by. Instead, we use the <strong>representative APR</strong>: the standardised metric every Irish lender must publish by law. It assumes a €1,500 balance repaid over 12 months including the €30 government stamp duty. It's the fairest like-for-like comparison across cards. The balance-transfer column is where the real value often hides — check it carefully.</p>
 
-    <div class="verified-badge"><span class="verified-dot"></span>Rates verified <!-- LAST_VERIFIED_START -->15 October 2026<!-- LAST_VERIFIED_END --></div>
+    <div class="verified-badge"><span class="verified-dot"></span>Rates verified <!-- LAST_VERIFIED_START -->2 December 2026<!-- LAST_VERIFIED_END --></div>
 
     <div class="method-box">
       <p>Ranked by <strong>representative APR</strong> — the standardised, legally required metric every Irish card issuer must publish, since cards have no fixed term or balance to calculate a "total cost" from. It already includes the €30 government stamp duty.</p>
@@ -780,7 +796,7 @@ tbody tr:hover { background: #1c1c1c !important; }
       </table>
     </div>
     <p style="font-size:0.76rem;color:#a0aec0;margin-top:0.85rem;">† All Irish credit cards carry a €30 government stamp duty per year, charged by your issuer on behalf of Revenue. This is in addition to any annual card fee shown above.</p>
-    <p style="font-size:0.76rem;color:#a0aec0;margin-top:0.35rem;">All offers verified against issuer websites on <!-- LAST_VERIFIED_START -->15 October 2026<!-- LAST_VERIFIED_END -->.</p>
+    <p style="font-size:0.76rem;color:#a0aec0;margin-top:0.35rem;">All offers verified against issuer websites on <!-- LAST_VERIFIED_START -->2 December 2026<!-- LAST_VERIFIED_END -->.</p>
   </div>
 </div>
 <!-- NOTES -->
@@ -860,18 +876,13 @@ tbody tr:hover { background: #1c1c1c !important; }
         <span class="related-guide-title">Representative APR Explained: How Irish Credit Card Rates Work</span>
         <span class="related-guide-arrow">→</span>
       </a>
-      <a href="/guides/balance-transfer-credit-cards-explained.html" class="related-guide-card">
-        <span class="related-guide-label">Guide</span>
-        <span class="related-guide-title">How Balance Transfer Credit Cards Work in Ireland</span>
-        <span class="related-guide-arrow">→</span>
-      </a>
     </div>
   </div>
 </div>
 
 <!-- DISCLAIMER -->
 <div class="disclaimer">
-  <strong>Rates verified <!-- LAST_VERIFIED_START -->15 October 2026<!-- LAST_VERIFIED_END --></strong> from lender websites and CCPC.ie. Always confirm the current rate and full card terms directly with the provider before applying. Balance-transfer offers and introductory rates are subject to change. Where no balance-transfer offer is shown, the provider does not currently advertise one — confirm directly with the issuer. Rates are subject to change and individual eligibility. This comparison is for informational purposes only and does not constitute financial advice. BorrowClever Ireland Limited accepts no responsibility for errors or changes in lender rates subsequent to publication. © 2026 BorrowClever Ireland Limited.
+  <strong>Rates verified <!-- LAST_VERIFIED_START -->2 December 2026<!-- LAST_VERIFIED_END --></strong> from lender websites and CCPC.ie. Always confirm the current rate and full card terms directly with the provider before applying. Balance-transfer offers and introductory rates are subject to change. Where no balance-transfer offer is shown, the provider does not currently advertise one — confirm directly with the issuer. Rates are subject to change and individual eligibility. This comparison is for informational purposes only and does not constitute financial advice. BorrowClever Ireland Limited accepts no responsibility for errors or changes in lender rates subsequent to publication. © 2026 BorrowClever Ireland Limited.
 </div>
 
 <!-- FOOTER -->
@@ -885,7 +896,7 @@ tbody tr:hover { background: #1c1c1c !important; }
     <a href="api-docs.html">API</a>
     <a href="privacy.html">Privacy Policy</a>
   </div>
-  <div class="footer-note">BorrowClever is an independent financial comparison service. Rates sourced from lender websites and CCPC.ie. Always verify with the lender before applying. This is not financial advice. © 2026 BorrowClever Ireland Limited. Lender logos provided by <a href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logo.dev</a>.</div>
+  <div class="footer-note">BorrowClever is an independent financial comparison service. Rates sourced from lender websites and CCPC.ie. Always verify with the lender before applying. This is not financial advice. © 2026 BorrowClever. Lender logos provided by <a href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logo.dev</a>.</div>
 </footer>
 
 <script>
@@ -934,15 +945,9 @@ mobileNav.querySelectorAll('a').forEach(a => {
 });
 </script>
 
-
-<!-- Cloudflare Web Analytics -->
-<!-- Get your token: Cloudflare dashboard → Analytics & Logs → Web Analytics → "Add a site"
-     (enter borrowclever.ie) → copy the `token` value from the JS snippet Cloudflare generates.
-     Paste it below in place of REPLACE_WITH_CF_WEB_ANALYTICS_TOKEN.
-     No DNS or proxy change needed — the beacon works on DNS-only. -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-  data-cf-beacon='{"token": "REPLACE_WITH_CF_WEB_ANALYTICS_TOKEN"}'></script>
-<!-- End Cloudflare Web Analytics -->
-
+<!-- bc:analytics:start -->
+<!-- Cloudflare Web Analytics — token is set in scripts/lib/site-chrome.mjs -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CF_WEB_ANALYTICS_TOKEN"}'></script>
+<!-- bc:analytics:end -->
 </body>
 </html>

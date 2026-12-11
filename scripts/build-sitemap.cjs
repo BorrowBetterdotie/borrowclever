@@ -7,12 +7,28 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = 'https://borrowclever.ie';
 
 function today() {
   return new Date().toISOString().split('T')[0];
+}
+
+// lastmod must reflect when a page really changed, or search engines learn to
+// ignore it. Use the date of the file's last commit; a file with uncommitted
+// changes (or no history yet) counts as changed today. Needs full git history:
+// the workflows check out with fetch-depth: 0.
+function lastModified(relPath) {
+  const git = (args) =>
+    execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try {
+    if (git(['status', '--porcelain', '--', relPath])) return today();
+    return git(['log', '-1', '--format=%cs', '--', relPath]) || today();
+  } catch {
+    return today();
+  }
 }
 
 // Pages marked noindex (e.g. news roundups) stay out of the sitemap.
@@ -34,19 +50,22 @@ const loansMeta = readMeta('loans.json');
 const cardsMeta = readMeta('cards.json');
 const savingsMeta = readMeta('savings.json');
 
+// A folder's index.html is listed by its folder URL (/guides/), matching the
+// page's canonical tag.
+const pagePath = (file) => (file === 'index.html' ? '' : file);
+
 function buildSitemap() {
-  const buildDate = today();
   const pages = [
-    { loc: '/',             lastmod: buildDate,                    changefreq: 'weekly',  priority: '1.0' },
+    { loc: '/',             lastmod: lastModified('index.html'),                    changefreq: 'weekly',  priority: '1.0' },
     { loc: '/loans.html',   lastmod: loansMeta.last_full_review,   changefreq: 'weekly',  priority: '0.9' },
     { loc: '/cards.html',   lastmod: cardsMeta.last_full_review,   changefreq: 'weekly',  priority: '0.9' },
     { loc: '/savings.html', lastmod: savingsMeta.last_full_review, changefreq: 'weekly',  priority: '0.9' },
-    { loc: '/rate-tracker/', lastmod: buildDate,                   changefreq: 'weekly',  priority: '0.8' },
-    { loc: '/calculator/',   lastmod: buildDate,                   changefreq: 'monthly', priority: '0.8' },
-    { loc: '/about.html',   lastmod: buildDate,                    changefreq: 'monthly', priority: '0.4' },
-    { loc: '/how-we-make-money.html', lastmod: buildDate,          changefreq: 'monthly', priority: '0.4' },
-    { loc: '/api-docs.html', lastmod: buildDate,                   changefreq: 'monthly', priority: '0.4' },
-    { loc: '/privacy.html', lastmod: buildDate,                    changefreq: 'monthly', priority: '0.2' },
+    { loc: '/rate-tracker/', lastmod: lastModified('rate-tracker/index.html'),                   changefreq: 'weekly',  priority: '0.8' },
+    { loc: '/calculator/',   lastmod: lastModified('calculator/index.html'),                   changefreq: 'monthly', priority: '0.8' },
+    { loc: '/about.html',   lastmod: lastModified('about.html'),                    changefreq: 'monthly', priority: '0.4' },
+    { loc: '/how-we-make-money.html', lastmod: lastModified('how-we-make-money.html'),          changefreq: 'monthly', priority: '0.4' },
+    { loc: '/api-docs.html', lastmod: lastModified('api-docs.html'),                   changefreq: 'monthly', priority: '0.4' },
+    { loc: '/privacy.html', lastmod: lastModified('privacy.html'),                    changefreq: 'monthly', priority: '0.2' },
   ];
 
   // Auto-pick up any guide pages, so new guides don't need a manual sitemap edit.
@@ -55,7 +74,8 @@ function buildSitemap() {
     for (const file of fs.readdirSync(guidesDir).sort()) {
       if (!file.endsWith('.html')) continue;
       if (isNoindex(path.join(guidesDir, file))) continue;
-      pages.push({ loc: `/guides/${file}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.7' });
+      if (isRedirectStub(path.join(guidesDir, file))) continue;
+      pages.push({ loc: `/guides/${pagePath(file)}`, lastmod: lastModified(`guides/${file}`), changefreq: 'monthly', priority: '0.7' });
     }
   }
 
@@ -65,7 +85,8 @@ function buildSitemap() {
     for (const file of fs.readdirSync(examplesDir).sort()) {
       if (!file.endsWith('.html')) continue;
       if (isNoindex(path.join(examplesDir, file))) continue;
-      pages.push({ loc: `/examples/${file}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.7' });
+      if (isRedirectStub(path.join(examplesDir, file))) continue;
+      pages.push({ loc: `/examples/${pagePath(file)}`, lastmod: lastModified(`examples/${file}`), changefreq: 'monthly', priority: '0.7' });
     }
   }
 
@@ -75,7 +96,8 @@ function buildSitemap() {
     for (const file of fs.readdirSync(newsDir).sort()) {
       if (!file.endsWith('.html')) continue;
       if (isNoindex(path.join(newsDir, file))) continue;
-      pages.push({ loc: `/news/${file}`, lastmod: buildDate, changefreq: 'monthly', priority: '0.6' });
+      if (isRedirectStub(path.join(newsDir, file))) continue;
+      pages.push({ loc: `/news/${pagePath(file)}`, lastmod: lastModified(`news/${file}`), changefreq: 'monthly', priority: '0.6' });
     }
   }
 
