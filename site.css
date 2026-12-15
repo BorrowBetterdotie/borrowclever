@@ -20,6 +20,10 @@
 /* ── RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+/* In-page links (#signup, #features …) must land below the sticky nav (68px),
+   plus the sticky Loans/Cards/Savings bar under 900px on pages that have it. */
+html { scroll-padding-top: 84px; }
+@media (max-width: 900px) { html:has(.seg-nav) { scroll-padding-top: 152px; } }
 
 /* ── BODY BASE ── */
 body {
