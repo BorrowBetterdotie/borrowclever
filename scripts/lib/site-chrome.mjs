@@ -15,7 +15,7 @@ export const BASE = "https://borrowclever.ie";
 // Cloudflare dashboard → Analytics & Logs → Web Analytics → borrowclever.ie →
 // copy the `token` value from the JS snippet. Change it here only, then run
 // `npm run build`.
-export const CF_WEB_ANALYTICS_TOKEN = "REPLACE_WITH_CF_WEB_ANALYTICS_TOKEN";
+export const CF_WEB_ANALYTICS_TOKEN = "57e62d1d2aad4fa0bb33ecf1be7bddea";
 
 export const OG_IMAGE = {
   url: `${BASE}/og-image.png`,
