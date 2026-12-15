@@ -65,6 +65,8 @@ const KIND = (p) => (p.startsWith("best/") ? "Best in Ireland" : p.startsWith("g
 
 function titleOf(p) {
   if (LABELS[p]) return LABELS[p];
+  // Lender pages: the H1 ("AIB personal loan, credit card and savings rates") reads better than the long title.
+  if (p.startsWith("lenders/")) return /<h1>([^<]*)<\/h1>/.exec(read(p))[1].trim();
   const m = /<title>([^<]*)<\/title>/.exec(read(p));
   if (!m) throw new Error(`${p}: no <title>`);
   return m[1].replace(/\s*\|\s*BorrowClever\s*$/, "").trim();
@@ -119,7 +121,9 @@ const HUB = [
   ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
   ["Worked examples", listDir("examples")],
+  ["Lenders", ["lenders/index.html", ...listDir("lenders")]],
 ];
+LABELS["lenders/index.html"] ??= "All Irish lenders compared";
 LABELS["api-docs.html"] ??= "Irish loan and card rates API";
 {
   const html = read("index.html");
