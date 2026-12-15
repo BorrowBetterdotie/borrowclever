@@ -1,9 +1,10 @@
 name: Content agent
 
 on:
-  schedule:
-    # Weekly, Monday 07:00 UTC
-    - cron: '0 7 * * 1'
+  # Weekly schedule paused 2026-12-15: the AI news roundups were removed from
+  # the site ahead of an AdSense reapplication. Run manually only.
+  # schedule:
+  #   - cron: '0 7 * * 1'
   workflow_dispatch: {}
 
 permissions:

@@ -40,7 +40,6 @@ const NAV = [
   { key: "rate-tracker", href: "/rate-tracker/", label: "Rate tracker" },
   { key: "calculator", href: "/calculator/", label: "Calculator" },
   { key: "guides", href: "/guides/", label: "Guides" },
-  { key: "news", href: "/news/", label: "News" },
 ];
 
 /** Which nav item to highlight for a root-relative page path like "/guides/foo.html". */
@@ -52,7 +51,6 @@ export function sectionFor(pagePath) {
   if (p.startsWith("/rate-tracker/")) return "rate-tracker";
   if (p.startsWith("/calculator/")) return "calculator";
   if (p.startsWith("/guides/")) return "guides";
-  if (p.startsWith("/news/")) return "news";
   return null;
 }
 

@@ -161,7 +161,7 @@ test('renderArticle includes shared nav, social image, analytics and no company 
     assert.match(html, new RegExp(`<li><a href="${href}">${label}</a></li>`));
     assert.match(html, new RegExp(`\\n  <a href="${href}">${label}</a>`));
   }
-  assert.match(html, /<li><a href="\/news\/" class="active">News<\/a><\/li>/);
+  assert.doesNotMatch(html, /href="\/news\/"/, "News is no longer in the site nav");
   assert.match(html, /<meta property="og:image" content="https:\/\/borrowclever\.ie\/og-image\.png">/);
   assert.match(html, /<meta property="og:image:width" content="1200">/);
   assert.match(html, /<meta property="og:image:height" content="630">/);
