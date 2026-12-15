@@ -12,6 +12,7 @@
 // Run:  node scripts/stamp-verified.mjs [YYYY-MM-DD]   (defaults to today)
 
 import { readFileSync, writeFileSync } from "node:fs";
+import { stampYears } from "./stamp-years.mjs";
 
 const PAGES = ["loans", "cards"];
 
@@ -63,3 +64,8 @@ for (const page of PAGES) {
 }
 
 writeFileSync(file("sitemap.xml"), sitemap);
+
+// The new verification date may start a new year: move the year in the titles
+// of the pages this workflow commits (rate-tracker links to a guide title).
+const yearFiles = stampYears({ files: ["loans.html", "cards.html", "rate-tracker/index.html"], today: dateIso });
+if (yearFiles.length) console.log(`[stamp] title years updated: ${yearFiles.join(", ")}`);
