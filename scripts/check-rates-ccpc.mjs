@@ -20,6 +20,10 @@
 // only detects and reports.
 //
 // Run:  node scripts/check-rates-ccpc.mjs
+//
+// Exit codes: 0 = every row CONFIRMED; 3 = finished, but rows need review or
+// CCPC could not be reached (see the ccpc-check report); anything else = the
+// script itself broke. The fortnightly workflow fails only on "anything else".
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fetchCcpcLoans } from "./lib/ccpc.mjs";
@@ -198,7 +202,7 @@ async function main() {
     }));
     writeReport(date, results, { snapshotFilename, ccpcDown: true, ccpcRunStatus: ccpcResult.runStatus, ccpcDetail: ccpcResult.detail });
     console.log(`CCPC cross-check could not run: ${ccpcResult.runStatus} — ${ccpcResult.detail}`);
-    process.exitCode = 1;
+    process.exitCode = 3; // CCPC outage: reported for review, not a crash
     return;
   }
 
@@ -293,7 +297,7 @@ async function main() {
   console.log(`CCPC cross-check: ${results.length} rows — ` + Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", "));
 
   const needsAttention = results.filter((r) => r.status !== "CONFIRMED").length;
-  if (needsAttention > 0) process.exitCode = 1;
+  if (needsAttention > 0) process.exitCode = 3; // needs review, not a crash
 }
 
 function writeReport(date, results, { snapshotFilename, ccpcDown, ccpcRunStatus, ccpcDetail }) {

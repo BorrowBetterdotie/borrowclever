@@ -25,6 +25,10 @@
 // mismatches" in the CHANGES report.
 //
 // Run:  node scripts/check-rates.mjs
+//
+// Exit codes: 0 = all rows OK; 3 = finished, but rows need review (see the
+// CHANGES report); anything else = the script itself broke. The fortnightly
+// workflow fails only on "anything else".
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fetchCcpcLoans, fetchCcpcCards, ccpcAttr, CCPC_AMOUNT } from "./lib/ccpc.mjs";
@@ -494,7 +498,7 @@ async function main() {
   const changedCount = results.filter((r) => r.status === "CHANGED").length;
   console.log(`Checked ${results.length} products: ${results.length - failCount - changedCount} OK, ${changedCount} changed, ${failCount} need attention. ${mismatches.length} page/data mismatch(es).`);
 
-  if (failCount > 0 || mismatches.length > 0) process.exitCode = 1;
+  if (failCount > 0 || mismatches.length > 0) process.exitCode = 3; // needs review, not a crash
 }
 
 function slugify(s) {
