@@ -825,6 +825,26 @@ h1 { color: #ffffff; }
 .research-card .feat-num { color: #22c55e; }
 .research-card h3 { margin-top: 0.25rem; }
 
+
+/* ── HERO: lowest rates (written by scripts/build-page-analysis.mjs) ── */
+.hero-rates { margin: 1.75rem 0 0; max-width: 520px; }
+.hero-rates-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.6rem; }
+.hero-rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.hero-rate { display: block; text-decoration: none; background: #161616; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.75rem 0.8rem; transition: border-color .15s; }
+.hero-rate:hover { border-color: #22c55e; }
+.hero-rate-kind { display: block; font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.55); }
+.hero-rate-val { display: block; font-size: 1.35rem; font-weight: 800; color: #4ade80; letter-spacing: -0.03em; line-height: 1.2; margin-top: 0.15rem; }
+.hero-rate-val small { font-size: 0.6em; font-weight: 700; letter-spacing: 0; }
+.hero-rate-who { display: block; font-size: 0.7rem; color: rgba(255,255,255,0.7); line-height: 1.35; margin-top: 0.15rem; }
+@media (max-width: 900px) {
+  .hero-left { padding: 1.75rem 5% 2rem; }
+  .hero h1 { margin-bottom: 0.75rem; }
+  .hero-sub { font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem; }
+  .btn-group { flex-direction: row; flex-wrap: wrap; gap: 0.6rem; }
+  .btn-group a { padding: 0.7rem 1.05rem; font-size: 0.9rem; }
+  .hero-rates { margin-top: 1.25rem; }
+  .trust-row { margin-top: 1.25rem; }
+}
 </style>
 </head>
 <body>
@@ -876,6 +896,17 @@ h1 { color: #ffffff; }
       <a href="loans.html" class="btn-primary">Compare loans now</a>
       <a href="cards.html" class="btn-secondary">Compare cards</a>
     </div>
+
+    <!-- bc:hero-rates:start -->
+    <div class="hero-rates">
+      <div class="hero-rates-label">Lowest rates we list · checked fortnightly</div>
+      <div class="hero-rates-grid">
+        <a class="hero-rate" href="/loans.html"><span class="hero-rate-kind">Personal loan</span><span class="hero-rate-val">7.20%<small> APR</small></span><span class="hero-rate-who">PTSB</span></a>
+        <a class="hero-rate" href="/cards.html"><span class="hero-rate-kind">Credit card</span><span class="hero-rate-val">13.8%<small> APR</small></span><span class="hero-rate-who">AIB Click</span></a>
+        <a class="hero-rate" href="/savings.html"><span class="hero-rate-kind">Easy-access savings</span><span class="hero-rate-val">2.8%<small> AER</small></span><span class="hero-rate-who">Trading212</span></a>
+      </div>
+    </div>
+    <!-- bc:hero-rates:end -->
 
     <div class="trust-row">
       <div class="trust-item"><div class="trust-dot"></div> Includes credit unions</div>

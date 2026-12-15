@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "borrowclever-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add rates/ rate-tracker/ data/loans.json data/cards.json loans.html cards.html savings.html sitemap.xml
+          git add rates/ rate-tracker/ data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml
           if git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

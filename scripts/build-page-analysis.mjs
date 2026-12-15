@@ -139,6 +139,27 @@ function withLowestCost(html) {
     .replace(ld, (_, head) => head + JSON.stringify(text));
 }
 
+// ── Homepage hero: the lowest rate we list in each category ─────────────────
+// Standard loans only (the SBCI green loans need an SEAI grant), and savings
+// without an intro or bonus condition, matching the analysis sections.
+function heroRates() {
+  const l = loanFacts(data), c = cardFacts(data), s = savingsFacts(data);
+  const items = [
+    l.best && ["Personal loan", `${esc(l.best.rate)}<small> APR</small>`, esc(l.best.lenderName), "/loans.html"],
+    c.low && ["Credit card", `${pct(c.low.apr)}<small> APR</small>`, `${esc(c.low.lender)} ${esc(c.low.product)}`, "/cards.html"],
+    s.ongoing && ["Easy-access savings", `${pct(s.ongoing.aer)}<small> AER</small>`, esc(s.ongoing.lender), "/savings.html"],
+  ].filter(Boolean);
+  if (!items.length) return "";
+  return `
+    <div class="hero-rates">
+      <div class="hero-rates-label">Lowest rates we list · checked fortnightly</div>
+      <div class="hero-rates-grid">${items.map(([kind, val, who, href]) => `
+        <a class="hero-rate" href="${href}"><span class="hero-rate-kind">${kind}</span><span class="hero-rate-val">${val}</span><span class="hero-rate-who">${who}</span></a>`).join("")}
+      </div>
+    </div>
+    `;
+}
+
 // ── Write ──────────────────────────────────────────────────────────────────
 const MARK = /<!-- bc:analysis:start -->[\s\S]*?<!-- bc:analysis:end -->/;
 let stale = 0;
@@ -153,5 +174,16 @@ for (const [page, build] of [["loans.html", loansSection], ["cards.html", cardsS
     else writeFileSync(new URL(page, root), out);
   }
 }
-console.log(`page analysis: ${stale} of 3 pages ${check ? "out of date" : "updated"}.`);
+{
+  const html = read("index.html");
+  const HERO = /<!-- bc:hero-rates:start -->[\s\S]*?<!-- bc:hero-rates:end -->/;
+  if (!HERO.test(html)) throw new Error("index.html: missing <!-- bc:hero-rates:start/end --> markers");
+  const out = html.replace(HERO, `<!-- bc:hero-rates:start -->${heroRates()}<!-- bc:hero-rates:end -->`);
+  if (out !== html) {
+    stale++;
+    if (check) console.log("hero rates out of date: index.html");
+    else writeFileSync(new URL("index.html", root), out);
+  }
+}
+console.log(`page analysis: ${stale} of 4 pages ${check ? "out of date" : "updated"}.`);
 if (check && stale) process.exit(1);
