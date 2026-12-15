@@ -26,7 +26,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 // YEAR where the 4-digit year sits; `source` is where that year comes from.
 export const TITLES = [
   { source: { data: "loans" }, phrases: ["Personal Loan Comparison Ireland YEAR", "Irish Personal Loan Rates YEAR"] },
-  { source: { data: "cards" }, phrases: ["Credit Card Comparison Ireland YEAR", "Irish Credit Card Rates YEAR"] },
+  { source: { data: "cards" }, phrases: ["Best Credit Cards Ireland YEAR", "Irish Credit Card Rates YEAR"] },
   { source: { data: "savings" }, phrases: ["Savings &(?:amp;)? Deposit Account Comparison Ireland YEAR", "Irish Savings &(?:amp;)? Deposit Account Rates YEAR"] },
   { source: { page: "guides/best-credit-card-balance-transfer-ireland.html" },
     phrases: ["Best Balance Transfer Credit Cards in Ireland \\(YEAR\\)"] },
