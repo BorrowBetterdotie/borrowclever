@@ -1,0 +1,111 @@
+// scripts/build-related-links.mjs
+// Writes the "Related guides" block on the comparison pages and the guides
+// from one map (RELATED below), so every guide gets links from the pages
+// that need it and no guide is left with one inbound link.
+//
+// Two block styles exist and each page keeps its own:
+//   cards: <div class="related-guides-grid"> … <a class="related-guide-card">   (loans, cards, savings)
+//   links: <div class="guide-links"> … <a class="guide-link">                    (guides)
+// Link text is the target page's own <title> (minus " | BorrowClever"), so
+// it follows title changes and stamp-years.mjs's yearly rollover. The money
+// pages and tools use the short labels in LABELS instead.
+//
+// Pages built by their own generators (rate tracker, calculator, worked
+// examples) keep the related links in those generators' templates.
+//
+// Run:  node scripts/build-related-links.mjs [--check]   (part of npm run build)
+
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), "utf8");
+const check = process.argv.includes("--check");
+
+const G = (slug) => `guides/${slug}.html`;
+const E = (slug) => `examples/${slug}.html`;
+const BT = G("best-credit-card-balance-transfer-ireland");
+const BENEFITS = G("credit-card-benefits-ireland");
+const CU = G("credit-union-vs-bank-loan-ireland");
+const DEBT = G("debt-consolidation-loans-ireland");
+const INVEST = G("irish-investment-account-explained");
+const APR = G("representative-apr-explained-ireland");
+const SEAI = G("seai-green-loan-eligibility");
+const TCC = G("total-cost-of-credit-explained");
+const EX10K = E("10000-loan-5-years-bank-vs-credit-union-vs-avant");
+const EXDEBT = E("debt-consolidation-worked-example");
+const EXAPR = E("representative-apr-vs-what-you-pay");
+
+// page → the pages it links to, most relevant first.
+export const RELATED = {
+  "loans.html": [CU, TCC, SEAI, DEBT, EX10K, EXDEBT],
+  "cards.html": [BENEFITS, BT, APR, EXAPR],
+  "savings.html": [INVEST],
+  [BT]: [BENEFITS, APR, DEBT, "cards.html"],
+  [BENEFITS]: [BT, APR, EXAPR, "cards.html"],
+  [CU]: [EX10K, TCC, DEBT, SEAI, "loans.html"],
+  [DEBT]: [EXDEBT, BT, TCC, CU, "calculator/index.html", "loans.html"],
+  [INVEST]: ["savings.html", TCC, CU],
+  [APR]: [EXAPR, TCC, BT, BENEFITS, "cards.html"],
+  [SEAI]: [CU, TCC, EX10K, "loans.html"],
+  [TCC]: [EXAPR, CU, APR, DEBT, "calculator/index.html", "loans.html"],
+};
+
+const LABELS = {
+  "loans.html": "Compare all personal loan rates",
+  "cards.html": "Compare all Irish credit cards",
+  "savings.html": "Compare Irish savings and deposit rates",
+  "calculator/index.html": "Loan repayment and debt consolidation calculator",
+  "rate-tracker/index.html": "Irish rate tracker: every rate change since June 2026",
+};
+
+const KIND = (p) => (p.startsWith("guides/") ? "Guide" : p.startsWith("examples/") ? "Worked example" : p in LABELS && /\.html$/.test(p) && !p.includes("/") ? "Compare" : "Tool");
+
+function titleOf(p) {
+  if (LABELS[p]) return LABELS[p];
+  const m = /<title>([^<]*)<\/title>/.exec(read(p));
+  if (!m) throw new Error(`${p}: no <title>`);
+  return m[1].replace(/\s*\|\s*BorrowClever\s*$/, "").trim();
+}
+const href = (p) => "/" + p.replace(/index\.html$/, "");
+
+const GRID = /(<div class="related-guides-grid">)[\s\S]*?(\n    <\/div>\n  <\/div>\n<\/div>)/;
+const LINKS = /(<div class="guide-links">)[\s\S]*?(\n    <\/div>\n  <\/div>\n<\/div>)/;
+
+const cardsBlock = (targets) => `<!-- RELATED GUIDES -->
+<div class="related-guides">
+  <div class="related-guides-inner">
+    <h2 class="related-guides-heading">Related guides</h2>
+    <div class="related-guides-grid">${targets.map(card).join("")}
+    </div>
+  </div>
+</div>`;
+function card(p) {
+  return `
+      <a href="${href(p)}" class="related-guide-card">
+        <span class="related-guide-label">${KIND(p)}</span>
+        <span class="related-guide-title">${titleOf(p)}</span>
+        <span class="related-guide-arrow">→</span>
+      </a>`;
+}
+const link = (p) => `\n      <a href="${href(p)}" class="guide-link">${titleOf(p)} →</a>`;
+
+let stale = 0;
+for (const [page, targets] of Object.entries(RELATED)) {
+  for (const t of targets) if (!existsSync(new URL(t, root))) throw new Error(`${page}: related link to missing page ${t}`);
+  const html = read(page);
+  let out;
+  if (GRID.test(html)) out = html.replace(GRID, (_, open, close) => open + targets.map(card).join("") + close);
+  else if (LINKS.test(html)) out = html.replace(LINKS, (_, open, close) => open + targets.map(link).join("") + close);
+  else if (page === "savings.html") {
+    // savings.html had no block: add one (shared card styles in site.css) before the disclaimer.
+    if (!html.includes("<!-- DISCLAIMER -->")) throw new Error("savings.html: no <!-- DISCLAIMER --> marker");
+    out = html.replace("<!-- DISCLAIMER -->", `${cardsBlock(targets)}\n\n<!-- DISCLAIMER -->`);
+  } else throw new Error(`${page}: no related-guides block found`);
+  if (out !== html) {
+    stale++;
+    if (check) console.log(`related links out of date: ${page}`);
+    else writeFileSync(new URL(page, root), out);
+  }
+}
+console.log(`related links: ${stale} of ${Object.keys(RELATED).length} pages ${check ? "out of date" : "updated"}.`);
+if (check && stale) process.exit(1);

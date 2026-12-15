@@ -207,6 +207,8 @@ tbody tr.section-row:first-child td { border-top: none; }
 .badge-cheapest    { background: #1a6e42; color: white; }
 .badge-best        { background: #1e40af; color: white; }
 .badge-seai        { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+a.badge            { text-decoration: none; }
+a.badge:hover      { text-decoration: underline; }
 .badge-green-prod  { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 .badge-cu          { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
 
@@ -342,6 +344,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
 .note-icon { background: rgba(34,197,94,0.1); }
 .cross-link { color: rgba(255,255,255,0.5); }
 .cross-link a { color: #22c55e; }
+.note-card p a, .note-text a { color: #22c55e; font-weight: 600; }
 .disclaimer { color: #555; }
 .disclaimer strong { color: #777; }
 @media (max-width: 768px) {
@@ -464,7 +467,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
             <td class="bc-notes">
               <div class="badges">
                 <span class="badge badge-cheapest">Cheapest overall</span>
-                <span class="badge badge-seai">SEAI grant required</span>
+                <a class="badge badge-seai" href="/guides/seai-green-loan-eligibility.html" title="SEAI green loan eligibility: full requirements">SEAI grant required</a>
               </div>
               <div class="note-text" style="margin-top:5px;">75% of loan on qualifying energy works</div>
             </td>
@@ -489,7 +492,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
             <td class="bc-secondary" data-label="Total repayable"><span class="cell-total">€10,936.20</span></td>
             <td class="bc-notes">
               <div class="badges">
-                <span class="badge badge-seai">SEAI grant required</span>
+                <a class="badge badge-seai" href="/guides/seai-green-loan-eligibility.html" title="SEAI green loan eligibility: full requirements">SEAI grant required</a>
               </div>
               <div class="note-text" style="margin-top:5px;">75% of loan on qualifying energy works</div>
             </td>
@@ -514,7 +517,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
             <td class="bc-secondary" data-label="Total repayable"><span class="cell-total">€11,104.15</span></td>
             <td class="bc-notes">
               <div class="badges">
-                <span class="badge badge-seai">SEAI grant required</span>
+                <a class="badge badge-seai" href="/guides/seai-green-loan-eligibility.html" title="SEAI green loan eligibility: full requirements">SEAI grant required</a>
               </div>
               <div class="note-text" style="margin-top:5px;">Tiered rate — €5k–€15k band shown; 2.99% rate (3.00% APR) for €50k–€75k. Rate sourced from CCPC.ie — PTSB's own site blocks automated checks.</div>
             </td>
@@ -755,7 +758,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
             <td class="bc-secondary" data-label="Total repayable"><span class="cell-total">€12,748.20</span></td>
             <td class="bc-notes">
               <div class="badges"><span class="badge badge-cu">Credit Union</span></div>
-              <div class="note-text" style="margin-top:5px;">ILCU survey avg, Jul/Aug 2025. Max legal rate 12.68% APR</div>
+              <div class="note-text" style="margin-top:5px;">ILCU survey avg, Jul/Aug 2025. Max legal rate 12.68% APR. <a href="/guides/credit-union-vs-bank-loan-ireland.html">Credit union vs bank loans</a></div>
             </td>
             <td class="bc-cta">
               <!-- affiliate-swap: change href to tracked URL and set rel="sponsored noopener noreferrer" -->
@@ -783,7 +786,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#1a6e42" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2.5"/></svg>
       </div>
       <h4>Credit union rates</h4>
-      <p>Credit union rates vary significantly by institution, loan amount, and individual member circumstances. The ILCU average is based on a survey of affiliated credit unions conducted in July/August 2025. The maximum legal rate for Irish credit unions is 12.68% APR.</p>
+      <p>Credit union rates vary significantly by institution, loan amount, and individual member circumstances. The ILCU average is based on a survey of affiliated credit unions conducted in July/August 2025. The maximum legal rate for Irish credit unions is 12.68% APR. Our <a href="/guides/credit-union-vs-bank-loan-ireland.html">credit union vs bank loan guide</a> compares the two on the same loan.</p>
     </div>
     <div class="note-card">
       <div class="note-icon">
@@ -816,24 +819,9 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
   <div class="related-guides-inner">
     <h2 class="related-guides-heading">Related guides</h2>
     <div class="related-guides-grid">
-      <a href="/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html" class="related-guide-card">
-        <span class="related-guide-label">Worked example</span>
-        <span class="related-guide-title">€10,000 Over 5 Years: Bank vs Credit Union vs Avant Money</span>
-        <span class="related-guide-arrow">→</span>
-      </a>
-      <a href="/examples/debt-consolidation-worked-example.html" class="related-guide-card">
-        <span class="related-guide-label">Worked example</span>
-        <span class="related-guide-title">Combining Two Debts Into One Loan: Is It Actually Cheaper?</span>
-        <span class="related-guide-arrow">→</span>
-      </a>
       <a href="/guides/credit-union-vs-bank-loan-ireland.html" class="related-guide-card">
         <span class="related-guide-label">Guide</span>
         <span class="related-guide-title">Credit Union vs Bank Loan in Ireland: Which Is Cheaper? (2026)</span>
-        <span class="related-guide-arrow">→</span>
-      </a>
-      <a href="/guides/seai-green-loan-eligibility.html" class="related-guide-card">
-        <span class="related-guide-label">Guide</span>
-        <span class="related-guide-title">SEAI Green Loan Eligibility Ireland 2026: Full Requirements</span>
         <span class="related-guide-arrow">→</span>
       </a>
       <a href="/guides/total-cost-of-credit-explained.html" class="related-guide-card">
@@ -841,9 +829,24 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
         <span class="related-guide-title">Total Cost of Credit Explained: What Borrowing Really Costs</span>
         <span class="related-guide-arrow">→</span>
       </a>
+      <a href="/guides/seai-green-loan-eligibility.html" class="related-guide-card">
+        <span class="related-guide-label">Guide</span>
+        <span class="related-guide-title">SEAI Green Loan Eligibility Ireland 2026: Full Requirements</span>
+        <span class="related-guide-arrow">→</span>
+      </a>
       <a href="/guides/debt-consolidation-loans-ireland.html" class="related-guide-card">
         <span class="related-guide-label">Guide</span>
         <span class="related-guide-title">Debt Consolidation Loans in Ireland: When They Make Sense (2026)</span>
+        <span class="related-guide-arrow">→</span>
+      </a>
+      <a href="/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html" class="related-guide-card">
+        <span class="related-guide-label">Worked example</span>
+        <span class="related-guide-title">€10,000 Loan Over 5 Years: Bank vs Credit Union vs Avant Money</span>
+        <span class="related-guide-arrow">→</span>
+      </a>
+      <a href="/examples/debt-consolidation-worked-example.html" class="related-guide-card">
+        <span class="related-guide-label">Worked example</span>
+        <span class="related-guide-title">Debt Consolidation Worked Example: Two Debts Into One Loan</span>
         <span class="related-guide-arrow">→</span>
       </a>
     </div>
