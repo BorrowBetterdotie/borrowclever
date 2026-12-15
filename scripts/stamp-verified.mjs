@@ -1,8 +1,10 @@
 // scripts/stamp-verified.mjs
-// Moves the "Rates verified" stamp on loans.html and cards.html to the
-// fortnightly check date. Run by the rate-check workflow, whose output lands
+// Moves the "Rates verified" stamp on loans.html, cards.html and savings.html
+// to the fortnightly check date. Run by the rate-check workflow, whose output lands
 // in a PR — merging that PR (after resolving any CHANGED / failed rows) is
 // the human sign-off that the published rates were reviewed on this date.
+// Savings are covered by check-savings-rates.mjs, which runs in the same
+// workflow; its report lists the accounts it can't read, to check by hand.
 //
 // Updates, per page: meta.last_full_review in data/<page>.json, every
 // LAST_VERIFIED marker, the JSON-LD dateModified, and the sitemap lastmod.
@@ -14,7 +16,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { stampYears } from "./stamp-years.mjs";
 
-const PAGES = ["loans", "cards"];
+const PAGES = ["loans", "cards", "savings"];
 
 const dateIso = process.argv[2] ?? new Date().toISOString().slice(0, 10);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
@@ -67,5 +69,5 @@ writeFileSync(file("sitemap.xml"), sitemap);
 
 // The new verification date may start a new year: move the year in the titles
 // of the pages this workflow commits (rate-tracker links to a guide title).
-const yearFiles = stampYears({ files: ["loans.html", "cards.html", "rate-tracker/index.html"], today: dateIso });
+const yearFiles = stampYears({ files: ["loans.html", "cards.html", "savings.html", "rate-tracker/index.html"], today: dateIso });
 if (yearFiles.length) console.log(`[stamp] title years updated: ${yearFiles.join(", ")}`);
