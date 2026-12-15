@@ -9,7 +9,9 @@
 // fuzzy name matching: savings product names overlap too much (AIB lists one
 // "Personal Fixed Term Deposit" in every term band). A product with no entry is
 // one CCPC doesn't list (fintechs, Raisin's marketplace, Prize Bonds, credit
-// unions) and is reported as "check by hand", which doesn't fail the check.
+// unions) and is reported as "check by hand", which doesn't fail the check,
+// unless check-savings-pages.mjs reads it from the provider's own page
+// (savings-sources.csv), in which case it's reported as read there.
 //
 // Never writes to data/savings.json — this script only detects and reports.
 //
@@ -49,11 +51,12 @@ export const CCPC_MATCH = {
 const norm = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 const ratesEqual = (a, b) => a != null && b != null && Math.abs(Number(a) - Number(b)) < 0.005;
 
-export function compareSavings(products, ccpcByQuery) {
+export function compareSavings(products, ccpcByQuery, readFromProviderPage = new Set()) {
   const rows = [];
   for (const p of products) {
     const m = CCPC_MATCH[p.id];
     const base = { id: p.id, lender: p.lender, product: p.product, ours: p.aer };
+    if (!m && readFromProviderPage.has(p.id)) { rows.push({ ...base, status: "PROVIDER_PAGE", detail: "CCPC doesn't list this product: read from the provider's page instead, see rates/savings-pages-<date>.md" }); continue; }
     if (!m) { rows.push({ ...base, status: "NOT_ON_CCPC", detail: "CCPC doesn't list this product: check it on the provider's page" }); continue; }
     const [query, provider, productName] = m;
     const res = ccpcByQuery[query];
@@ -75,11 +78,12 @@ function report(date, rows) {
   const review = rows.filter((r) => ["CHANGED", "MISSING_ON_CCPC", "CCPC_UNAVAILABLE"].includes(r.status));
   let md = `# Savings check — ${date}\n\n`;
   md += `AERs in data/savings.json checked against CCPC's savings comparison tools (lump sums at €${CCPC_SAVINGS_DEPOSIT.toLocaleString("en-IE")}, regular savers at €500 a month).\n\n`;
-  md += `**${by("CONFIRMED").length} confirmed, ${review.length} need review, ${by("NOT_ON_CCPC").length} not on CCPC.**\n\n`;
+  md += `**${by("CONFIRMED").length} confirmed, ${review.length} need review, ${by("NOT_ON_CCPC").length + by("PROVIDER_PAGE").length} not on CCPC (${by("PROVIDER_PAGE").length} of them read from the provider's page).**\n\n`;
   if (by("CHANGED").length) md += `## Rate differs from CCPC\n\nCorrect data/savings.json (and savings.html) or confirm the rate on the provider's own page.\n\n` + table(by("CHANGED"), "Detail");
   if (by("MISSING_ON_CCPC").length) md += `## No longer found on CCPC\n\n` + table(by("MISSING_ON_CCPC"), "Detail");
   if (by("CCPC_UNAVAILABLE").length) md += `## CCPC unavailable\n\n` + table(by("CCPC_UNAVAILABLE"), "Detail");
   if (by("NOT_ON_CCPC").length) md += `## Not on CCPC: check by hand\n\n` + table(by("NOT_ON_CCPC"), "Note");
+  if (by("PROVIDER_PAGE").length) md += `## Not on CCPC: read from the provider's page\n\n` + table(by("PROVIDER_PAGE"), "Note");
   if (by("CONFIRMED").length) md += `## Confirmed\n\n` + table(by("CONFIRMED"), "Note");
   return { md, review: review.length };
 }
@@ -92,7 +96,10 @@ async function main() {
   for (const q of needed) ccpcByQuery[q] = await fetchCcpcSavings(q);
   const stale = Object.keys(CCPC_MATCH).filter((id) => !savings.some((p) => p.id === id));
   if (stale.length) throw new Error(`CCPC_MATCH names ids not in data/savings.json: ${stale.join(", ")}`);
-  const rows = compareSavings(savings, ccpcByQuery);
+  // Products check-savings-pages.mjs reads from the provider's own page.
+  const sourcesCsv = readFileSync(new URL("../savings-sources.csv", import.meta.url), "utf8").trim().split(/\r?\n/).slice(1);
+  const readFromProviderPage = new Set(sourcesCsv.map((line) => line.split(",")[0].trim()).filter(Boolean));
+  const rows = compareSavings(savings, ccpcByQuery, readFromProviderPage);
   const { md, review } = report(date, rows);
   mkdirSync(new URL("../rates/", import.meta.url), { recursive: true });
   writeFileSync(new URL(`../rates/savings-check-${date}.md`, import.meta.url), md);

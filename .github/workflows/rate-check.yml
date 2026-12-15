@@ -47,6 +47,16 @@ jobs:
           node scripts/check-savings-ccpc.mjs
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Savings AERs read from the providers' own pages where they can be
+      # (savings-sources.csv: N26, Raisin, bunq, MoCo, Bank of Ireland), plus
+      # savings.html vs data/savings.json and the list to check by hand.
+      - name: Run savings provider-page check
+        id: check_savings_pages
+        run: |
+          set +e
+          node scripts/check-savings-pages.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       # Snapshot the published rates into the append-only history log and
       # regenerate the public /rate-tracker/ page from it. This records what
       # products.json publishes on each check date — scraped values still go
@@ -67,8 +77,12 @@ jobs:
       # Move the "Rates verified" stamp on loans.html and cards.html to
       # today. It only goes live when the PR below is merged, so merging is
       # the sign-off that flagged rows were reviewed (see PR body).
-      - name: Stamp loans and cards pages as verified
-        run: node scripts/stamp-verified.mjs
+      # stamp-verified.mjs also moves savings.html and data/savings.json;
+      # data/savings.json is staged here, not in the commit step's list.
+      - name: Stamp loans, cards and savings pages as verified
+        run: |
+          node scripts/stamp-verified.mjs
+          git add data/savings.json
 
       # main is protected (PRs only), so results are pushed to a fresh
       # branch and opened as a PR rather than committed directly.
@@ -98,9 +112,9 @@ jobs:
             --base main \
             --head "${{ steps.commit.outputs.branch }}" \
             --title "Rate check: $(date +%Y-%m-%d)" \
-            --body "Automated fortnightly rate check results. Rate check: ${{ steps.check.outputs.code == '0' && 'all OK' || steps.check.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. CCPC cross-check: ${{ steps.check_ccpc.outputs.code == '0' && 'all confirmed' || steps.check_ccpc.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. Savings check: ${{ steps.check_savings.outputs.code == '0' && 'all confirmed' || steps.check_savings.outputs.code == '3' && 'rows need review, see rates/savings-check-*.md' || 'script error, see the run log' }}.
+            --body "Automated fortnightly rate check results. Rate check: ${{ steps.check.outputs.code == '0' && 'all OK' || steps.check.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. CCPC cross-check: ${{ steps.check_ccpc.outputs.code == '0' && 'all confirmed' || steps.check_ccpc.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. Savings check: ${{ steps.check_savings.outputs.code == '0' && 'all confirmed' || steps.check_savings.outputs.code == '3' && 'rows need review, see rates/savings-check-*.md' || 'script error, see the run log' }}. Savings provider pages: ${{ steps.check_savings_pages.outputs.code == '0' && 'all OK' || steps.check_savings_pages.outputs.code == '3' && 'rows need review, see rates/savings-pages-*.md' || 'script error, see the run log' }}.
 
-          ⚠️ This PR also moves the **Rates verified** stamp on loans.html and cards.html to $(date +'%-d %B %Y'). Before merging, resolve every CHANGED / PARSE_FAILED / UNREACHABLE row and every page/data mismatch in rates/CHANGES-$(date +%Y-%m-%d).md (correct products.json, data/*.json and loans.html / cards.html, or confirm the published rate by hand). If you can't, drop the changes to loans.html, cards.html, data/loans.json, data/cards.json and sitemap.xml from this PR before merging."
+          ⚠️ This PR also moves the **Rates verified** stamp on loans.html, cards.html and savings.html to $(date +'%-d %B %Y'). Before merging, resolve every CHANGED / PARSE_FAILED / UNREACHABLE row and every page/data mismatch in rates/CHANGES-$(date +%Y-%m-%d).md, rates/savings-check-$(date +%Y-%m-%d).md and rates/savings-pages-$(date +%Y-%m-%d).md (correct products.json, data/*.json and loans.html / cards.html / savings.html, or confirm the published rate by hand), and confirm each product under **Check by hand** in rates/savings-pages-$(date +%Y-%m-%d).md on the provider's own page. If you can't, drop the changes to loans.html, cards.html, savings.html, data/loans.json, data/cards.json, data/savings.json and sitemap.xml from this PR before merging."
 
       # Rows that need review are the normal output of a check, not a failure:
       # they show as a warning and in the job summary, and the PR carries them.
@@ -111,6 +125,7 @@ jobs:
           CHECK_CODE: ${{ steps.check.outputs.code }}
           CCPC_CODE: ${{ steps.check_ccpc.outputs.code }}
           SAVINGS_CODE: ${{ steps.check_savings.outputs.code }}
+          SAVINGS_PAGES_CODE: ${{ steps.check_savings_pages.outputs.code }}
         run: |
           status=0
           report() {  # $1 = check name, $2 = exit code, $3 = report file
@@ -127,4 +142,5 @@ jobs:
           report "Rate check" "$CHECK_CODE" "rates/CHANGES-$(date +%Y-%m-%d).md"
           report "CCPC cross-check" "$CCPC_CODE" "rates/ccpc-check-$(date +%Y-%m-%d).md"
           report "Savings check" "$SAVINGS_CODE" "rates/savings-check-$(date +%Y-%m-%d).md"
+          report "Savings provider pages" "$SAVINGS_PAGES_CODE" "rates/savings-pages-$(date +%Y-%m-%d).md"
           exit "$status"

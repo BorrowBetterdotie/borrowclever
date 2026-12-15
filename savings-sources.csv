@@ -1,0 +1,9 @@
+savings_id,provider,product,source_url
+n26-instant-savings,N26,Instant Savings (Standard plan),https://n26.com/en-eu/savings-account
+raisin-starter,Raisin,Raisin Starter Account,https://www.raisin.com/en-ie/savings-accounts/demand-deposit-accounts/
+raisin-fixed-1yr,Raisin,1-Year Fixed Term Deposit (best available),https://www.raisin.com/en-ie/savings-accounts/deposit-accounts/
+bunq-savings,Bunq,Savings Account,https://www.bunq.com/en-ie/savings
+moco-savings,MoCo,High Interest Savings Account,https://www.moco.ie/moco/savings
+boi-super-saver,Bank of Ireland,Super Saver,https://personalbanking.bankofireland.com/save-and-invest/savings/interest-rates/
+boi-31-day-notice,Bank of Ireland,31 Day Notice Account,https://personalbanking.bankofireland.com/save-and-invest/savings/interest-rates/
+boi-advantage-fixed-term,Bank of Ireland,Advantage Fixed Term Deposit (12 months),https://personalbanking.bankofireland.com/save-and-invest/savings/interest-rates/
