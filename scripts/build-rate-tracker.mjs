@@ -480,10 +480,8 @@ ${socialImageMeta()}
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ── PAGE HEADER OVERRIDES (narrower layout) ── */
 .page-header { padding: 4rem 6%; background: #0c0c0c; }
