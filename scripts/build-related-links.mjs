@@ -15,7 +15,7 @@
 //
 // Run:  node scripts/build-related-links.mjs [--check]   (part of npm run build)
 
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
@@ -107,5 +107,44 @@ for (const [page, targets] of Object.entries(RELATED)) {
     else writeFileSync(new URL(page, root), out);
   }
 }
-console.log(`related links: ${stale} of ${Object.keys(RELATED).length} pages ${check ? "out of date" : "updated"}.`);
+// ── Homepage hub: every page we publish, grouped ───────────────────────────
+// Guides and worked examples are listed from their folders, so a new page
+// appears on the homepage at the next build.
+const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort().map((f) => `${dir}/${f}`);
+const HUB = [
+  ["Compare", ["loans.html", "cards.html", "savings.html"]],
+  ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "api-docs.html"]],
+  ["Guides", listDir("guides")],
+  ["Worked examples", listDir("examples")],
+];
+LABELS["api-docs.html"] ??= "Irish loan and card rates API";
+{
+  const html = read("index.html");
+  const MARK = /<!-- bc:hub:start -->[\s\S]*?<!-- bc:hub:end -->/;
+  if (!MARK.test(html)) throw new Error("index.html: missing <!-- bc:hub:start/end --> markers");
+  const cols = HUB.map(([h, pages]) => `
+      <div class="hub-col">
+        <h3>${h}</h3>
+        <ul>${pages.map((p) => `
+          <li><a href="${href(p)}">${titleOf(p)}</a></li>`).join("")}
+        </ul>
+      </div>`).join("");
+  const block = `<!-- bc:hub:start -->
+<section class="hub" id="all-pages">
+  <div class="hub-inner">
+    <h2>Everything on BorrowClever</h2>
+    <div class="hub-grid">${cols}
+    </div>
+  </div>
+</section>
+<!-- bc:hub:end -->`;
+  const out = html.replace(MARK, block);
+  if (out !== html) {
+    stale++;
+    if (check) console.log("related links out of date: index.html (hub)");
+    else writeFileSync(new URL("index.html", root), out);
+  }
+}
+
+console.log(`related links: ${stale} of ${Object.keys(RELATED).length + 1} pages ${check ? "out of date" : "updated"}.`);
 if (check && stale) process.exit(1);

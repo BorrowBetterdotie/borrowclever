@@ -15,7 +15,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  loadData, loanFacts, cardFacts, savingsFacts,
+  loadData, loanFacts, cardFacts, savingsFacts, rateMoves,
   esc, eur0, pct, longDate, label,
 } from "./lib/rate-facts.mjs";
 
@@ -174,11 +174,24 @@ for (const [page, build] of [["loans.html", loansSection], ["cards.html", cardsS
     else writeFileSync(new URL(page, root), out);
   }
 }
+// The most recent loan or card rate change in the history, for the homepage
+// rate-tracker card.
+function latestMove() {
+  const all = [...rateMoves(data, "loan"), ...rateMoves(data, "card")].sort((a, b) => a.date.localeCompare(b.date));
+  const m = all.at(-1);
+  if (!m) return "";
+  return `<p class="research-latest">Latest change: ${esc(m.name)} ${m.to < m.from ? "fell" : "rose"} from ${pct(m.from)} to ${pct(m.to)} at the ${longDate(m.date)} check.</p>`;
+}
+
 {
   const html = read("index.html");
   const HERO = /<!-- bc:hero-rates:start -->[\s\S]*?<!-- bc:hero-rates:end -->/;
   if (!HERO.test(html)) throw new Error("index.html: missing <!-- bc:hero-rates:start/end --> markers");
-  const out = html.replace(HERO, `<!-- bc:hero-rates:start -->${heroRates()}<!-- bc:hero-rates:end -->`);
+  const LATEST = /<!-- bc:latest-move:start -->[\s\S]*?<!-- bc:latest-move:end -->/;
+  if (!LATEST.test(html)) throw new Error("index.html: missing <!-- bc:latest-move:start/end --> markers");
+  const out = html
+    .replace(HERO, `<!-- bc:hero-rates:start -->${heroRates()}<!-- bc:hero-rates:end -->`)
+    .replace(LATEST, `<!-- bc:latest-move:start -->${latestMove()}<!-- bc:latest-move:end -->`);
   if (out !== html) {
     stale++;
     if (check) console.log("hero rates out of date: index.html");

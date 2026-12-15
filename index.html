@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compare Loans &amp; Credit Cards Ireland | BorrowClever</title>
-<meta name="description" content="Compare every Irish personal loan and credit card by total cost of credit. Independent rankings, no commission influence. Rates verified fortnightly.">
+<title>Compare Loans, Credit Cards &amp; Savings Ireland | BorrowClever</title>
+<meta name="description" content="Compare every Irish personal loan, credit card and savings account by what it really costs or earns. Independent rankings, no lender pays to rank higher. Rates verified fortnightly.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://borrowclever.ie/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BorrowClever">
 <meta property="og:url" content="https://borrowclever.ie/">
-<meta property="og:title" content="Compare Loans &amp; Credit Cards Ireland | BorrowClever">
-<meta property="og:description" content="Compare every Irish personal loan and credit card by total cost of credit. Independent rankings, no commission influence. Rates verified fortnightly.">
+<meta property="og:title" content="Compare Loans, Credit Cards &amp; Savings Ireland | BorrowClever">
+<meta property="og:description" content="Compare every Irish personal loan, credit card and savings account by what it really costs or earns. Independent rankings, no lender pays to rank higher. Rates verified fortnightly.">
 <meta property="og:image" content="https://borrowclever.ie/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BorrowClever — Compare Irish loans by what they really cost">
 <meta name="twitter:image" content="https://borrowclever.ie/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Compare Loans &amp; Credit Cards Ireland | BorrowClever">
-<meta name="twitter:description" content="Compare every Irish personal loan and credit card by total cost of credit. Independent rankings, no commission influence. Rates verified fortnightly.">
+<meta name="twitter:title" content="Compare Loans, Credit Cards &amp; Savings Ireland | BorrowClever">
+<meta name="twitter:description" content="Compare every Irish personal loan, credit card and savings account by what it really costs or earns. Independent rankings, no lender pays to rank higher. Rates verified fortnightly.">
 <!-- JSONLD_START -->
 <script type="application/ld+json">
 [
@@ -42,8 +42,8 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "url": "https://borrowclever.ie/",
-    "name": "Compare Loans & Credit Cards Ireland | BorrowClever",
-    "description": "Compare every Irish personal loan and credit card by total cost of credit. Independent rankings, no commission influence. Rates verified fortnightly.",
+    "name": "Compare Loans, Credit Cards & Savings Ireland | BorrowClever",
+    "description": "Compare every Irish personal loan, credit card and savings account by what it really costs or earns. Independent rankings, no lender pays to rank higher. Rates verified fortnightly.",
     "dateModified": "2026-12-15",
     "inLanguage": "en-IE",
     "isPartOf": {
@@ -845,6 +845,19 @@ h1 { color: #ffffff; }
   .hero-rates { margin-top: 1.25rem; }
   .trust-row { margin-top: 1.25rem; }
 }
+/* ── HUB: every page we publish (written by scripts/build-related-links.mjs) ── */
+.hub { background: #0c0c0c; padding: 1rem 6% 4rem; }
+.hub-inner { max-width: 1180px; margin: 0 auto; }
+.hub h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: #f0f0f0; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+.hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.hub-col h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22c55e; margin-bottom: 0.75rem; }
+.hub-col ul { list-style: none; padding: 0; margin: 0; }
+.hub-col li { margin: 0 0 0.6rem; }
+.hub-col a { font-size: 0.88rem; line-height: 1.45; color: rgba(255,255,255,0.82); text-decoration: none; }
+.hub-col a:hover { color: #4ade80; text-decoration: underline; }
+.research-latest { margin-top: 0.75rem; font-size: 0.8rem; color: #4ade80; line-height: 1.5; }
+@media (max-width: 900px) { .hub-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+@media (max-width: 520px) { .hub-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -889,8 +902,8 @@ h1 { color: #ffffff; }
   <!-- LEFT -->
   <div class="hero-left">
     <span class="eyebrow">Ireland's independent comparison platform</span>
-    <h1>Stop overpaying on your loan.</h1>
-    <p class="hero-sub">BorrowClever compares personal loans and credit cards from every major Irish lender — banks, fintechs, and credit unions. We rank by total cost of credit, not monthly repayment. No bias. No hidden rankings.</p>
+    <h1>Compare loans, credit cards and savings in Ireland</h1>
+    <p class="hero-sub">Stop overpaying. BorrowClever compares every major Irish lender's personal loans, credit cards and savings accounts — banks, fintechs and credit unions — and ranks loans by what you repay, not the monthly figure. No lender pays to rank higher.</p>
 
     <div class="btn-group">
       <a href="loans.html" class="btn-primary">Compare loans now</a>
@@ -964,6 +977,7 @@ h1 { color: #ffffff; }
       <div class="feat-num">Rate tracker</div>
       <h3>Every rate change since June 2026</h3>
       <p>Charts of each lender's loan and card rates at every fortnightly check, so you can see who is getting cheaper and who isn't.</p>
+      <!-- bc:latest-move:start --><p class="research-latest">Latest change: Bank of Ireland SBCI Home Energy Upgrade rose from 2.95% to 3% at the 15 September 2026 check.</p><!-- bc:latest-move:end -->
     </a>
     <a class="feat-card research-card" href="/guides/total-cost-of-credit-explained.html">
       <div class="feat-num">Total cost of credit</div>
@@ -977,6 +991,53 @@ h1 { color: #ffffff; }
     </a>
   </div>
 </section>
+
+<!-- bc:hub:start -->
+<section class="hub" id="all-pages">
+  <div class="hub-inner">
+    <h2>Everything on BorrowClever</h2>
+    <div class="hub-grid">
+      <div class="hub-col">
+        <h3>Compare</h3>
+        <ul>
+          <li><a href="/loans.html">Compare all personal loan rates</a></li>
+          <li><a href="/cards.html">Compare all Irish credit cards</a></li>
+          <li><a href="/savings.html">Compare Irish savings and deposit rates</a></li>
+        </ul>
+      </div>
+      <div class="hub-col">
+        <h3>Tools and data</h3>
+        <ul>
+          <li><a href="/rate-tracker/">Irish rate tracker: every rate change since June 2026</a></li>
+          <li><a href="/calculator/">Loan repayment and debt consolidation calculator</a></li>
+          <li><a href="/api-docs.html">Irish loan and card rates API</a></li>
+        </ul>
+      </div>
+      <div class="hub-col">
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="/guides/best-credit-card-balance-transfer-ireland.html">Best Balance Transfer Credit Cards in Ireland (2026)</a></li>
+          <li><a href="/guides/credit-card-benefits-ireland.html">Irish Credit Card Benefits Ranked: Which Cards Give You the Most (2026)</a></li>
+          <li><a href="/guides/credit-union-vs-bank-loan-ireland.html">Credit Union vs Bank Loan in Ireland: Which Is Cheaper? (2026)</a></li>
+          <li><a href="/guides/debt-consolidation-loans-ireland.html">Debt Consolidation Loans in Ireland: When They Make Sense (2026)</a></li>
+          <li><a href="/guides/irish-investment-account-explained.html">Ireland's New Investment Account Explained (Budget 2027)</a></li>
+          <li><a href="/guides/representative-apr-explained-ireland.html">Representative APR Explained: How Irish Credit Card Rates Work</a></li>
+          <li><a href="/guides/seai-green-loan-eligibility.html">SEAI Green Loan Eligibility Ireland 2026: Full Requirements</a></li>
+          <li><a href="/guides/total-cost-of-credit-explained.html">Total Cost of Credit Explained: What Borrowing Really Costs</a></li>
+        </ul>
+      </div>
+      <div class="hub-col">
+        <h3>Worked examples</h3>
+        <ul>
+          <li><a href="/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html">€10,000 Loan Over 5 Years: Bank vs Credit Union vs Avant Money</a></li>
+          <li><a href="/examples/debt-consolidation-worked-example.html">Debt Consolidation Worked Example: Two Debts Into One Loan</a></li>
+          <li><a href="/examples/representative-apr-vs-what-you-pay.html">Representative APR vs What You&#39;ll Actually Pay: A Real Example</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- bc:hub:end -->
 
 <!-- CALCULATOR -->
 <section class="calculator" id="calculator">

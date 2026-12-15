@@ -200,8 +200,8 @@ require('./scripts/build-sitemap.cjs');
     org(),
     { '@context': 'https://schema.org', '@type': 'WebSite', url: BASE, name: 'BorrowClever',
       description: "Ireland's independent personal loan and credit card comparison service." },
-    webpage(`${BASE}/`, 'Compare Loans & Credit Cards Ireland | BorrowClever',
-      "Compare every Irish personal loan and credit card by total cost of credit. Independent rankings, no commission influence. Rates verified fortnightly.",
+    webpage(`${BASE}/`, 'Compare Loans, Credit Cards & Savings Ireland | BorrowClever',
+      "Compare every Irish personal loan, credit card and savings account by what it really costs or earns. Independent rankings, no lender pays to rank higher. Rates verified fortnightly.",
       buildDate),
   ]);
 
