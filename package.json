@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build-products.mjs && node build-api-data.mjs && node build-table.mjs index.html && node scripts/build-rate-tracker.mjs && node scripts/build-worked-examples.mjs && node scripts/build-calculator.mjs && node scripts/build-page-analysis.mjs && node scripts/build-best-pages.mjs && node scripts/build-lender-pages.mjs && node scripts/build-purpose-pages.mjs && node scripts/build-amount-examples.mjs && node scripts/build-related-links.mjs && node scripts/build-sitemap.cjs && node scripts/apply-site-chrome.mjs && node scripts/stamp-years.mjs && node scripts/stamp-content-dates.mjs",
+    "build": "node build-products.mjs && node build-api-data.mjs && node build-table.mjs index.html && node scripts/build-rate-tracker.mjs && node scripts/build-worked-examples.mjs && node scripts/build-calculator.mjs && node scripts/build-calculators.mjs && node scripts/build-page-analysis.mjs && node scripts/build-best-pages.mjs && node scripts/build-lender-pages.mjs && node scripts/build-purpose-pages.mjs && node scripts/build-amount-examples.mjs && node scripts/build-related-links.mjs && node scripts/build-sitemap.cjs && node scripts/apply-site-chrome.mjs && node scripts/stamp-years.mjs && node scripts/stamp-content-dates.mjs",
     "deploy": "npm run build && (cd worker && npx wrangler deploy)",
     "test": "node --test 'scripts/content-agent/**/*.test.js' 'scripts/lib/**/*.test.mjs'",
     "rate-email": "node scripts/build-rate-email.mjs",

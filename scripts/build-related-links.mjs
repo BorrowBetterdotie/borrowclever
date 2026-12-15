@@ -39,17 +39,21 @@ const BEST_CARDS = "best/lowest-interest-credit-cards-ireland.html";
 const BEST_SAVINGS = "best/best-savings-accounts-ireland.html";
 const CAR = "loans-for/car-loans-ireland.html";
 const HOME = "loans-for/home-improvement-loans-ireland.html";
+const C_BORROW = "calculator/how-much-can-i-borrow.html";
+const C_PAYOFF = "calculator/credit-card-payoff.html";
+const C_BT = "calculator/balance-transfer.html";
+const C_DIRT = "calculator/savings-after-dirt.html";
 
 // page → the pages it links to, most relevant first.
 export const RELATED = {
-  "loans.html": [BEST_LOANS, CAR, HOME, CU, TCC, SEAI, DEBT, EX10K],
-  "cards.html": [BEST_CARDS, BENEFITS, BT, APR],
-  "savings.html": [BEST_SAVINGS, INVEST],
-  [BT]: [BENEFITS, APR, DEBT, "cards.html"],
+  "loans.html": [BEST_LOANS, CAR, HOME, C_BORROW, CU, TCC, SEAI, DEBT, EX10K],
+  "cards.html": [BEST_CARDS, C_PAYOFF, C_BT, BENEFITS, BT, APR],
+  "savings.html": [BEST_SAVINGS, C_DIRT, INVEST],
+  [BT]: [C_BT, BENEFITS, APR, DEBT, "cards.html"],
   [BENEFITS]: [BT, APR, EXAPR, "cards.html"],
   [CU]: [EX10K, TCC, DEBT, SEAI, "loans.html"],
   [DEBT]: [EXDEBT, BT, TCC, CU, "calculator/index.html", "loans.html"],
-  [INVEST]: ["savings.html", TCC, CU],
+  [INVEST]: ["savings.html", C_DIRT, TCC, CU],
   [APR]: [EXAPR, TCC, BT, BENEFITS, "cards.html"],
   [SEAI]: [HOME, CU, TCC, EX10K, "loans.html"],
   [TCC]: [EXAPR, CU, APR, DEBT, "calculator/index.html", "loans.html"],
@@ -61,6 +65,10 @@ const LABELS = {
   "savings.html": "Compare Irish savings and deposit rates",
   "calculator/index.html": "Loan repayment and debt consolidation calculator",
   "rate-tracker/index.html": "Irish rate tracker: every rate change since June 2026",
+  [C_BORROW]: "How much can I borrow? calculator",
+  [C_PAYOFF]: "Credit card payoff calculator",
+  [C_BT]: "Balance transfer calculator",
+  [C_DIRT]: "Savings interest after DIRT calculator",
 };
 
 const KIND = (p) => (p.startsWith("best/") ? "Best in Ireland" : p.startsWith("loans-for/") ? "Loans for" : p.startsWith("guides/") ? "Guide" : p.startsWith("examples/") ? "Worked example" : p in LABELS && /\.html$/.test(p) && !p.includes("/") ? "Compare" : "Tool");
@@ -122,7 +130,7 @@ for (const [page, targets] of Object.entries(RELATED)) {
 const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((f) => `${dir}/${f}`);
 const HUB = [
   ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best"), ...listDir("loans-for")]],
-  ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "how-we-check-rates.html", "api-docs.html"]],
+  ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", C_BORROW, C_PAYOFF, C_BT, C_DIRT, "how-we-check-rates.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
   ["Worked examples", listDir("examples")],
   ["Lenders", ["lenders/index.html", ...listDir("lenders")]],

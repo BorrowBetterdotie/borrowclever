@@ -46,6 +46,9 @@ function buildSitemap() {
     { loc: '/savings.html', lastmod: savingsMeta.last_full_review, changefreq: 'weekly',  priority: '0.9' },
     { loc: '/rate-tracker/', lastmod: lastModified('rate-tracker/index.html'),                   changefreq: 'weekly',  priority: '0.8' },
     { loc: '/calculator/',   lastmod: lastModified('calculator/index.html'),                   changefreq: 'monthly', priority: '0.8' },
+    // Single-purpose calculators from scripts/build-calculators.mjs.
+    ...fs.readdirSync(path.join(ROOT, 'calculator')).filter((f) => f.endsWith('.html') && f !== 'index.html').sort()
+      .map((f) => ({ loc: `/calculator/${f}`, lastmod: lastModified(`calculator/${f}`), changefreq: 'monthly', priority: '0.7' })),
     { loc: '/about.html',   lastmod: lastModified('about.html'),                    changefreq: 'monthly', priority: '0.4' },
     { loc: '/contact.html', lastmod: lastModified('contact.html'),                  changefreq: 'monthly', priority: '0.3' },
     { loc: '/how-we-check-rates.html', lastmod: lastModified('how-we-check-rates.html'),          changefreq: 'monthly', priority: '0.5' },
