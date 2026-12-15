@@ -84,6 +84,8 @@ jobs:
         run: |
           node scripts/stamp-verified.mjs
           git add data/savings.json
+          # Product markup (APR/AER + checked date) on loans, cards and savings.html.
+          node scripts/build-product-schema.mjs
           # /llms.txt carries the headline rates and their checked dates.
           node scripts/build-llms-txt.mjs
 

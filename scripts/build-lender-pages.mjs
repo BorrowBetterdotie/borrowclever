@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { articlePage, table } from "./lib/article-page.mjs";
 import { loadData, loanFacts, cardFacts, rateMoves, esc, eur0, pct, money, rateNum, longDate, label } from "./lib/rate-facts.mjs";
+import { loanItems, cardItems, savingsItems, productList } from "./lib/product-schema.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
@@ -130,6 +131,16 @@ function lenderPage(lender) {
     crumbs: [{ name: "Lenders", href: "/lenders/" }],
     related: [{ href: "/loans.html", label: "Compare all personal loan rates" }, { href: "/cards.html", label: "Compare all Irish credit cards" }],
     dateIso,
+    extraLd: [productList({
+      name: `${lender.name} loans, credit cards and savings accounts`,
+      path: `lenders/${lender.slug}.html`,
+      items: [
+        ...loanItems(data).filter((i) => i.provider.name === lender.name),
+        ...cardItems(data).filter((i) => i.provider.name === lender.name),
+        ...savingsItems(data).filter((i) => lender.savings.includes(i.provider.name)),
+      ],
+      order: "https://schema.org/ItemListUnordered",
+    })],
   });
 }
 

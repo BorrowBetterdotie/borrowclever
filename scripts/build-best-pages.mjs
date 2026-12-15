@@ -17,6 +17,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { articlePage, table } from "./lib/article-page.mjs";
+import { loanItems, cardItems, savingsItems, productList, DESCENDING } from "./lib/product-schema.mjs";
 import { loadData, loanFacts, cardFacts, savingsFacts, esc, eur0, pct, money, longDate, label } from "./lib/rate-facts.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -24,8 +25,18 @@ const check = process.argv.includes("--check");
 const data = loadData();
 const year = (iso) => iso.slice(0, 4);
 
+// Each best-of page carries its full ranking as product markup (scripts/lib/product-schema.mjs).
+const RANKINGS = {
+  "cheapest-personal-loans-ireland": { name: "Irish personal loans ranked by total cost of credit on €10,000 over 5 years", items: () => loanItems(data) },
+  "lowest-interest-credit-cards-ireland": { name: "Irish credit cards ranked by APR, lowest first", items: () => cardItems(data) },
+  "best-savings-accounts-ireland": { name: "Irish savings accounts ranked by AER, highest first", items: () => savingsItems(data), order: DESCENDING },
+};
+
 function page({ slug, parent, ...rest }) {
-  return articlePage({ ...rest, path: `best/${slug}.html`, crumbs: [parent], related: [{ href: parent.href, label: parent.cta }] });
+  const path = `best/${slug}.html`;
+  const r = RANKINGS[slug];
+  const extraLd = r ? [productList({ name: r.name, path, items: r.items(), order: r.order })] : [];
+  return articlePage({ ...rest, path, crumbs: [parent], related: [{ href: parent.href, label: parent.cta }], extraLd });
 }
 
 // ── 1. Cheapest personal loans ─────────────────────────────────────────────
