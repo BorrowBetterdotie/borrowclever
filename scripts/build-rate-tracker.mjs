@@ -21,6 +21,7 @@ const snapshots = [...history.snapshots].sort((a, b) => a.date.localeCompare(b.d
 if (snapshots.length === 0) throw new Error("rate-history.json has no snapshots");
 const firstDate = snapshots[0].date;
 const lastDate = snapshots.at(-1).date;
+const DATA_FILE = "irish-rate-history"; // rate-tracker/<this>.csv and .json, CC BY 4.0
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtRate = (v) => `${v.toFixed(2)}%`;
@@ -455,8 +456,35 @@ const jsonld = [
     creator: { "@type": "Organization", name: "BorrowClever", url: BASE },
     spatialCoverage: { "@type": "Place", name: "Ireland" },
     inLanguage: "en-IE",
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    keywords: ["Ireland", "personal loan rates", "credit card APR", "interest rates", "consumer credit"],
+    variableMeasured: ["Personal loan advertised rate (%)", "Credit card representative APR (%)"],
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${BASE}/rate-tracker/${DATA_FILE}.csv` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${BASE}/rate-tracker/${DATA_FILE}.json` },
+    ],
   },
 ];
+
+// ── downloadable dataset (CC BY 4.0) ────────────────────────────────────
+// One row per product per snapshot. Lender/product names come from
+// products.json; a product since removed keeps its id with blank names.
+const dataRows = snapshots.flatMap((snap) =>
+  Object.entries(snap.rates).map(([slug, rate]) => {
+    const p = bySlug.get(slug);
+    return { date: snap.date, category: p?.category || (/-card-/.test(slug) ? "card" : "loan"), lender: p?.lenderName || "", product: p?.name || "", rate, id: slug };
+  })
+);
+const csvCell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+writeFileSync(
+  new URL(`../rate-tracker/${DATA_FILE}.csv`, import.meta.url),
+  ["date,category,lender,product,rate_pct,id", ...dataRows.map((r) => [r.date, r.category, r.lender, r.product, r.rate, r.id].map(csvCell).join(","))].join("\n") + "\n"
+);
+writeFileSync(
+  new URL(`../rate-tracker/${DATA_FILE}.json`, import.meta.url),
+  JSON.stringify({ title: "Irish personal loan and credit card rate history", source: `${BASE}/rate-tracker/`, license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit BorrowClever and link to the source", notes: "Loans: lender's advertised rate for €10,000 over 5 years. Cards: representative APR. Recorded on each fortnightly check after human review.", from: firstDate, to: lastDate, rows: dataRows }, null, 2) + "\n"
+);
 
 // ── full page ───────────────────────────────────────────────────────────
 const html = `<!DOCTYPE html>
@@ -626,6 +654,14 @@ ${groupSections}
   ${historyTable(cardSeries, "Credit card representative APRs — published APR at each verification date")}
 
   <hr class="divider">
+
+  <h2>Download and reuse the data</h2>
+  <p>The full history is free to download and reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">Creative Commons Attribution 4.0</a>: use it in articles, research or your own charts, as long as you credit BorrowClever and link to this page. One row per product per check date, ${dataRows.length.toLocaleString("en-IE")} rows from ${esc(fmtLong(firstDate))} to ${esc(fmtLong(lastDate))}, updated after every fortnightly check.</p>
+  <ul>
+    <li><a href="/rate-tracker/${DATA_FILE}.csv" download>${DATA_FILE}.csv</a>: date, category, lender, product, rate (%), product id</li>
+    <li><a href="/rate-tracker/${DATA_FILE}.json" download>${DATA_FILE}.json</a>: the same data as JSON</li>
+  </ul>
+  <p>Suggested citation: <em>BorrowClever, Irish loan and credit card rate tracker, borrowclever.ie/rate-tracker/, data to ${esc(fmtLong(lastDate))}.</em> For live rates in your own app, see the <a href="/api-docs.html">rates API</a>.</p>
 
   <h2>How this data is collected</h2>
   <p>A scheduled job checks each lender's published rate page (cross-checked against CCPC.ie) on the 1st and 15th of every month. Any discrepancy is reviewed by a person before the published figure changes — nothing on this site is updated by a bot unsupervised. The history above records the verified, published rate on each check date. Loans show the nominal advertised rate; credit cards show the representative APR.</p>
