@@ -180,3 +180,11 @@ footer {
 .related-guide-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22c55e; white-space: nowrap; }
 .related-guide-title { font-size: 0.82rem; color: #ccc; line-height: 1.45; flex: 1; }
 .related-guide-arrow { font-size: 0.9rem; color: rgba(255,255,255,0.25); white-space: nowrap; }
+
+/* ── "Our analysis" sections on loans/cards/savings (scripts/build-page-analysis.mjs) ── */
+.bc-analysis { padding: 2.5rem 6% 1rem; }
+.bc-analysis-inner { max-width: 860px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2.5rem; }
+.bc-analysis-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #22c55e; margin-bottom: 0.75rem; }
+.bc-analysis h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -0.03em; color: #f0f0f0; margin-bottom: 1rem; line-height: 1.2; }
+.bc-analysis p { font-size: 0.95rem; color: rgba(255,255,255,0.88); line-height: 1.75; margin-bottom: 1rem; }
+.bc-analysis a { color: #22c55e; text-decoration: underline; }
