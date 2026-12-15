@@ -117,13 +117,36 @@ function savingsSection() {
   return section(`Our analysis · rates checked ${longDate(f.checked)}`, "What these rates mean for €10,000 of savings", paras);
 }
 
+// ── Cards FAQ: "Which Irish credit card has the lowest overall cost?" ─────
+// Plain text, used both in the visible note card and in the FAQPage JSON-LD,
+// so the answer Google shows always names the card the table ranks first.
+const LOWEST_Q = "Which Irish credit card has the lowest overall cost?";
+function lowestCostAnswer() {
+  const f = cardFacts(data);
+  if (!f.low || !f.high || f.low === f.high) return null;
+  const fee = f.low.annualFee ? `a €${f.low.annualFee} annual fee on top of the €30 government stamp duty` : "no annual fee beyond the €30 government stamp duty every Irish card carries";
+  return `If you carry a balance, ${f.low.lender} ${f.low.product} is the cheapest Irish credit card we list, at ${pct(f.low.apr)} APR. Carrying €2,000 for a year costs about ${eur0(f.interestLow)} in interest on it, against about ${eur0(f.interestHigh)} on a ${pct(f.high.apr)} card. It has ${fee}. If you clear your balance in full every month, you pay no interest on any card, so compare fees and perks instead. Rates checked ${longDate(f.checked)}.`;
+}
+function withLowestCost(html) {
+  const text = lowestCostAnswer();
+  if (!text) return html;
+  const card = /<!-- bc:lowest-cost:start -->[\s\S]*?<!-- bc:lowest-cost:end -->/;
+  const ld = new RegExp(`("name": ${JSON.stringify(LOWEST_Q).replace(/[?]/g, "\\?")},\\s*"acceptedAnswer": \\{\\s*"@type": "Answer",\\s*"text": )"(?:[^"\\\\]|\\\\.)*"`);
+  if (!card.test(html)) throw new Error("cards.html: missing <!-- bc:lowest-cost:start/end --> markers");
+  if (!ld.test(html)) throw new Error(`cards.html: FAQPage JSON-LD has no "${LOWEST_Q}" question`);
+  return html
+    .replace(card, `<!-- bc:lowest-cost:start --><p>${esc(text)}</p><!-- bc:lowest-cost:end -->`)
+    .replace(ld, (_, head) => head + JSON.stringify(text));
+}
+
 // ── Write ──────────────────────────────────────────────────────────────────
 const MARK = /<!-- bc:analysis:start -->[\s\S]*?<!-- bc:analysis:end -->/;
 let stale = 0;
 for (const [page, build] of [["loans.html", loansSection], ["cards.html", cardsSection], ["savings.html", savingsSection]]) {
   const html = read(page);
   if (!MARK.test(html)) throw new Error(`${page}: missing <!-- bc:analysis:start/end --> markers`);
-  const out = html.replace(MARK, build());
+  let out = html.replace(MARK, build());
+  if (page === "cards.html") out = withLowestCost(out);
   if (out !== html) {
     stale++;
     if (check) console.log(`analysis out of date: ${page}`);

@@ -71,6 +71,12 @@ const SAVINGS_FAQ = [
 
 const CARDS_FAQ = [
   {
+    // scripts/build-page-analysis.mjs rewrites this answer from data/cards.json
+    // (it also runs in the fortnightly rate check), naming the current cheapest card.
+    q: 'Which Irish credit card has the lowest overall cost?',
+    a: 'If you carry a balance, the card with the lowest representative APR in our table costs least. If you clear your balance in full every month, you pay no interest on any card.',
+  },
+  {
     q: 'What does representative APR mean for Irish credit cards?',
     a: 'Every Irish credit card issuer is legally required by the CCPC to publish a representative APR. It assumes a €1,500 balance repaid over 12 months including the mandatory €30 government stamp duty. It is the only standardised total-cost metric available for credit cards — because a card has no fixed term or balance, a "total cost of credit" figure like the loans page uses is not meaningful here.',
   },
@@ -250,8 +256,8 @@ require('./scripts/build-sitemap.cjs');
   const jsonld = ldScript([
     org(),
     webpage(`${BASE}/cards.html`,
-      `Credit Card Comparison Ireland ${dateIso.slice(0, 4)} | BorrowClever`,
-      'Compare Irish credit cards by representative APR with balance-transfer intro offers. Banks and fintechs, ranked independently. Verified fortnightly.',
+      `Best Credit Cards Ireland ${dateIso.slice(0, 4)}: Every Card Compared | BorrowClever`,
+      'The best credit cards in Ireland, ranked by APR: every card from AIB, Bank of Ireland, PTSB, An Post, Avant and Revolut, with balance-transfer offers and fees. Verified fortnightly.',
       dateIso),
     breadcrumb([
       { name: 'Home', url: `${BASE}/` },
