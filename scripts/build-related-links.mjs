@@ -69,6 +69,8 @@ function titleOf(p) {
   if (LABELS[p]) return LABELS[p];
   // Lender pages: the H1 ("AIB personal loan, credit card and savings rates") reads better than the long title.
   if (p.startsWith("lenders/")) return /<h1>([^<]*)<\/h1>/.exec(read(p))[1].trim();
+  // Loan-amount examples: "A €5,000 loan in Ireland, worked out" → "A €5,000 loan, worked out".
+  if (/^examples\/\d+-euro-loan-ireland\.html$/.test(p)) return /<h1>([^<]*)<\/h1>/.exec(read(p))[1].replace(" in Ireland", "").trim();
   const m = /<title>([^<]*)<\/title>/.exec(read(p));
   if (!m) throw new Error(`${p}: no <title>`);
   return m[1].replace(/\s*\|\s*BorrowClever\s*$/, "").trim();
@@ -117,7 +119,7 @@ for (const [page, targets] of Object.entries(RELATED)) {
 // ── Homepage hub: every page we publish, grouped ───────────────────────────
 // Guides and worked examples are listed from their folders, so a new page
 // appears on the homepage at the next build.
-const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort().map((f) => `${dir}/${f}`);
+const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((f) => `${dir}/${f}`);
 const HUB = [
   ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best"), ...listDir("loans-for")]],
   ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "how-we-check-rates.html", "api-docs.html"]],
