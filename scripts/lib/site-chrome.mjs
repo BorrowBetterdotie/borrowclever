@@ -141,6 +141,13 @@ export function applySiteChrome(html, pagePath) {
   html = html.replace(/\n*<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\n*/g, "\n\n");
   html = html.replace(/\n*<\/body>/, `\n\n${analyticsBeacon()}\n</body>`);
 
+  // <head> hygiene: one site.css link, and the font as a single variable
+  // range (Google serves one file per subset either way; this trims the
+  // render-blocking font CSS from 24 @font-face rules to 4).
+  let seenCss = false;
+  html = html.replace(/\n?<link rel="stylesheet" href="[./]*site\.css">/g, (m) => (seenCss ? "" : ((seenCss = true), m)));
+  html = html.replace(/family=Plus\+Jakarta\+Sans:wght@[0-9;.]+/g, "family=Plus+Jakarta+Sans:wght@400..800");
+
   html = applyGuideByline(html, pagePath);
 
   return html;
