@@ -21,15 +21,22 @@ jobs:
         with:
           node-version: '20'
 
+      # Each check exits 0 (all OK), 3 (finished, rows need review) or anything
+      # else (the script broke). Record the code and keep going either way, so
+      # the PR below still opens; the last step decides whether the run is red.
       - name: Run rate check
         id: check
-        run: node scripts/check-rates.mjs
-        continue-on-error: true
+        run: |
+          set +e
+          node scripts/check-rates.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Run CCPC cross-check
         id: check_ccpc
-        run: node scripts/check-rates-ccpc.mjs
-        continue-on-error: true
+        run: |
+          set +e
+          node scripts/check-rates-ccpc.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
 
       # Snapshot the published rates into the append-only history log and
       # regenerate the public /rate-tracker/ page from it. This records what
@@ -76,10 +83,31 @@ jobs:
             --base main \
             --head "${{ steps.commit.outputs.branch }}" \
             --title "Rate check: $(date +%Y-%m-%d)" \
-            --body "Automated fortnightly rate check results. Check outcome: ${{ steps.check.outcome }}. CCPC cross-check outcome: ${{ steps.check_ccpc.outcome }}.
+            --body "Automated fortnightly rate check results. Rate check: ${{ steps.check.outputs.code == '0' && 'all OK' || steps.check.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. CCPC cross-check: ${{ steps.check_ccpc.outputs.code == '0' && 'all confirmed' || steps.check_ccpc.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}.
 
           ⚠️ This PR also moves the **Rates verified** stamp on loans.html and cards.html to $(date +'%-d %B %Y'). Before merging, resolve every CHANGED / PARSE_FAILED / UNREACHABLE row and every page/data mismatch in rates/CHANGES-$(date +%Y-%m-%d).md (correct products.json, data/*.json and loans.html / cards.html, or confirm the published rate by hand). If you can't, drop the changes to loans.html, cards.html, data/loans.json, data/cards.json and sitemap.xml from this PR before merging."
 
-      - name: Fail workflow if issues detected
-        if: always() && (steps.check.outcome == 'failure' || steps.check_ccpc.outcome == 'failure')
-        run: exit 1
+      # Rows that need review are the normal output of a check, not a failure:
+      # they show as a warning and in the job summary, and the PR carries them.
+      # The run goes red only when a check script itself broke.
+      - name: Report check results
+        if: always()
+        env:
+          CHECK_CODE: ${{ steps.check.outputs.code }}
+          CCPC_CODE: ${{ steps.check_ccpc.outputs.code }}
+        run: |
+          status=0
+          report() {  # $1 = check name, $2 = exit code, $3 = report file
+            case "$2" in
+              0) echo "- $1: all OK" >> "$GITHUB_STEP_SUMMARY" ;;
+              3) echo "::warning title=$1::Rows need review, see $3 in the rate-check PR"
+                 echo "- $1: rows need review, see \`$3\`" >> "$GITHUB_STEP_SUMMARY" ;;
+              *) echo "::error title=$1::Script failed (exit code ${2:-missing}), see the step log"
+                 echo "- $1: **script failed** (exit code ${2:-missing})" >> "$GITHUB_STEP_SUMMARY"
+                 status=1 ;;
+            esac
+          }
+          echo "### Rate check results" >> "$GITHUB_STEP_SUMMARY"
+          report "Rate check" "$CHECK_CODE" "rates/CHANGES-$(date +%Y-%m-%d).md"
+          report "CCPC cross-check" "$CCPC_CODE" "rates/ccpc-check-$(date +%Y-%m-%d).md"
+          exit "$status"
