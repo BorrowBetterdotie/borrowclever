@@ -78,12 +78,37 @@
       "@type": "Place",
       "name": "Ireland"
     },
-    "inLanguage": "en-IE"
+    "inLanguage": "en-IE",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "keywords": [
+      "Ireland",
+      "personal loan rates",
+      "credit card APR",
+      "interest rates",
+      "consumer credit"
+    ],
+    "variableMeasured": [
+      "Personal loan advertised rate (%)",
+      "Credit card representative APR (%)"
+    ],
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://borrowclever.ie/rate-tracker/irish-rate-history.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://borrowclever.ie/rate-tracker/irish-rate-history.json"
+      }
+    ]
   }
 ]
 </script>
-<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ── PAGE HEADER OVERRIDES (narrower layout) ── */
 .page-header { padding: 4rem 6%; background: #0c0c0c; }
@@ -392,6 +417,14 @@
   </div>
 
   <hr class="divider">
+
+  <h2>Download and reuse the data</h2>
+  <p>The full history is free to download and reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">Creative Commons Attribution 4.0</a>: use it in articles, research or your own charts, as long as you credit BorrowClever and link to this page. One row per product per check date, 335 rows from 28 June 2026 to 2 December 2026, updated after every fortnightly check.</p>
+  <ul>
+    <li><a href="/rate-tracker/irish-rate-history.csv" download>irish-rate-history.csv</a>: date, category, lender, product, rate (%), product id</li>
+    <li><a href="/rate-tracker/irish-rate-history.json" download>irish-rate-history.json</a>: the same data as JSON</li>
+  </ul>
+  <p>Suggested citation: <em>BorrowClever, Irish loan and credit card rate tracker, borrowclever.ie/rate-tracker/, data to 2 December 2026.</em> For live rates in your own app, see the <a href="/api-docs.html">rates API</a>.</p>
 
   <h2>How this data is collected</h2>
   <p>A scheduled job checks each lender's published rate page (cross-checked against CCPC.ie) on the 1st and 15th of every month. Any discrepancy is reviewed by a person before the published figure changes — nothing on this site is updated by a bot unsupervised. The history above records the verified, published rate on each check date. Loans show the nominal advertised rate; credit cards show the representative APR.</p>

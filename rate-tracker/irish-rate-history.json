@@ -1,0 +1,2690 @@
+{
+  "title": "Irish personal loan and credit card rate history",
+  "source": "https://borrowclever.ie/rate-tracker/",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): credit BorrowClever and link to the source",
+  "notes": "Loans: lender's advertised rate for €10,000 over 5 years. Cards: representative APR. Recorded on each fortnightly check after human review.",
+  "from": "2026-06-28",
+  "to": "2026-12-02",
+  "rows": [
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.23,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 8.41,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.65,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-06-28",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 22.9,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.15,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-07-14",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 22.9,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 2.95,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-07-22",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 2.95,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-07-30",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 2.95,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-08-11",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 2.95,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-09-01",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-09-15",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-10-07",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-11-01",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-11-15",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland SBCI Home Energy Upgrade",
+      "rate": 3,
+      "id": "boi-loan-sbci-energy"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB SBCI Home Energy Upgrade",
+      "rate": 3.55,
+      "id": "aib-loan-sbci-energy"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB SBCI Home Energy Upgrade",
+      "rate": 4.2,
+      "id": "ptsb-loan-sbci-energy"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Green Personal Loan",
+      "rate": 6.4,
+      "id": "aib-loan-green"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Green Car / Home Improvement",
+      "rate": 6.5,
+      "id": "boi-loan-green"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "PTSB",
+      "product": "PTSB Personal Loan",
+      "rate": 7.2,
+      "id": "ptsb-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Personal Loan",
+      "rate": 8.3,
+      "id": "boi-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "An Post Money",
+      "product": "An Post Money Personal Loan",
+      "rate": 8.4,
+      "id": "anpost-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "Revolut",
+      "product": "Revolut Personal Loan",
+      "rate": 6.5,
+      "id": "revolut-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "Avant Money",
+      "product": "Avant Money Personal Loan (under €30k)",
+      "rate": 8.5,
+      "id": "avant-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Home Improvement Loan",
+      "rate": 8.95,
+      "id": "aib-loan-home"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "First Choice CU",
+      "product": "First Choice CU Personal Loan (€15k–€25k)",
+      "rate": 8.84,
+      "id": "firstchoice-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "AIB",
+      "product": "AIB Personal Loan",
+      "rate": 8.95,
+      "id": "aib-loan-personal"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "loan",
+      "lender": "Credit Union average",
+      "product": "Credit Union average Personal Loan — ILCU affiliated",
+      "rate": 10.42,
+      "id": "cu-loan-average"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Click Visa",
+      "rate": 13.8,
+      "id": "aib-card-click"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Platinum Visa",
+      "rate": 17,
+      "id": "aib-card-platinum"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "Revolut",
+      "product": "Revolut Credit Card",
+      "rate": 17.99,
+      "id": "revolut-card"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Platinum Advantage",
+      "rate": 19.6,
+      "id": "boi-card-platinum"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Affinity",
+      "rate": 20.2,
+      "id": "boi-card-affinity"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Classic",
+      "rate": 22.1,
+      "id": "boi-card-classic"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "PTSB",
+      "product": "PTSB Ice Visa",
+      "rate": 22.53,
+      "id": "ptsb-card-ice"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Aer Credit Card",
+      "rate": 22.7,
+      "id": "boi-card-aer"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB 'be'",
+      "rate": 22.9,
+      "id": "aib-card-be"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Classic",
+      "rate": 22.9,
+      "id": "anpost-card-classic"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "An Post Money",
+      "product": "An Post Money Flex",
+      "rate": 15.7,
+      "id": "anpost-card-flex"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money One Card",
+      "rate": 22.9,
+      "id": "avant-card-one"
+    }
+  ]
+}
