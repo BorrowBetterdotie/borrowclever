@@ -63,7 +63,7 @@ async function postJsonArray(url, body) {
     return { ok: false, runStatus: "CCPC_SCHEMA_CHANGED_OR_UNAVAILABLE", detail: "response was not a JSON array" };
   }
   if (data.length === 0) {
-    return { ok: false, runStatus: "CCPC_SCHEMA_CHANGED_OR_UNAVAILABLE", detail: `response array was empty — expected products at TypeId ${body.TypeId}` };
+    return { ok: false, runStatus: "CCPC_SCHEMA_CHANGED_OR_UNAVAILABLE", detail: `response array was empty — expected products at TypeId ${body.TypeId ?? body.typeId}` };
   }
   return { ok: true, data };
 }
@@ -98,6 +98,44 @@ export async function fetchCcpcCards() {
   );
   if (missing.length > 0) {
     return { ok: false, runStatus: "CCPC_SCHEMA_CHANGED_OR_UNAVAILABLE", detail: `${missing.length} of ${result.data.length} card entries missing ProviderName/ProductName/"APR:" — CCPC's response shape may have changed, see docs/ccpc-endpoint-notes.md` };
+  }
+  return result;
+}
+
+// ── Savings ──────────────────────────────────────────────────────────────
+// CCPC's savings tools (ccpc.ie → Compare savings accounts) call these two
+// endpoints. Request bodies are copied from that page's own JavaScript
+// (checked 2026-12-15); see docs/ccpc-endpoint-notes.md, "Savings endpoints".
+// Lump-sum queries use €10,000, the same deposit as savings.html's worked
+// figures. Regular-saver queries use €500 a month; the product list is the
+// same from €500 to €2,000.
+export const CCPC_LUMP_SUM_URL = "https://compare.ccpc.ie/account/get-lump-sum-accounts";
+export const CCPC_REGULAR_URL = "https://compare.ccpc.ie/regular-saving/get-regular-savings";
+export const CCPC_SAVINGS_DEPOSIT = 10000;
+
+// The term/notice bands are sent as the whole object CCPC's page sends.
+// Term bands come from POST /account/get-lump-sum-term-types; notice bands
+// are hard-coded in CCPC's page.
+export const CCPC_SAVINGS_QUERIES = {
+  "instant":      { url: CCPC_LUMP_SUM_URL, body: { typeId: 8, subType: "Instant access", amount: String(CCPC_SAVINGS_DEPOSIT), noticeType: null, termType: null } },
+  "regular":      { url: CCPC_REGULAR_URL,  body: { typeId: 7, amount: "500" } },
+  "notice-1-21":  { url: CCPC_LUMP_SUM_URL, body: { typeId: 8, subType: "Notice account", amount: String(CCPC_SAVINGS_DEPOSIT), noticeType: { Id: 1, MinValue: 1, MaxValue: 21, Description: "1 - 21 days" }, termType: null } },
+  "notice-31-90": { url: CCPC_LUMP_SUM_URL, body: { typeId: 8, subType: "Notice account", amount: String(CCPC_SAVINGS_DEPOSIT), noticeType: { Id: 3, MinValue: 31, MaxValue: 90, Description: "31 - 90 days" }, termType: null } },
+  "fixed-7-12":   { url: CCPC_LUMP_SUM_URL, body: { typeId: 8, subType: "Fixed term", amount: String(CCPC_SAVINGS_DEPOSIT), noticeType: null, termType: { Id: 3, MinValue: 7, MaxValue: 12, Description: "7 - 12 months" } } },
+  "fixed-25-36":  { url: CCPC_LUMP_SUM_URL, body: { typeId: 8, subType: "Fixed term", amount: String(CCPC_SAVINGS_DEPOSIT), noticeType: null, termType: { Id: 5, MinValue: 25, MaxValue: 36, Description: "Over 2 years(25 - 36 months)" } } },
+  "fixed-37-plus": { url: CCPC_LUMP_SUM_URL, body: { typeId: 8, subType: "Fixed term", amount: String(CCPC_SAVINGS_DEPOSIT), noticeType: null, termType: { Id: 6, MinValue: 37, MaxValue: 9999, Description: "Over 3 years(37 months +)" } } },
+};
+
+export async function fetchCcpcSavings(queryName) {
+  const q = CCPC_SAVINGS_QUERIES[queryName];
+  if (!q) throw new Error(`unknown CCPC savings query "${queryName}"`);
+  const result = await postJsonArray(q.url, q.body);
+  if (!result.ok) return result;
+  const missing = result.data.filter(
+    (item) => typeof item.ProviderName !== "string" || typeof item.ProductName !== "string" || typeof item.Rate !== "number"
+  );
+  if (missing.length > 0) {
+    return { ok: false, runStatus: "CCPC_SCHEMA_CHANGED_OR_UNAVAILABLE", detail: `${missing.length} of ${result.data.length} savings entries missing ProviderName/ProductName/Rate` };
   }
   return result;
 }

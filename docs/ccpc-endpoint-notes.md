@@ -252,3 +252,39 @@ variable / 6.5% APR** (€194.77/month, €11,686.20 total). The site publishes
 the lender's own figure. Its `lenders.csv` row uses the `|from` field, so the
 check reads 6.5 from CCPC's product name instead of 8.31. If Revolut changes
 its example, the "from" figure in CCPC's name should change too.
+
+## Savings endpoints
+
+**Added 2026-12-15.** Used by `scripts/check-savings-ccpc.mjs` through
+`fetchCcpcSavings` in `scripts/lib/ccpc.mjs`. Found from the network calls of
+CCPC's savings tools on ccpc.ie (Manage your money → Saving and investments →
+Compare savings accounts); the request bodies are copied from that page's
+JavaScript. Same caveats as the loan endpoint: undocumented, unsupported, may
+change.
+
+```
+POST https://compare.ccpc.ie/account/get-lump-sum-accounts
+{"typeId":8,"subType":"Instant access","amount":"10000","noticeType":null,"termType":null}
+
+POST https://compare.ccpc.ie/regular-saving/get-regular-savings
+{"typeId":7,"amount":"500"}
+```
+
+- Field names are **camelCase** here, unlike the loan endpoint. `{}` returns
+  HTTP 500.
+- `subType` is `"Instant access"`, `"Notice account"` or `"Fixed term"`.
+- Notice and fixed-term queries return HTTP 500 unless `noticeType` or
+  `termType` is the **whole band object**, not just its Id:
+  - Notice bands are hard-coded in CCPC's page:
+    `{Id:1,MinValue:1,MaxValue:21,Description:"1 - 21 days"}`,
+    `{Id:2,…22–30 days}`, `{Id:3,MinValue:31,MaxValue:90,Description:"31 - 90 days"}`.
+  - Term bands come from `POST /account/get-lump-sum-term-types` (no body):
+    1–3, 4–6 and 7–12 months, then 13–24, 25–36 and 37+ months.
+- Each item has `ProviderName`, `ProductName` and `Rate` (AER, a number).
+  Provider names are CCPC's own spelling: "ptsb", "EBS d.a.c", "Ireland State
+  Savings", "bunq".
+- Regular-saver results were the same for €500–€2,000 a month (11 products at
+  €100, because one has a higher minimum).
+- On 2026-12-15, 18 of the 19 products mapped in `CCPC_MATCH` matched to the
+  hundredth. The one difference was AIB's 1-year fixed term: CCPC showed 2.00%,
+  and savings.json had the 2.25% AIB announced from 16 December 2026.

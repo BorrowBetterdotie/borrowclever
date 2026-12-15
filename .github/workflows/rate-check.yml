@@ -38,6 +38,15 @@ jobs:
           node scripts/check-rates-ccpc.mjs
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      # Savings AERs in data/savings.json against CCPC's savings tools. Banks
+      # block scripted requests to their own rate pages, so CCPC is the source.
+      - name: Run savings check
+        id: check_savings
+        run: |
+          set +e
+          node scripts/check-savings-ccpc.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
       # Snapshot the published rates into the append-only history log and
       # regenerate the public /rate-tracker/ page from it. This records what
       # products.json publishes on each check date — scraped values still go
@@ -86,7 +95,7 @@ jobs:
             --base main \
             --head "${{ steps.commit.outputs.branch }}" \
             --title "Rate check: $(date +%Y-%m-%d)" \
-            --body "Automated fortnightly rate check results. Rate check: ${{ steps.check.outputs.code == '0' && 'all OK' || steps.check.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. CCPC cross-check: ${{ steps.check_ccpc.outputs.code == '0' && 'all confirmed' || steps.check_ccpc.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}.
+            --body "Automated fortnightly rate check results. Rate check: ${{ steps.check.outputs.code == '0' && 'all OK' || steps.check.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. CCPC cross-check: ${{ steps.check_ccpc.outputs.code == '0' && 'all confirmed' || steps.check_ccpc.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. Savings check: ${{ steps.check_savings.outputs.code == '0' && 'all confirmed' || steps.check_savings.outputs.code == '3' && 'rows need review, see rates/savings-check-*.md' || 'script error, see the run log' }}.
 
           ⚠️ This PR also moves the **Rates verified** stamp on loans.html and cards.html to $(date +'%-d %B %Y'). Before merging, resolve every CHANGED / PARSE_FAILED / UNREACHABLE row and every page/data mismatch in rates/CHANGES-$(date +%Y-%m-%d).md (correct products.json, data/*.json and loans.html / cards.html, or confirm the published rate by hand). If you can't, drop the changes to loans.html, cards.html, data/loans.json, data/cards.json and sitemap.xml from this PR before merging."
 
@@ -98,6 +107,7 @@ jobs:
         env:
           CHECK_CODE: ${{ steps.check.outputs.code }}
           CCPC_CODE: ${{ steps.check_ccpc.outputs.code }}
+          SAVINGS_CODE: ${{ steps.check_savings.outputs.code }}
         run: |
           status=0
           report() {  # $1 = check name, $2 = exit code, $3 = report file
@@ -113,4 +123,5 @@ jobs:
           echo "### Rate check results" >> "$GITHUB_STEP_SUMMARY"
           report "Rate check" "$CHECK_CODE" "rates/CHANGES-$(date +%Y-%m-%d).md"
           report "CCPC cross-check" "$CCPC_CODE" "rates/ccpc-check-$(date +%Y-%m-%d).md"
+          report "Savings check" "$SAVINGS_CODE" "rates/savings-check-$(date +%Y-%m-%d).md"
           exit "$status"
