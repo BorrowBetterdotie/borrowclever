@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const { contentLastModified } = require("./lib/content-date.cjs");
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-export const PAGES = ["index.html", "about.html", "how-we-make-money.html", "privacy.html", "guides/index.html"];
+export const PAGES = ["index.html", "about.html", "how-we-make-money.html", "how-we-check-rates.html", "privacy.html", "guides/index.html"];
 
 const check = process.argv.includes("--check");
 let stale = 0;
