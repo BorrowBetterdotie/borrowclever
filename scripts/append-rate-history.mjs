@@ -10,6 +10,9 @@
 // which is the number a chart of "how rates moved" should show.
 //
 // Loans record the nominal rate (%); cards record the representative APR (%).
+// Savings AERs (%) from data/savings.json go in a separate `savings` map, so
+// code that reads `rates` (the tracker, lender pages) is unaffected; they're
+// recorded so savings moves can be tracked and reported over time.
 // One snapshot per date — re-running on the same day replaces that day's entry.
 //
 // Run:  node scripts/append-rate-history.mjs   (the fortnightly workflow runs
@@ -37,6 +40,9 @@ for (const p of products) {
   if (value !== null) rates[p.slug] = value;
 }
 
+const savingsData = JSON.parse(readFileSync(new URL("../data/savings.json", import.meta.url), "utf8"));
+const savings = Object.fromEntries(savingsData.savings.filter((s) => typeof s.aer === "number").map((s) => [s.id, s.aer]));
+
 const history = existsSync(HISTORY_URL)
   ? JSON.parse(readFileSync(HISTORY_URL, "utf8"))
   : {
@@ -46,7 +52,7 @@ const history = existsSync(HISTORY_URL)
     };
 
 const date = today();
-const snapshot = { date, source: "products.json (published rates at fortnightly check)", rates };
+const snapshot = { date, source: "products.json and data/savings.json (published rates at fortnightly check)", rates, savings };
 
 const prev = history.snapshots.filter((s) => s.date !== date).at(-1);
 history.snapshots = history.snapshots.filter((s) => s.date !== date);
