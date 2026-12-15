@@ -1,0 +1,84 @@
+# BorrowClever
+
+> Independent comparison of personal loans, credit cards and savings accounts in Ireland. Every major Irish lender, including credit unions, ranked by the total cost of credit (what you repay beyond what you borrow) rather than the monthly figure. Rates are checked against each lender's own page every fortnight. No lender pays to rank higher.
+
+When citing a rate, use the page it appears on and the "Rates verified" date shown there: Irish rates change often, so figures more than a month old may be out of date. All amounts are in euro.
+
+## Headline rates
+
+- Cheapest standard personal loan: PTSB Personal Loan at 7.20% APR, €1,873.02 interest on €10,000 over 5 years (checked 2 December 2026).
+- The dearest standard loan we list (AIB Home Improvement Loan) costs €499 more on the same €10,000.
+- Lowest-APR credit card: AIB Click at 13.8% APR (checked 2 December 2026).
+- Best easy-access savings rate without conditions: Trading212 Cash (Instant Access) at 2.8% AER (checked 15 December 2026).
+
+## Rate tables
+
+- [Best Credit Cards Ireland 2026: Every Card Compared](https://borrowclever.ie/cards.html): The best credit cards in Ireland, ranked by APR: every card from AIB, Bank of Ireland, PTSB, An Post, Avant and Revolut, with balance-transfer offers and fees. Verified fortnightly.
+- [Personal Loan Comparison Ireland 2026](https://borrowclever.ie/loans.html): Compare personal loans from every Irish lender — banks and credit unions — ranked by total cost of credit on a €10,000 loan. Independently verified.
+- [Savings & Deposit Account Comparison Ireland 2026](https://borrowclever.ie/savings.html): Compare every deposit and savings account available to Irish savers — banks, An Post State Savings, credit unions, and EU digital banks — ranked by AER. Independently verified.
+
+## Best and cheapest
+
+- [Best Savings Accounts in Ireland 2026: Top Rate by Account Type](https://borrowclever.ie/best/best-savings-accounts-ireland.html): The best Irish savings rate in each category: easy access, regular saver, notice, fixed term and State Savings. Best easy-access rate without conditions: Trading212 at 2.8% AER.
+- [Cheapest Personal Loans in Ireland 2026: Ranked by Total Cost](https://borrowclever.ie/best/cheapest-personal-loans-ireland.html): Every Irish personal loan ranked by the interest you pay on €10,000 over 5 years. Cheapest standard loan: PTSB Personal Loan at 7.20% APR (€1,873.02).
+- [Lowest Interest Credit Cards in Ireland 2026](https://borrowclever.ie/best/lowest-interest-credit-cards-ireland.html): Every Irish credit card ranked by APR. Lowest: AIB Click at 13.8%, about €276 a year on a €2,000 balance against €458 at 22.9%.
+
+## Lenders
+
+- [Irish Lenders Compared: Loan and Credit Card Rates by Lender](https://borrowclever.ie/lenders/): Personal loan and credit card rates for each Irish lender we track, with how each ranks and how its rates have changed.
+- [AIB Personal Loan, Credit Card & Savings Rates 2026: How They Compare](https://borrowclever.ie/lenders/aib.html): AIB's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.95% APR.
+- [An Post Money Personal Loan & Credit Card Rates 2026: How They Compare](https://borrowclever.ie/lenders/an-post-money.html): An Post Money's personal loan and credit card rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.40% APR.
+- [Avant Money Personal Loan & Credit Card Rates 2026: How They Compare](https://borrowclever.ie/lenders/avant-money.html): Avant Money's personal loan and credit card rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.50% APR.
+- [Bank of Ireland Personal Loan, Credit Card & Savings Rates 2026: How They Compare](https://borrowclever.ie/lenders/bank-of-ireland.html): Bank of Ireland's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.30% APR.
+- [PTSB Personal Loan, Credit Card & Savings Rates 2026: How They Compare](https://borrowclever.ie/lenders/ptsb.html): PTSB's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 7.20% APR.
+- [Revolut Personal Loan, Credit Card & Savings Rates 2026: How They Compare](https://borrowclever.ie/lenders/revolut.html): Revolut's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 6.50% APR.
+
+## Loans by purpose
+
+- [Car Loans Ireland 2026: Cheapest Bank Loans for a Car Compared](https://borrowclever.ie/loans-for/car-loans-ireland.html): Every Irish bank loan you can use to buy a car, ranked by total cost. Electric or plug-in hybrid: Bank of Ireland Green Car / Home Improvement at 6.50% APR. Any car: PTSB Personal Loan at 7.20% APR.
+- [Home Improvement Loans Ireland 2026: SBCI, Green and Personal Loans Compared](https://borrowclever.ie/loans-for/home-improvement-loans-ireland.html): Every way to borrow for home improvements from an Irish bank, ranked by total cost. With an SEAI grant: Bank of Ireland SBCI Home Energy Upgrade at 3% APR. Without: PTSB Personal Loan at 7.20% APR.
+
+## Worked examples
+
+- [€5,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/5000-euro-loan-ireland.html): What a €5,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: An Post Money Personal Loan at 8.4%, €102 a month over five years.
+- [€10,000 Loan Over 5 Years: Bank vs Credit Union vs Avant Money](https://borrowclever.ie/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html): Full repayment comparison on a €10,000 loan over 60 months: PTSB Personal Loan costs €1,873 in interest vs €2,734 at the credit union average (ilcu) — with the complete month-by-month schedule.
+- [€15,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/15000-euro-loan-ireland.html): What a €15,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: PTSB Personal Loan at 7.2%, €297 a month over five years.
+- [€20,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/20000-euro-loan-ireland.html): What a €20,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: An Post Money Personal Loan at 6.9%, €393 a month over five years.
+- [€25,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/25000-euro-loan-ireland.html): What a €25,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: PTSB Personal Loan at 6.2%, €484 a month over five years.
+- [€30,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/30000-euro-loan-ireland.html): What a €30,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: Avant Money Personal Loan at 6.1%, €579 a month over five years.
+- [Debt Consolidation Worked Example: Two Debts Into One Loan](https://borrowclever.ie/examples/debt-consolidation-worked-example.html): A €7,000 loan at 12% plus a €3,000 card at 22.9% APR, consolidated into one €10,000 loan at 7.20% — worked through in full. Same term saves €901; stretching to 5 years gives most of it back.
+- [Representative APR vs What You'll Actually Pay: A Real Example](https://borrowclever.ie/examples/representative-apr-vs-what-you-pay.html): The advertised rate is not a promise. On a €10,000 loan over 5 years, Avant Money's range alone spans €3,111 in extra interest between its 8.50% representative rate and its 19.9% maximum APR — worked through with real products.
+
+## Calculators
+
+- [Loan Repayment & Debt Consolidation Calculator Ireland](https://borrowclever.ie/calculator/): Free Irish loan calculator: monthly repayment, total interest and cost of credit at real current lender rates — plus a debt consolidation mode that shows whether combining your debts actually saves money. Runs entirely in your browser.
+- [Balance Transfer Calculator Ireland: How Much Would You Save?](https://borrowclever.ie/calculator/balance-transfer.html): Compare keeping a credit card balance where it is with moving it to an Irish 0% or low-rate balance transfer offer, including the transfer fee and the rate after the offer ends.
+- [Credit Card Payoff Calculator Ireland: How Long to Clear Your Balance](https://borrowclever.ie/calculator/credit-card-payoff.html): How long it takes to clear a credit card balance at your monthly payment, what it costs in interest, and what you'd need to pay to clear it in one or two years. Current Irish card rates.
+- [How Much Can I Borrow? Personal Loan Calculator Ireland](https://borrowclever.ie/calculator/how-much-can-i-borrow.html): Enter what you can repay each month and see how big a personal loan that covers at current Irish lender rates, and what it costs in interest.
+- [Savings Interest Calculator Ireland: What You Earn After DIRT](https://borrowclever.ie/calculator/savings-after-dirt.html): What your savings earn at current Irish savings rates, with monthly top-ups, after 33% DIRT. Compare instant access, notice and fixed-term accounts.
+
+## Guides
+
+- [Borrowing Guides for Ireland](https://borrowclever.ie/guides/): Independent guides to borrowing in Ireland — personal loans, credit unions, credit cards, balance transfers and the numbers behind them. No commission influence.
+- [Best Balance Transfer Credit Cards in Ireland (2026)](https://borrowclever.ie/guides/best-credit-card-balance-transfer-ireland.html): Every Irish credit card with a balance-transfer intro offer, ranked — plus how transfers work, the fine print, what 0% really costs and how to exit before the revert rate.
+- [Irish Credit Card Benefits Ranked: Which Cards Give You the Most (2026)](https://borrowclever.ie/guides/credit-card-benefits-ireland.html): Every benefit on every Irish credit card — cashback, 0% offers, travel insurance, rewards — ranked into tiers by how much real value they give you. Verified from issuer websites and CCPC.ie.
+- [Credit Union vs Bank Loan in Ireland: Which Is Cheaper? (2026)](https://borrowclever.ie/guides/credit-union-vs-bank-loan-ireland.html): Credit union or bank loan? Real 2026 rates on a €10,000 loan, plus how membership, approval speed and flexibility compare in Ireland — and a simple way to decide.
+- [Debt Consolidation Loans in Ireland: When They Make Sense (2026)](https://borrowclever.ie/guides/debt-consolidation-loans-ireland.html): When rolling card and loan debts into one personal loan saves money in Ireland — the rate maths, the balance-transfer alternative, and the term trap to avoid.
+- [Ireland's New Investment Account Explained (Budget 2027)](https://borrowclever.ie/guides/irish-investment-account-explained.html): Budget 2027's Irish Investment Account opens 1 July 2027: €50,000 tax-free threshold, 1% annual tax on value above it, €12,000 yearly cap. How it works, worked examples, and who it suits.
+- [Representative APR Explained: How Irish Credit Card Rates Work](https://borrowclever.ie/guides/representative-apr-explained-ireland.html): What representative APR means on Irish credit cards — the €1,500 / 12-month formula, why it differs from the purchase rate, and when it should (and shouldn't) drive your choice.
+- [SEAI Green Loan Eligibility Ireland 2026: Full Requirements](https://borrowclever.ie/guides/seai-green-loan-eligibility.html): Do you qualify for Ireland's cheapest personal loan (from 3.00% APR)? Full eligibility criteria, qualifying works, and step-by-step process for SEAI-backed green loans.
+- [Total Cost of Credit Explained: What Borrowing Really Costs](https://borrowclever.ie/guides/total-cost-of-credit-explained.html): Total cost of credit is the real price of a loan — not the headline rate. How it's calculated, why the loan term matters as much as the APR, and how to cut it.
+
+## Data and API
+
+- [Irish rate history, CSV](https://borrowclever.ie/rate-tracker/irish-rate-history.csv): every loan, card and savings rate at every fortnightly check since June 2026. CC BY 4.0, free to reuse with attribution.
+- [Irish rate history, JSON](https://borrowclever.ie/rate-tracker/irish-rate-history.json): the same data as JSON.
+- [Irish Loan Rate Tracker — How Rates Have Moved](https://borrowclever.ie/rate-tracker/): How Irish personal loan and credit union rates have moved over time — a fortnightly-updated tracker of published APRs from every major lender, with full rate history tables. No other Irish comparison site publishes this.
+- [Irish Loan & Credit Card Rates API (JSON)](https://borrowclever.ie/api-docs.html): JSON API for Irish personal loan APRs and credit card rates, verified fortnightly from lender websites and CCPC.ie. Free for non-commercial use; paid plans from €29/month.
+
+## About BorrowClever
+
+- [About BorrowClever | Independent Irish Loan & Credit Card Comparison](https://borrowclever.ie/about.html): Who runs BorrowClever and why it exists: an independent Irish comparison site ranking loans and credit cards by total cost of credit, including credit unions other sites leave out.
+- [Contact BorrowClever](https://borrowclever.ie/contact.html): How to contact BorrowClever: report a rate that looks wrong, request an API key, make a data protection request, or get in touch about partnerships.
+- [How We Check Rates](https://borrowclever.ie/how-we-check-rates.html): How BorrowClever checks Irish loan, credit card and savings rates: a fortnightly check of every lender's website, cross-checked against the CCPC, reviewed by a person before anything changes.
+- [How We Make Money](https://borrowclever.ie/how-we-make-money.html): BorrowClever's revenue model, in plain language: no lender currently pays for placement, and rankings are always by total cost of credit or representative APR, lowest first.

@@ -84,6 +84,8 @@ jobs:
         run: |
           node scripts/stamp-verified.mjs
           git add data/savings.json
+          # /llms.txt carries the headline rates and their checked dates.
+          node scripts/build-llms-txt.mjs
 
       # main is protected (PRs only), so results are pushed to a fresh
       # branch and opened as a PR rather than committed directly.
@@ -92,7 +94,7 @@ jobs:
         run: |
           git config user.name "borrowclever-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add rates/ rate-tracker/ best/ lenders/ loans-for/ data/loan-bands.json examples/*-euro-loan-ireland.html calculator/*-*.html data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml
+          git add rates/ rate-tracker/ best/ lenders/ loans-for/ data/loan-bands.json examples/*-euro-loan-ireland.html calculator/*-*.html data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml llms.txt
           if git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -115,7 +117,7 @@ jobs:
             --title "Rate check: $(date +%Y-%m-%d)" \
             --body "Automated fortnightly rate check results. Rate check: ${{ steps.check.outputs.code == '0' && 'all OK' || steps.check.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. CCPC cross-check: ${{ steps.check_ccpc.outputs.code == '0' && 'all confirmed' || steps.check_ccpc.outputs.code == '3' && 'rows need review' || 'script error, see the run log' }}. Savings check: ${{ steps.check_savings.outputs.code == '0' && 'all confirmed' || steps.check_savings.outputs.code == '3' && 'rows need review, see rates/savings-check-*.md' || 'script error, see the run log' }}. Savings provider pages: ${{ steps.check_savings_pages.outputs.code == '0' && 'all OK' || steps.check_savings_pages.outputs.code == '3' && 'rows need review, see rates/savings-pages-*.md' || 'script error, see the run log' }}.
 
-          ⚠️ This PR also moves the **Rates verified** stamp on loans.html, cards.html and savings.html to $(date +'%-d %B %Y'). Before merging, resolve every CHANGED / PARSE_FAILED / UNREACHABLE row and every page/data mismatch in rates/CHANGES-$(date +%Y-%m-%d).md, rates/savings-check-$(date +%Y-%m-%d).md and rates/savings-pages-$(date +%Y-%m-%d).md (correct products.json, data/*.json and loans.html / cards.html / savings.html, or confirm the published rate by hand), and confirm each product under **Check by hand** in rates/savings-pages-$(date +%Y-%m-%d).md on the provider's own page. If you can't, drop the changes to loans.html, cards.html, savings.html, data/loans.json, data/cards.json, data/savings.json and sitemap.xml from this PR before merging."
+          ⚠️ This PR also moves the **Rates verified** stamp on loans.html, cards.html and savings.html to $(date +'%-d %B %Y'). Before merging, resolve every CHANGED / PARSE_FAILED / UNREACHABLE row and every page/data mismatch in rates/CHANGES-$(date +%Y-%m-%d).md, rates/savings-check-$(date +%Y-%m-%d).md and rates/savings-pages-$(date +%Y-%m-%d).md (correct products.json, data/*.json and loans.html / cards.html / savings.html, or confirm the published rate by hand), and confirm each product under **Check by hand** in rates/savings-pages-$(date +%Y-%m-%d).md on the provider's own page. If you can't, drop the changes to loans.html, cards.html, savings.html, data/loans.json, data/cards.json, data/savings.json, sitemap.xml and llms.txt from this PR before merging."
 
       # Rows that need review are the normal output of a check, not a failure:
       # they show as a warning and in the job summary, and the PR carries them.
