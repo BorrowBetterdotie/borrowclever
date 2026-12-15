@@ -34,12 +34,15 @@ const TCC = G("total-cost-of-credit-explained");
 const EX10K = E("10000-loan-5-years-bank-vs-credit-union-vs-avant");
 const EXDEBT = E("debt-consolidation-worked-example");
 const EXAPR = E("representative-apr-vs-what-you-pay");
+const BEST_LOANS = "best/cheapest-personal-loans-ireland.html";
+const BEST_CARDS = "best/lowest-interest-credit-cards-ireland.html";
+const BEST_SAVINGS = "best/best-savings-accounts-ireland.html";
 
 // page → the pages it links to, most relevant first.
 export const RELATED = {
-  "loans.html": [CU, TCC, SEAI, DEBT, EX10K, EXDEBT],
-  "cards.html": [BENEFITS, BT, APR, EXAPR],
-  "savings.html": [INVEST],
+  "loans.html": [BEST_LOANS, CU, TCC, SEAI, DEBT, EX10K],
+  "cards.html": [BEST_CARDS, BENEFITS, BT, APR],
+  "savings.html": [BEST_SAVINGS, INVEST],
   [BT]: [BENEFITS, APR, DEBT, "cards.html"],
   [BENEFITS]: [BT, APR, EXAPR, "cards.html"],
   [CU]: [EX10K, TCC, DEBT, SEAI, "loans.html"],
@@ -58,7 +61,7 @@ const LABELS = {
   "rate-tracker/index.html": "Irish rate tracker: every rate change since June 2026",
 };
 
-const KIND = (p) => (p.startsWith("guides/") ? "Guide" : p.startsWith("examples/") ? "Worked example" : p in LABELS && /\.html$/.test(p) && !p.includes("/") ? "Compare" : "Tool");
+const KIND = (p) => (p.startsWith("best/") ? "Best in Ireland" : p.startsWith("guides/") ? "Guide" : p.startsWith("examples/") ? "Worked example" : p in LABELS && /\.html$/.test(p) && !p.includes("/") ? "Compare" : "Tool");
 
 function titleOf(p) {
   if (LABELS[p]) return LABELS[p];
@@ -112,7 +115,7 @@ for (const [page, targets] of Object.entries(RELATED)) {
 // appears on the homepage at the next build.
 const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort().map((f) => `${dir}/${f}`);
 const HUB = [
-  ["Compare", ["loans.html", "cards.html", "savings.html"]],
+  ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best")]],
   ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
   ["Worked examples", listDir("examples")],
