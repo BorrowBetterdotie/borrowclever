@@ -94,9 +94,10 @@ test('insertNewsCard throws if the news-list marker is missing', () => {
   }, /Could not find/);
 });
 
-test('news/index.html links every published article', () => {
+test('news/index.html links every published article', (t) => {
   const repoRoot = new URL('../../', import.meta.url);
   const newsDir = new URL('news/', repoRoot);
+  if (!fs.existsSync(newsDir)) return t.skip('news/ is not published');
   const index = fs.readFileSync(new URL('index.html', newsDir), 'utf8');
   const articles = fs.readdirSync(newsDir).filter((f) => /^\d{4}-\d{2}-\d{2}-.+\.html$/.test(f));
   const missing = articles.filter((f) => !index.includes(`href="/news/${f}"`));

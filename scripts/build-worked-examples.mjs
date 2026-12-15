@@ -206,7 +206,6 @@ ${related.map((r) => `      <a href="${r.href}" class="guide-link">${esc(r.label
   <div class="footer-links">
     <a href="/about.html">About</a>
     <a href="/guides/">Guides</a>
-    <a href="/news/">News</a>
     <a href="/how-we-make-money.html">How we make money</a>
     <a href="/api-docs.html">API</a>
     <a href="/privacy.html">Privacy Policy</a>
