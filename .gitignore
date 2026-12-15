@@ -12,3 +12,6 @@ research/
 
 # content-agent stage 1 output — intermediate handoff file, not final content
 scripts/content-agent/data/
+
+# rate-check email drafts (scripts/build-rate-email.mjs) — private, never published
+newsletter-drafts/
