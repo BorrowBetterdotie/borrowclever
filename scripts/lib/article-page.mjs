@@ -7,7 +7,7 @@
 import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, applySiteChrome, BASE } from "./site-chrome.mjs";
 import { esc, longDate } from "./rate-facts.mjs";
 
-export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso }) {
+export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso, extraLd = [] }) {
   const url = `${BASE}/${path}`;
   const jsonld = [
     { "@context": "https://schema.org", "@type": "Article", headline: h1, url, description, dateModified: dateIso, inLanguage: "en-IE",
@@ -19,6 +19,7 @@ export function articlePage({ path, title, h1, description, eyebrow, sub, body, 
       { "@type": "ListItem", position: crumbs.length + 2, name: eyebrow, item: url } ] },
     { "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    ...extraLd,
   ];
   const html = `<!DOCTYPE html>
 <html lang="en">
