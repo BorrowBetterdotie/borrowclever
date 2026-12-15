@@ -112,10 +112,8 @@ ${socialImageMeta()}
 <script type="application/ld+json">
 ${escapeForInlineScript(JSON.stringify(jsonLd, null, 2))}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 .page-header { padding: 4rem 6%; }
 .page-header-inner { max-width: 860px; }

@@ -21,6 +21,8 @@ export const CF_WEB_ANALYTICS_TOKEN = "57e62d1d2aad4fa0bb33ecf1be7bddea";
 // says who runs the site; the byline links there.
 export const AUTHOR = { name: "Luke Watters", url: `${BASE}/about.html` };
 
+export const FONT_PRELOAD = '<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>';
+
 export const OG_IMAGE = {
   url: `${BASE}/og-image.png`,
   width: 1200,
@@ -139,12 +141,14 @@ export function applySiteChrome(html, pagePath) {
   html = html.replace(/\n*<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\n*/g, "\n\n");
   html = html.replace(/\n*<\/body>/, `\n\n${analyticsBeacon()}\n</body>`);
 
-  // <head> hygiene: one site.css link, and the font as a single variable
-  // range (Google serves one file per subset either way; this trims the
-  // render-blocking font CSS from 24 @font-face rules to 4).
+  // <head> hygiene: one site.css link; the self-hosted font (@font-face in
+  // site.css) is preloaded instead of loading Google Fonts.
   let seenCss = false;
   html = html.replace(/\n?<link rel="stylesheet" href="[./]*site\.css">/g, (m) => (seenCss ? "" : ((seenCss = true), m)));
-  html = html.replace(/family=Plus\+Jakarta\+Sans:wght@[0-9;.]+/g, "family=Plus+Jakarta+Sans:wght@400..800");
+  html = html.replace(/\n?<link rel="preconnect" href="https:\/\/fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>/g, "");
+  html = html.replace(/\n?<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/g, "");
+  html = html.replace(/\n?<link rel="preload" href="\/fonts\/[^"]*"[^>]*>/g, "");
+  html = html.replace(/(<link rel="stylesheet" href="[./]*site\.css">)/, `${FONT_PRELOAD}\n$1`);
 
   html = applyGuideByline(html, pagePath);
 
