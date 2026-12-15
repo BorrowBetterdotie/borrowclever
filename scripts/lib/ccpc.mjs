@@ -68,8 +68,10 @@ async function postJsonArray(url, body) {
   return { ok: true, data };
 }
 
-export async function fetchCcpcLoans() {
-  const result = await postJsonArray(CCPC_LOANS_URL, { Amount: CCPC_AMOUNT, Term: CCPC_TERM_YEARS, TypeId: CCPC_LOAN_TYPE_ID });
+// `amount` defaults to the €10k baseline; scripts/fetch-loan-bands.mjs passes
+// other amounts to record each lender's rate band.
+export async function fetchCcpcLoans(amount = CCPC_AMOUNT) {
+  const result = await postJsonArray(CCPC_LOANS_URL, { Amount: amount, Term: CCPC_TERM_YEARS, TypeId: CCPC_LOAN_TYPE_ID });
   if (!result.ok) return result;
   const missing = result.data.filter(
     (item) => typeof item.ProviderName !== "string" || typeof item.ProductName !== "string" || typeof item.Rate !== "number"
