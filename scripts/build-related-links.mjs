@@ -37,10 +37,12 @@ const EXAPR = E("representative-apr-vs-what-you-pay");
 const BEST_LOANS = "best/cheapest-personal-loans-ireland.html";
 const BEST_CARDS = "best/lowest-interest-credit-cards-ireland.html";
 const BEST_SAVINGS = "best/best-savings-accounts-ireland.html";
+const CAR = "loans-for/car-loans-ireland.html";
+const HOME = "loans-for/home-improvement-loans-ireland.html";
 
 // page → the pages it links to, most relevant first.
 export const RELATED = {
-  "loans.html": [BEST_LOANS, CU, TCC, SEAI, DEBT, EX10K],
+  "loans.html": [BEST_LOANS, CAR, HOME, CU, TCC, SEAI, DEBT, EX10K],
   "cards.html": [BEST_CARDS, BENEFITS, BT, APR],
   "savings.html": [BEST_SAVINGS, INVEST],
   [BT]: [BENEFITS, APR, DEBT, "cards.html"],
@@ -49,7 +51,7 @@ export const RELATED = {
   [DEBT]: [EXDEBT, BT, TCC, CU, "calculator/index.html", "loans.html"],
   [INVEST]: ["savings.html", TCC, CU],
   [APR]: [EXAPR, TCC, BT, BENEFITS, "cards.html"],
-  [SEAI]: [CU, TCC, EX10K, "loans.html"],
+  [SEAI]: [HOME, CU, TCC, EX10K, "loans.html"],
   [TCC]: [EXAPR, CU, APR, DEBT, "calculator/index.html", "loans.html"],
 };
 
@@ -61,7 +63,7 @@ const LABELS = {
   "rate-tracker/index.html": "Irish rate tracker: every rate change since June 2026",
 };
 
-const KIND = (p) => (p.startsWith("best/") ? "Best in Ireland" : p.startsWith("guides/") ? "Guide" : p.startsWith("examples/") ? "Worked example" : p in LABELS && /\.html$/.test(p) && !p.includes("/") ? "Compare" : "Tool");
+const KIND = (p) => (p.startsWith("best/") ? "Best in Ireland" : p.startsWith("loans-for/") ? "Loans for" : p.startsWith("guides/") ? "Guide" : p.startsWith("examples/") ? "Worked example" : p in LABELS && /\.html$/.test(p) && !p.includes("/") ? "Compare" : "Tool");
 
 function titleOf(p) {
   if (LABELS[p]) return LABELS[p];
@@ -117,7 +119,7 @@ for (const [page, targets] of Object.entries(RELATED)) {
 // appears on the homepage at the next build.
 const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort().map((f) => `${dir}/${f}`);
 const HUB = [
-  ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best")]],
+  ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best"), ...listDir("loans-for")]],
   ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
   ["Worked examples", listDir("examples")],
