@@ -117,7 +117,7 @@ ${mobileNavLinks(`/${path}`)}
 <div class="content">
 ${body}
   <div class="info-box">
-    <p>Rates checked ${longDate(dateIso)} on lender websites and CCPC.ie. Rankings are by cost alone: no lender pays to appear or to rank higher (<a href="/how-we-make-money.html">how we make money</a>). Always confirm the current rate and terms with the provider before applying. This is general information, not financial advice.</p>
+    <p>Rates checked ${longDate(dateIso)} on lender websites and CCPC.ie (<a href="/how-we-check-rates.html">how we check rates</a>). Rankings are by cost alone: no lender pays to appear or to rank higher (<a href="/how-we-make-money.html">how we make money</a>). Always confirm the current rate and terms with the provider before applying. This is general information, not financial advice.</p>
   </div>
 </div>
 
@@ -139,6 +139,7 @@ ${related.map((r) => `      <a href="${r.href}" class="guide-link">${esc(r.label
     <a href="/contact.html">Contact</a>
     <a href="/guides/">Guides</a>
     <a href="/how-we-make-money.html">How we make money</a>
+    <a href="/how-we-check-rates.html">How we check rates</a>
     <a href="/api-docs.html">API</a>
     <a href="/privacy.html">Privacy Policy</a>
   </div>

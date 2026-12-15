@@ -120,13 +120,14 @@ for (const [page, targets] of Object.entries(RELATED)) {
 const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort().map((f) => `${dir}/${f}`);
 const HUB = [
   ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best"), ...listDir("loans-for")]],
-  ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "api-docs.html"]],
+  ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", "how-we-check-rates.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
   ["Worked examples", listDir("examples")],
   ["Lenders", ["lenders/index.html", ...listDir("lenders")]],
 ];
 LABELS["lenders/index.html"] ??= "All Irish lenders compared";
 LABELS["api-docs.html"] ??= "Irish loan and card rates API";
+LABELS["how-we-check-rates.html"] ??= "How we check rates";
 {
   const html = read("index.html");
   const MARK = /<!-- bc:hub:start -->[\s\S]*?<!-- bc:hub:end -->/;
