@@ -17,6 +17,10 @@ export const BASE = "https://borrowclever.ie";
 // `npm run build`.
 export const CF_WEB_ANALYTICS_TOKEN = "57e62d1d2aad4fa0bb33ecf1be7bddea";
 
+// Named author for guide bylines and Article schema (E-E-A-T). The about page
+// says who runs the site; the byline links there.
+export const AUTHOR = { name: "Luke Watters", url: `${BASE}/about.html` };
+
 export const OG_IMAGE = {
   url: `${BASE}/og-image.png`,
   width: 1200,
@@ -137,5 +141,40 @@ export function applySiteChrome(html, pagePath) {
   html = html.replace(/\n*<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\n*/g, "\n\n");
   html = html.replace(/\n*<\/body>/, `\n\n${analyticsBeacon()}\n</body>`);
 
+  html = applyGuideByline(html, pagePath);
+
   return html;
+}
+
+const formatDate = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/**
+ * Guides only (not the guides index): a visible "By … · Updated …" line under
+ * the page-header subtitle, dated from the Article JSON-LD dateModified, and a
+ * Person author in that Article. Idempotent; pages without an Article or a
+ * page-header-sub are left alone.
+ */
+export function applyGuideByline(html, pagePath) {
+  if (!/^\/guides\/[^/]+\.html$/.test(pagePath) || pagePath === "/guides/index.html") return html;
+  const article = html.match(/"@type":\s*"Article",[\s\S]*?\n(\s*)"dateModified":\s*"(\d{4}-\d{2}-\d{2})",/);
+  if (!article) return html;
+  const [, indent, dateIso] = article;
+
+  if (!/"author":\s*\{\s*"@type":\s*"Person"/.test(html)) {
+    const author = [
+      `${indent}"author": {`,
+      `${indent}  "@type": "Person",`,
+      `${indent}  "name": "${AUTHOR.name}",`,
+      `${indent}  "url": "${AUTHOR.url}"`,
+      `${indent}},`,
+    ].join("\n");
+    html = html.replace(article[0], `${article[0]}\n${author}`);
+  }
+
+  html = html.replace(/\n\s*<p class="page-header-byline"[\s\S]*?<\/p>/, "");
+  const byline =
+    `\n    <p class="page-header-byline" style="font-size:0.85rem;color:rgba(255,255,255,0.55);margin:0.9rem 0 0;">` +
+    `By <a href="/about.html" rel="author" style="color:inherit;text-decoration:underline;">${AUTHOR.name}</a> · Updated <time datetime="${dateIso}">${formatDate(dateIso)}</time></p>`;
+  return html.replace(/(<p class="page-header-sub">[\s\S]*?<\/p>)/, `$1${byline}`);
 }
