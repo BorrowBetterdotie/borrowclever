@@ -849,13 +849,14 @@ h1 { color: #ffffff; }
 .hub { background: #0c0c0c; padding: 1rem 6% 4rem; }
 .hub-inner { max-width: 1180px; margin: 0 auto; }
 .hub h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: #f0f0f0; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
-.hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.hub-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; }
 .hub-col h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22c55e; margin-bottom: 0.75rem; }
 .hub-col ul { list-style: none; padding: 0; margin: 0; }
 .hub-col li { margin: 0 0 0.6rem; }
 .hub-col a { font-size: 0.88rem; line-height: 1.45; color: rgba(255,255,255,0.82); text-decoration: none; }
 .hub-col a:hover { color: #4ade80; text-decoration: underline; }
 .research-latest { margin-top: 0.75rem; font-size: 0.8rem; color: #4ade80; line-height: 1.5; }
+@media (max-width: 1100px) { .hub-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { .hub-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
 @media (max-width: 520px) { .hub-grid { grid-template-columns: 1fr; } }
 </style>
@@ -1035,6 +1036,18 @@ h1 { color: #ffffff; }
           <li><a href="/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html">€10,000 Loan Over 5 Years: Bank vs Credit Union vs Avant Money</a></li>
           <li><a href="/examples/debt-consolidation-worked-example.html">Debt Consolidation Worked Example: Two Debts Into One Loan</a></li>
           <li><a href="/examples/representative-apr-vs-what-you-pay.html">Representative APR vs What You&#39;ll Actually Pay: A Real Example</a></li>
+        </ul>
+      </div>
+      <div class="hub-col">
+        <h3>Lenders</h3>
+        <ul>
+          <li><a href="/lenders/">All Irish lenders compared</a></li>
+          <li><a href="/lenders/aib.html">AIB personal loan, credit card and savings rates</a></li>
+          <li><a href="/lenders/an-post-money.html">An Post Money personal loan and credit card rates</a></li>
+          <li><a href="/lenders/avant-money.html">Avant Money personal loan and credit card rates</a></li>
+          <li><a href="/lenders/bank-of-ireland.html">Bank of Ireland personal loan, credit card and savings rates</a></li>
+          <li><a href="/lenders/ptsb.html">PTSB personal loan, credit card and savings rates</a></li>
+          <li><a href="/lenders/revolut.html">Revolut personal loan, credit card and savings rates</a></li>
         </ul>
       </div>
     </div>
