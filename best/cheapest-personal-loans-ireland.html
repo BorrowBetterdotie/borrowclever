@@ -117,6 +117,7 @@
 .rate-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rate-table .best td, .rate-table .best th { background: rgba(34,197,94,0.05); }
 .rate-table .rate { font-weight: 800; color: #22c55e; }
+.rate-table .m-only { display: none; }
 .rate-table .sub { display: block; font-size: 0.75rem; color: #777; font-weight: 400; margin-top: 0.2rem; }
 .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin: 1.25rem 0 1.75rem; }
 .info-box { background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2); border-radius: 12px; padding: 1.1rem 1.4rem; margin: 2rem 0 0; }
@@ -126,8 +127,9 @@
   .content { padding: 2rem 5%; }
   .rate-table td, .rate-table tbody th { padding: 0.7rem 0.6rem; }
   .rate-table .m-hide { display: none; }
+  .rate-table .m-only { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #4ade80; margin-bottom: 0.2rem; }
   .rate-table { font-size: 0.8rem; }
-  .rate-table thead th { white-space: normal; padding: 0.6rem; font-size: 0.62rem; }
+  .rate-table thead th, .rate-table thead th.num { white-space: normal; padding: 0.6rem; font-size: 0.62rem; }
   .rate-table .sub { font-size: 0.7rem; }
 }
 </style>

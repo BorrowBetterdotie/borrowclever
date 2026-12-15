@@ -88,6 +88,7 @@ ${JSON.stringify(jsonld, null, 2)}
 .rate-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rate-table .best td, .rate-table .best th { background: rgba(34,197,94,0.05); }
 .rate-table .rate { font-weight: 800; color: #22c55e; }
+.rate-table .m-only { display: none; }
 .rate-table .sub { display: block; font-size: 0.75rem; color: #777; font-weight: 400; margin-top: 0.2rem; }
 .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin: 1.25rem 0 1.75rem; }
 .info-box { background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2); border-radius: 12px; padding: 1.1rem 1.4rem; margin: 2rem 0 0; }
@@ -97,8 +98,9 @@ ${JSON.stringify(jsonld, null, 2)}
   .content { padding: 2rem 5%; }
   .rate-table td, .rate-table tbody th { padding: 0.7rem 0.6rem; }
   .rate-table .m-hide { display: none; }
+  .rate-table .m-only { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #4ade80; margin-bottom: 0.2rem; }
   .rate-table { font-size: 0.8rem; }
-  .rate-table thead th { white-space: normal; padding: 0.6rem; font-size: 0.62rem; }
+  .rate-table thead th, .rate-table thead th.num { white-space: normal; padding: 0.6rem; font-size: 0.62rem; }
   .rate-table .sub { font-size: 0.7rem; }
 }
 </style>
@@ -303,7 +305,7 @@ function savingsPage() {
     if (!top) continue;
     const taxFree = type === "State savings";
     const net = top.aer * 100 * (taxFree ? 1 : 0.67);
-    rows.push(`    <tr><th scope="row">${name}<span class="sub m-hide">${what}</span></th><td>${esc(top.lender)} ${esc(top.product)}${top.crossBorder ? '<span class="sub m-hide">Based outside Ireland</span>' : ""}</td><td class="num rate">${pct(top.aer)}</td><td class="num">${eur0(net)}${taxFree ? '<span class="sub">tax-free</span>' : ""}</td></tr>`);
+    rows.push(`    <tr><th scope="row" class="m-hide">${name}<span class="sub">${what}</span></th><td><span class="m-only type">${name}</span>${esc(top.lender)} ${esc(top.product)}${top.crossBorder ? '<span class="sub m-hide">Based outside Ireland</span>' : ""}</td><td class="num rate">${pct(top.aer)}</td><td class="num">${eur0(net)}${taxFree ? '<span class="sub">tax-free</span>' : ""}</td></tr>`);
   }
   const body = `
   ${f.ongoing ? `<div class="pick">
@@ -314,7 +316,7 @@ function savingsPage() {
 
   <h2>The best rate in each type of account</h2>
   <p>We pick the highest rate in each category that isn't a short introductory or bonus offer. "After tax" assumes 33% DIRT; State Savings are tax-free.</p>
-  ${table([["Account type"], ["Best account"], ["AER", "num"], ["€10,000 for a year, after tax", "num"]], rows)}
+  ${table([["Account type", "m-hide"], ["Best account"], ["AER", "num"], ["€10,000 for a year, after tax", "num wrap"]], rows)}
 
   ${f.headline ? `<h2>Why the top headline rate isn't our pick</h2>
   <p>${esc(f.headline.lender)}'s ${pct(f.headline.aer)} is higher, but it is an introductory or conditional rate. Several of the highest instant-access rates are, and some come from investment platforms where part of your cash can sit in money market funds, which are not deposits.</p>` : ""}
