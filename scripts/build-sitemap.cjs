@@ -47,6 +47,7 @@ function buildSitemap() {
     { loc: '/rate-tracker/', lastmod: lastModified('rate-tracker/index.html'),                   changefreq: 'weekly',  priority: '0.8' },
     { loc: '/calculator/',   lastmod: lastModified('calculator/index.html'),                   changefreq: 'monthly', priority: '0.8' },
     { loc: '/about.html',   lastmod: lastModified('about.html'),                    changefreq: 'monthly', priority: '0.4' },
+    { loc: '/contact.html', lastmod: lastModified('contact.html'),                  changefreq: 'monthly', priority: '0.3' },
     { loc: '/how-we-make-money.html', lastmod: lastModified('how-we-make-money.html'),          changefreq: 'monthly', priority: '0.4' },
     { loc: '/api-docs.html', lastmod: lastModified('api-docs.html'),                   changefreq: 'monthly', priority: '0.4' },
     { loc: '/privacy.html', lastmod: lastModified('privacy.html'),                    changefreq: 'monthly', priority: '0.2' },

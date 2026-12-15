@@ -38,13 +38,19 @@
   </url>
   <url>
     <loc>https://borrowclever.ie/about.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://borrowclever.ie/contact.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://borrowclever.ie/how-we-make-money.html</loc>
-    <lastmod>2026-09-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

@@ -171,6 +171,7 @@ ${bodyHtml}
   <a href="/" class="footer-logo">Borrow<span>Clever</span></a>
   <div class="footer-links">
     <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
     <a href="/how-we-make-money.html">How we make money</a>
     <a href="/api-docs.html">API</a>
     <a href="/privacy.html">Privacy Policy</a>
