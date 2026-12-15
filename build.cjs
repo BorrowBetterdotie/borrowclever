@@ -216,7 +216,7 @@ require('./scripts/build-sitemap.cjs');
   const jsonld = ldScript([
     org(),
     webpage(`${BASE}/loans.html`,
-      'Personal Loan Comparison Ireland 2026 | BorrowClever',
+      `Personal Loan Comparison Ireland ${dateIso.slice(0, 4)} | BorrowClever`,
       'Compare personal loans from every Irish lender — banks and credit unions — ranked by total cost of credit on a €10,000 loan. Independently verified.',
       dateIso),
     breadcrumb([
@@ -225,7 +225,7 @@ require('./scripts/build-sitemap.cjs');
     ]),
     faqPage(LOANS_FAQ),
     dataset(
-      'Irish Personal Loan Rates 2026',
+      `Irish Personal Loan Rates ${dateIso.slice(0, 4)}`,
       'Personal loan APRs from all major Irish lenders including banks and credit unions, ranked by total cost of credit on €10,000 over 5 years. Verified fortnightly.',
       `${BASE}/loans.html`,
       dateIso
@@ -250,7 +250,7 @@ require('./scripts/build-sitemap.cjs');
   const jsonld = ldScript([
     org(),
     webpage(`${BASE}/cards.html`,
-      'Credit Card Comparison Ireland 2026 | BorrowClever',
+      `Credit Card Comparison Ireland ${dateIso.slice(0, 4)} | BorrowClever`,
       'Compare Irish credit cards by representative APR with balance-transfer intro offers. Banks and fintechs, ranked independently. Verified fortnightly.',
       dateIso),
     breadcrumb([
@@ -259,7 +259,7 @@ require('./scripts/build-sitemap.cjs');
     ]),
     faqPage(CARDS_FAQ),
     dataset(
-      'Irish Credit Card Rates 2026',
+      `Irish Credit Card Rates ${dateIso.slice(0, 4)}`,
       'Representative APRs and balance-transfer offers for all Irish credit cards, ranked by total cost of credit. Verified fortnightly from CCPC.ie and issuer websites.',
       `${BASE}/cards.html`,
       dateIso
@@ -284,7 +284,7 @@ require('./scripts/build-sitemap.cjs');
   const jsonld = ldScript([
     org(),
     webpage(`${BASE}/savings.html`,
-      'Savings & Deposit Account Comparison Ireland 2026 | BorrowClever',
+      `Savings & Deposit Account Comparison Ireland ${dateIso.slice(0, 4)} | BorrowClever`,
       'Compare every deposit and savings account available to Irish savers — banks, An Post State Savings, credit unions, and EU digital banks — ranked by AER. Independently verified.',
       dateIso),
     breadcrumb([
@@ -293,7 +293,7 @@ require('./scripts/build-sitemap.cjs');
     ]),
     faqPage(SAVINGS_FAQ),
     dataset(
-      'Irish Savings & Deposit Account Rates 2026',
+      `Irish Savings & Deposit Account Rates ${dateIso.slice(0, 4)}`,
       'Deposit and savings account AERs from Irish banks, An Post State Savings, credit unions, and EU digital banks and marketplaces available to Irish savers. Verified periodically.',
       `${BASE}/savings.html`,
       dateIso
