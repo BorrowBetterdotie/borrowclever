@@ -4,6 +4,9 @@
 // sets it to the date of the last commit that changed the page's content
 // (scripts/lib/content-date.cjs), the same date sitemap.xml uses.
 //
+// api-docs.html and calculator/index.html have no builder that dates them
+// either (build-calculator.mjs only refreshes the calculator's script block).
+//
 // Guides keep their editorial dateModified (it drives the byline and title
 // year); loans/cards/savings/rate-tracker/examples are dated by their builders.
 //
@@ -17,7 +20,7 @@ const require = createRequire(import.meta.url);
 const { contentLastModified } = require("./lib/content-date.cjs");
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-export const PAGES = ["index.html", "about.html", "how-we-make-money.html", "how-we-check-rates.html", "privacy.html", "guides/index.html"];
+export const PAGES = ["index.html", "about.html", "how-we-make-money.html", "how-we-check-rates.html", "privacy.html", "guides/index.html", "api-docs.html", "calculator/index.html"];
 
 const check = process.argv.includes("--check");
 let stale = 0;
