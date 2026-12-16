@@ -6,10 +6,12 @@
 //
 //   loans-for/car-loans-ireland.html
 //   loans-for/home-improvement-loans-ireland.html
+//   loans-for/credit-union-loans-ireland.html
 //
 // Only purposes where the data says something specific get a page: a green
 // car loan, SBCI energy loans, home-improvement loans and lenders' maximum
-// amounts and terms. Wedding/holiday/education pages would just repeat the
+// amounts and terms, and credit unions (membership rules, the legal rate cap
+// and how their rates sit against the banks'). Wedding/holiday/education pages would just repeat the
 // personal-loan table, so they are deliberately not built (thin pages).
 //
 // Costs are on €10,000 over five years, the band every listed rate is quoted
@@ -128,9 +130,91 @@ function homePage() {
   });
 }
 
+// ── Credit union loans ─────────────────────────────────────────────────────
+// Credit unions aren't on CCPC's tool and most don't publish a rate, so we
+// list the ones we've confirmed plus the ILCU survey average, and cost every
+// row ourselves on €10,000 over five years (the ILCU average has no published
+// cost of credit). The comparison with banks lives in the CU vs bank guide;
+// this page is about getting a credit union loan.
+const CU_CAP = 12.68; // Credit Union Act 1997, s.38: 1% a month on the reducing balance
+function cuPage() {
+  const isCu = (p) => /credit union/i.test(`${p.badge || ""} ${p.lenderName || ""}`);
+  const cus = data.products.filter((p) => p.category === "loan" && isCu(p) && rateNum(p.rate));
+  if (!cus.length) return null;
+  // A lender's own published example where we have one (as on the other
+  // pages), otherwise our amortisation of the APR.
+  const cost = (apr, p) => p && money(p.costOfCredit) && money(p.monthly) ? { monthly: money(p.monthly), totalInterest: money(p.costOfCredit) } : amortize(10000, apr, 60);
+  // Highest APR any bank loan we list can reach ("Max APR 19.9%" in notes, Revolut's range).
+  const bankMax = Math.max(...loans.filter((p) => !isCu(p)).map((p) => Number((/Max APR ([\d.]+)%/.exec(p.notes || "") || [])[1]) || 0), L.revolutRange?.high || 0);
+  const bankMaxP = loans.find((p) => !isCu(p) && Number((/Max APR ([\d.]+)%/.exec(p.notes || "") || [])[1]) === bankMax);
+  const avg = cus.find((p) => /average/i.test(p.lenderName));
+  const named = cus.filter((p) => p !== avg).sort((a, b) => rateNum(a.rate) - rateNum(b.rate));
+  const bestCu = named[0] || avg;
+  const avgNote = (data.loansData.loans.find((l) => l.id === "cu-average")?.notes || "").replace(/\.?\s*Max legal rate.*$/, "");
+  const surveyWhen = (/(\w{3}\/\w{3} \d{4}|\w{3}[–-]\w{3} \d{4})/.exec(`${avgNote} ${avg?.notes || ""}`) || [])[1] || "";
+  const banksBelow = standard.filter((p) => !isCu(p) && rateNum(p.rate) < rateNum(bestCu.rate));
+  const sub = (p) => p === avg ? `ILCU-affiliated, survey${surveyWhen ? ` ${surveyWhen.replace("/", "–")}` : ""}` : /\(€[^)]+\)/.test(p.name) ? `Rate for ${/\((€[^)]+)\)/.exec(p.name)[1]}` : "";
+  const cuName = (p) => p === avg ? "Credit union average" : p.lenderName;
+  const cuRow = (p, i) => {
+    const c = cost(rateNum(p.rate), p);
+    return `    <tr${i === 0 ? ' class="best"' : ""}><th scope="row">${esc(cuName(p))}${sub(p) ? `<span class="sub">${esc(sub(p))}</span>` : ""}</th><td class="num rate">${esc(p.rate)}</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num">${p === avg ? "" : go(p)}</td></tr>`;
+  };
+  const capRow = (() => { const c = cost(CU_CAP); return `    <tr><th scope="row">Legal maximum<span class="sub">1% a month, any credit union</span></th><td class="num rate">${CU_CAP}%</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num"></td></tr>`; })();
+  const bankRow = (() => { const c = cost(rateNum(L.best.rate), L.best); return `    <tr><th scope="row">${esc(L.best.lenderName)}<span class="sub">Cheapest bank loan, for comparison</span></th><td class="num rate">${esc(L.best.rate)}</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num">${go(L.best)}</td></tr>`; })();
+  const CU_HEAD = [["Credit union"], ["APR", "num"], ["Monthly on €10k / 5 yrs", "num m-hide"], ["Interest on €10k / 5 yrs", "num"], ["", "num"]];
+  const b = cost(rateNum(bestCu.rate), bestCu), a = avg && cost(rateNum(avg.rate), avg), cap = cost(CU_CAP);
+  const body = `
+  <div class="pick">
+    <div class="pick-label">Lowest credit union rate we've confirmed</div>
+    <div class="pick-name">${esc(cuName(bestCu))}, ${esc(bestCu.rate)} APR</div>
+    <p>${eur0(b.totalInterest)} interest on €10,000 over five years${sub(bestCu) ? ` (${esc(sub(bestCu).toLowerCase())}; smaller loans may cost more)` : ""}.${a ? ` The average ILCU credit union charges ${esc(avg.rate)} (${eur0(a.totalInterest)}).` : ""} Your own credit union's rate is the one that counts: ask it for a quote.</p>
+  </div>
+
+  <h2>Credit union loan rates in Ireland</h2>
+  <p>Each credit union sets its own rates and most don't publish them, so there is no full table to compare. These are the rates we've confirmed, the national average, and the legal ceiling, each costed on €10,000 over five years.</p>
+  ${table(CU_HEAD, [...named.map((p, i) => cuRow(p, i)), avg && cuRow(avg, named.length ? -1 : 0), capRow, bankRow].filter(Boolean))}
+  <p>${banksBelow.length ? `${banksBelow.length === 1 ? "One bank loan we list is" : `${banksBelow.length} bank and fintech loans we list are`} cheaper than the best credit union rate here, so compare before you borrow: see <a href="/guides/credit-union-vs-bank-loan-ireland.html">credit union vs bank loans</a> or the <a href="/loans.html">full loan table</a>.` : `See how these compare with every bank loan in the <a href="/loans.html">full loan table</a>.`}</p>
+
+  <h2>Who can get a credit union loan?</h2>
+  <p>Only members. Every Irish credit union has a <strong>common bond</strong>, usually where you live or work, sometimes an employer or profession, and you can only join one whose bond you share. Most then expect you to save with them, often for a few months, before they'll lend, and some link how much you can borrow to your savings. If you need the money this week, a bank or fintech will usually be faster.</p>
+
+  <h2>What's different about borrowing from a credit union</h2>
+  <ul>
+    <li><strong>A legal rate cap.</strong> A credit union can't charge more than 1% a month on the reducing balance, which is ${CU_CAP}% APR. Banks and fintechs have no cap${bankMax > CU_CAP ? `: ${bankMaxP ? `${esc(bankMaxP.lenderName)}'s rates go up to ${pct(bankMax)} APR` : `rates on loans we list go up to ${pct(bankMax)} APR`}, depending on your credit record` : ""}.</li>
+    <li><strong>Interest on the reducing balance, and no penalty for paying early.</strong> Pay a lump sum off and you stop paying interest on it straight away.</li>
+    <li><strong>Loan protection insurance.</strong> Most credit unions include insurance that clears the loan if you die, at no direct cost to you. Ask yours whether it applies and up to what age.</li>
+    <li><strong>Your savings can count.</strong> Some credit unions lend against your shares at a lower rate, or let you borrow a multiple of what you've saved.</li>
+  </ul>
+
+  <h2>How to apply</h2>
+  <ol>
+    <li>Find a credit union whose common bond you fall under, on <a href="https://www.creditunion.ie/find-a-credit-union/" target="_blank" rel="noopener noreferrer">creditunion.ie</a>.</li>
+    <li>Join: bring photo ID and proof of address, and open a share (savings) account.</li>
+    <li>Ask for the APR and total cost of credit on the amount and term you need, and compare it with the banks.</li>
+    <li>Apply with recent payslips and bank statements. Many credit unions now take applications online or in their app.</li>
+  </ol>
+  <p>Try other amounts and terms in our <a href="/calculator/">loan calculator</a>.</p>`;
+  return articlePage({
+    path: "loans-for/credit-union-loans-ireland.html",
+    title: `Credit Union Loans Ireland ${year}: Rates, Rules and How to Apply`,
+    h1: "Credit union loans in Ireland",
+    description: `Credit union loan rates we've confirmed, from ${label(bestCu)} at ${bestCu.rate} APR${avg ? ` to the ${avg.rate} ILCU average` : ""}, the ${CU_CAP}% legal cap, who can join and how to apply.`,
+    eyebrow: "Credit union loans",
+    sub: `Confirmed credit union rates, the ILCU average and the legal cap, costed on €10,000 over five years, plus the membership rules and how to apply. Rates checked ${longDate(checked)}.`,
+    body,
+    faqs: [
+      { q: "What is the interest rate on a credit union loan in Ireland?", a: `It depends on the credit union: each sets its own. The lowest we've confirmed is ${label(bestCu)} at ${bestCu.rate} APR${avg ? `, and the ILCU average is ${avg.rate} APR` : ""}. By law no credit union can charge more than ${CU_CAP}% APR (1% a month). Rates checked ${longDate(checked)}.` },
+      { q: "Do I need to be a member to get a credit union loan?", a: "Yes. You must join a credit union whose common bond you share, usually where you live or work, and most want you to save with them for a while before they'll lend." },
+      { q: "Can I repay a credit union loan early?", a: "Yes. Interest is charged on the reducing balance and credit unions don't charge a penalty for paying early, so any extra you pay cuts the interest straight away." },
+      { q: "Is a credit union loan cheaper than a bank loan?", a: `Not always. ${banksBelow.length ? `${banksBelow.length === 1 ? "One bank loan we list beats" : `${banksBelow.length} bank and fintech loans we list beat`} the best credit union rate we've confirmed (${bestCu.rate}), ` : ""}the cheapest standard bank loan is ${label(L.best)} at ${L.best.rate} APR. Ask your credit union for a quote and compare the total cost of credit.` },
+    ],
+    crumbs, related: [{ href: "/guides/credit-union-vs-bank-loan-ireland.html", label: "Credit union vs bank loans: which is cheaper?" }, ...related], dateIso: checked,
+  });
+}
+
 // ── Write ──────────────────────────────────────────────────────────────────
 mkdirSync(new URL("loans-for/", root), { recursive: true });
-const pages = [carPage(), homePage()];
+const pages = [carPage(), homePage(), cuPage()].filter(Boolean);
 let stale = 0;
 for (const { path, html } of pages) {
   const file = new URL(path, root);
