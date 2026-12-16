@@ -1,0 +1,9 @@
+provider,product,savings_id,current_aer,scraped_aer,status,detail
+N26,Instant Savings (Standard plan),n26-instant-savings,0.3,0.3,OK,
+Raisin,Raisin Starter Account,raisin-starter,3.21,3.21,OK,
+Raisin,1-Year Fixed Term Deposit (best available),raisin-fixed-1yr,3.7,3.7,OK,
+Bunq,Savings Account,bunq-savings,3.11,3.11,OK,
+MoCo,High Interest Savings Account,moco-savings,2.1,2.1,OK,
+Bank of Ireland,Super Saver,boi-super-saver,3,3,OK,
+Bank of Ireland,31 Day Notice Account,boi-31-day-notice,1,1,OK,
+Bank of Ireland,Advantage Fixed Term Deposit (12 months),boi-advantage-fixed-term,2.4,2.4,OK,

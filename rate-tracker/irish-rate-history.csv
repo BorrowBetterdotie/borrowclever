@@ -334,3 +334,29 @@ date,category,lender,product,rate_pct,id
 2026-12-02,card,An Post Money,An Post Money Classic,22.9,anpost-card-classic
 2026-12-02,card,An Post Money,An Post Money Flex,15.7,anpost-card-flex
 2026-12-02,card,Avant Money,Avant Money One Card,22.9,avant-card-one
+2026-12-16,loan,Bank of Ireland,Bank of Ireland SBCI Home Energy Upgrade,3,boi-loan-sbci-energy
+2026-12-16,loan,AIB,AIB SBCI Home Energy Upgrade,3.55,aib-loan-sbci-energy
+2026-12-16,loan,PTSB,PTSB SBCI Home Energy Upgrade,4.2,ptsb-loan-sbci-energy
+2026-12-16,loan,AIB,AIB Green Personal Loan,6.4,aib-loan-green
+2026-12-16,loan,Bank of Ireland,Bank of Ireland Green Car / Home Improvement,6.5,boi-loan-green
+2026-12-16,loan,PTSB,PTSB Personal Loan,7.2,ptsb-loan-personal
+2026-12-16,loan,Bank of Ireland,Bank of Ireland Personal Loan,8.3,boi-loan-personal
+2026-12-16,loan,An Post Money,An Post Money Personal Loan,8.4,anpost-loan-personal
+2026-12-16,loan,Revolut,Revolut Personal Loan,6.5,revolut-loan-personal
+2026-12-16,loan,Avant Money,Avant Money Personal Loan (under €30k),8.5,avant-loan-personal
+2026-12-16,loan,AIB,AIB Home Improvement Loan,8.95,aib-loan-home
+2026-12-16,loan,First Choice CU,First Choice CU Personal Loan (€15k–€25k),8.84,firstchoice-loan-personal
+2026-12-16,loan,AIB,AIB Personal Loan,8.95,aib-loan-personal
+2026-12-16,loan,Credit Union average,Credit Union average Personal Loan — ILCU affiliated,10.42,cu-loan-average
+2026-12-16,card,AIB,AIB Click Visa,13.8,aib-card-click
+2026-12-16,card,AIB,AIB Platinum Visa,17,aib-card-platinum
+2026-12-16,card,Revolut,Revolut Credit Card,17.99,revolut-card
+2026-12-16,card,Bank of Ireland,Bank of Ireland Platinum Advantage,19.6,boi-card-platinum
+2026-12-16,card,Bank of Ireland,Bank of Ireland Affinity,20.2,boi-card-affinity
+2026-12-16,card,Bank of Ireland,Bank of Ireland Classic,22.1,boi-card-classic
+2026-12-16,card,PTSB,PTSB Ice Visa,22.53,ptsb-card-ice
+2026-12-16,card,Bank of Ireland,Bank of Ireland Aer Credit Card,22.7,boi-card-aer
+2026-12-16,card,AIB,AIB 'be',22.9,aib-card-be
+2026-12-16,card,An Post Money,An Post Money Classic,22.9,anpost-card-classic
+2026-12-16,card,An Post Money,An Post Money Flex,15.7,anpost-card-flex
+2026-12-16,card,Avant Money,Avant Money One Card,22.9,avant-card-one
