@@ -234,3 +234,8 @@ footer {
   body .compare-inner > .section-sub,
   body .compare-inner > .method-box { order: 2; margin-top: 1rem; }
 }
+
+/* "Short answer" box at the top of each guide (scripts/build-guide-answers.mjs) */
+.answer-first { background: rgba(34,197,94,0.07); border: 1px solid rgba(34,197,94,0.25); border-left: 3px solid #22c55e; border-radius: 12px; padding: 1.1rem 1.35rem; margin: 0 0 2rem; }
+.answer-first .answer-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22c55e; margin-bottom: 0.35rem; }
+.content .answer-first p { margin: 0; color: #f0f0f0; font-size: 1rem; line-height: 1.6; }

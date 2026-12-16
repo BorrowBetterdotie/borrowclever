@@ -86,6 +86,8 @@ jobs:
           git add data/savings.json
           # Product markup (APR/AER + checked date) on loans, cards and savings.html.
           node scripts/build-product-schema.mjs
+          # One-sentence 'Short answer' at the top of each guide, from the same rates.
+          node scripts/build-guide-answers.mjs
           # /llms.txt carries the headline rates and their checked dates.
           node scripts/build-llms-txt.mjs
 
@@ -96,7 +98,7 @@ jobs:
         run: |
           git config user.name "borrowclever-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add rates/ rate-tracker/ best/ lenders/ loans-for/ data/loan-bands.json examples/*-euro-loan-ireland.html calculator/*-*.html data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml llms.txt
+          git add rates/ rate-tracker/ best/ lenders/ loans-for/ data/loan-bands.json examples/*-euro-loan-ireland.html calculator/*-*.html data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml llms.txt guides/
           if git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
