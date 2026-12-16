@@ -131,33 +131,37 @@ function homePage() {
 }
 
 // ── Credit union loans ─────────────────────────────────────────────────────
-// Credit unions aren't on CCPC's tool and most don't publish a rate, so we
-// list the ones we've confirmed plus the ILCU survey average, and cost every
-// row ourselves on €10,000 over five years (the ILCU average has no published
-// cost of credit). The comparison with banks lives in the CU vs bank guide;
+// Credit unions aren't on CCPC's tool, so the named rates come from
+// data/credit-unions.json: personal loan APRs read from each credit union's own
+// site (checked fortnightly by scripts/check-credit-unions.mjs). The ILCU
+// survey average comes from products.json. Every row is costed on €10,000
+// over five years. The comparison with banks lives in the CU vs bank guide;
 // this page is about getting a credit union loan.
 const CU_CAP = 12.68; // Credit Union Act 1997, s.38: 1% a month on the reducing balance
 function cuPage() {
   const isCu = (p) => /credit union/i.test(`${p.badge || ""} ${p.lenderName || ""}`);
-  const cus = data.products.filter((p) => p.category === "loan" && isCu(p) && rateNum(p.rate));
-  if (!cus.length) return null;
+  const cuData = JSON.parse(readFileSync(new URL("data/credit-unions.json", root), "utf8"));
+  const cuChecked = cuData.meta.checked;
+  const avg = data.products.find((p) => p.category === "loan" && isCu(p) && /average/i.test(p.lenderName) && rateNum(p.rate));
+  const named = cuData.creditUnions.map((c) => ({ ...c, lenderName: c.name, rate: `${c.apr}%`, cu: true })).sort((a, b) => a.apr - b.apr);
+  if (!named.length) return null;
   // A lender's own published example where we have one (as on the other
   // pages), otherwise our amortisation of the APR.
   const cost = (apr, p) => p && money(p.costOfCredit) && money(p.monthly) ? { monthly: money(p.monthly), totalInterest: money(p.costOfCredit) } : amortize(10000, apr, 60);
   // Highest APR any bank loan we list can reach ("Max APR 19.9%" in notes, Revolut's range).
   const bankMax = Math.max(...loans.filter((p) => !isCu(p)).map((p) => Number((/Max APR ([\d.]+)%/.exec(p.notes || "") || [])[1]) || 0), L.revolutRange?.high || 0);
   const bankMaxP = loans.find((p) => !isCu(p) && Number((/Max APR ([\d.]+)%/.exec(p.notes || "") || [])[1]) === bankMax);
-  const avg = cus.find((p) => /average/i.test(p.lenderName));
-  const named = cus.filter((p) => p !== avg).sort((a, b) => rateNum(a.rate) - rateNum(b.rate));
-  const bestCu = named[0] || avg;
+  // Headline: the lowest rate that isn't a "from" rate, so it's one most members get.
+  const bestCu = named.find((c) => !c.from) || named[0];
   const avgNote = (data.loansData.loans.find((l) => l.id === "cu-average")?.notes || "").replace(/\.?\s*Max legal rate.*$/, "");
   const surveyWhen = (/(\w{3}\/\w{3} \d{4}|\w{3}[–-]\w{3} \d{4})/.exec(`${avgNote} ${avg?.notes || ""}`) || [])[1] || "";
   const banksBelow = standard.filter((p) => !isCu(p) && rateNum(p.rate) < rateNum(bestCu.rate));
-  const sub = (p) => p === avg ? `ILCU-affiliated, survey${surveyWhen ? ` ${surveyWhen.replace("/", "–")}` : ""}` : /\(€[^)]+\)/.test(p.name) ? `Rate for ${/\((€[^)]+)\)/.exec(p.name)[1]}` : "";
+  const sub = (p) => p === avg ? `ILCU-affiliated, survey${surveyWhen ? ` ${surveyWhen.replace("/", "–")}` : ""}` : p.cu ? [p.area, p.from ? "*Lowest rate in a range" : "", p.note].filter(Boolean).join(". ") : "";
+  const visit = (p) => `<a href="${esc(p.url)}" target="_blank" rel="nofollow noopener noreferrer">Source</a>`;
   const cuName = (p) => p === avg ? "Credit union average" : p.lenderName;
   const cuRow = (p, i) => {
     const c = cost(rateNum(p.rate), p);
-    return `    <tr${i === 0 ? ' class="best"' : ""}><th scope="row">${esc(cuName(p))}${sub(p) ? `<span class="sub">${esc(sub(p))}</span>` : ""}</th><td class="num rate">${esc(p.rate)}</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num">${p === avg ? "" : go(p)}</td></tr>`;
+    return `    <tr${p === bestCu ? ' class="best"' : ""}><th scope="row">${esc(cuName(p))}${sub(p) ? `<span class="sub">${esc(sub(p))}</span>` : ""}</th><td class="num rate">${esc(p.rate)}${p.from ? "*" : ""}</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num">${p === avg ? "" : p.cu ? visit(p) : go(p)}</td></tr>`;
   };
   const capRow = (() => { const c = cost(CU_CAP); return `    <tr><th scope="row">Legal maximum<span class="sub">1% a month, any credit union</span></th><td class="num rate">${CU_CAP}%</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num"></td></tr>`; })();
   const bankRow = (() => { const c = cost(rateNum(L.best.rate), L.best); return `    <tr><th scope="row">${esc(L.best.lenderName)}<span class="sub">Cheapest bank loan, for comparison</span></th><td class="num rate">${esc(L.best.rate)}</td><td class="num m-hide">${eur0(c.monthly)}</td><td class="num">${eur0(c.totalInterest)}</td><td class="num">${go(L.best)}</td></tr>`; })();
@@ -165,15 +169,15 @@ function cuPage() {
   const b = cost(rateNum(bestCu.rate), bestCu), a = avg && cost(rateNum(avg.rate), avg), cap = cost(CU_CAP);
   const body = `
   <div class="pick">
-    <div class="pick-label">Lowest credit union rate we've confirmed</div>
+    <div class="pick-label">Lowest standard credit union rate we've found</div>
     <div class="pick-name">${esc(cuName(bestCu))}, ${esc(bestCu.rate)} APR</div>
-    <p>${eur0(b.totalInterest)} interest on €10,000 over five years${sub(bestCu) ? ` (${esc(sub(bestCu).toLowerCase())}; smaller loans may cost more)` : ""}.${a ? ` The average ILCU credit union charges ${esc(avg.rate)} (${eur0(a.totalInterest)}).` : ""} Your own credit union's rate is the one that counts: ask it for a quote.</p>
+    <p>${eur0(b.totalInterest)} interest on €10,000 over five years. Open to members in ${esc(bestCu.area)}.${a ? ` The average ILCU credit union charges ${esc(avg.rate)} (${eur0(a.totalInterest)}).` : ""} You can only borrow from a credit union you can join, so your own credit union's rate is the one that counts.</p>
   </div>
 
   <h2>Credit union loan rates in Ireland</h2>
-  <p>Each credit union sets its own rates and most don't publish them, so there is no full table to compare. These are the rates we've confirmed, the national average, and the legal ceiling, each costed on €10,000 over five years.</p>
+  <p>Each credit union sets its own rates, and credit unions aren't on the CCPC's comparison tool. These are the personal loan rates ${named.length} credit unions publish on their own websites, checked on ${longDate(cuChecked)}, with the national average and the legal ceiling. Each is costed on €10,000 over five years; * marks the lowest rate in a range. Check who each one is open to before you compare.</p>
   ${table(CU_HEAD, [...named.map((p, i) => cuRow(p, i)), avg && cuRow(avg, named.length ? -1 : 0), capRow, bankRow].filter(Boolean))}
-  <p>${banksBelow.length ? `${banksBelow.length === 1 ? "One bank loan we list is" : `${banksBelow.length} bank and fintech loans we list are`} cheaper than the best credit union rate here, so compare before you borrow: see <a href="/guides/credit-union-vs-bank-loan-ireland.html">credit union vs bank loans</a> or the <a href="/loans.html">full loan table</a>.` : `See how these compare with every bank loan in the <a href="/loans.html">full loan table</a>.`}</p>
+  <p>${banksBelow.length ? `${banksBelow.length === 1 ? "One bank loan we list is" : `${banksBelow.length} bank and fintech loans we list are`} cheaper than ${esc(bestCu.name)}'s ${esc(bestCu.rate)}, the lowest standard credit union rate here, so compare before you borrow: see <a href="/guides/credit-union-vs-bank-loan-ireland.html">credit union vs bank loans</a> or the <a href="/loans.html">full loan table</a>.` : `See how these compare with every bank loan in the <a href="/loans.html">full loan table</a>.`}</p>
 
   <h2>Who can get a credit union loan?</h2>
   <p>Only members. Every Irish credit union has a <strong>common bond</strong>, usually where you live or work, sometimes an employer or profession, and you can only join one whose bond you share. Most then expect you to save with them, often for a few months, before they'll lend, and some link how much you can borrow to your savings. If you need the money this week, a bank or fintech will usually be faster.</p>
@@ -198,15 +202,15 @@ function cuPage() {
     path: "loans-for/credit-union-loans-ireland.html",
     title: `Credit Union Loans Ireland ${year}: Rates, Rules and How to Apply`,
     h1: "Credit union loans in Ireland",
-    description: `Credit union loan rates we've confirmed, from ${label(bestCu)} at ${bestCu.rate} APR${avg ? ` to the ${avg.rate} ILCU average` : ""}, the ${CU_CAP}% legal cap, who can join and how to apply.`,
+    description: `Personal loan rates from ${named.length} Irish credit unions, from ${named[0].rate} to ${named[named.length - 1].rate} APR, against the ${avg ? `${avg.rate} ILCU average and the ` : ""}${CU_CAP}% legal cap, plus who can join and how to apply.`,
     eyebrow: "Credit union loans",
-    sub: `Confirmed credit union rates, the ILCU average and the legal cap, costed on €10,000 over five years, plus the membership rules and how to apply. Rates checked ${longDate(checked)}.`,
+    sub: `Personal loan rates from ${named.length} credit unions' own websites, the ILCU average and the legal cap, costed on €10,000 over five years, plus the membership rules and how to apply. Credit union rates checked ${longDate(cuChecked)}.`,
     body,
     faqs: [
-      { q: "What is the interest rate on a credit union loan in Ireland?", a: `It depends on the credit union: each sets its own. The lowest we've confirmed is ${label(bestCu)} at ${bestCu.rate} APR${avg ? `, and the ILCU average is ${avg.rate} APR` : ""}. By law no credit union can charge more than ${CU_CAP}% APR (1% a month). Rates checked ${longDate(checked)}.` },
+      { q: "What is the interest rate on a credit union loan in Ireland?", a: `It depends on the credit union: each sets its own. Of the ${named.length} credit unions whose rates we list, standard personal loans run from ${named[0].rate} APR${named[0].from ? " (a from rate)" : ""} at ${named[0].name} to ${named[named.length - 1].rate} at ${named[named.length - 1].name}${avg ? `, and the ILCU average is ${avg.rate} APR` : ""}. By law no credit union can charge more than ${CU_CAP}% APR (1% a month). Checked ${longDate(cuChecked)}.` },
       { q: "Do I need to be a member to get a credit union loan?", a: "Yes. You must join a credit union whose common bond you share, usually where you live or work, and most want you to save with them for a while before they'll lend." },
       { q: "Can I repay a credit union loan early?", a: "Yes. Interest is charged on the reducing balance and credit unions don't charge a penalty for paying early, so any extra you pay cuts the interest straight away." },
-      { q: "Is a credit union loan cheaper than a bank loan?", a: `Not always. ${banksBelow.length ? `${banksBelow.length === 1 ? "One bank loan we list beats" : `${banksBelow.length} bank and fintech loans we list beat`} the best credit union rate we've confirmed (${bestCu.rate}), ` : ""}the cheapest standard bank loan is ${label(L.best)} at ${L.best.rate} APR. Ask your credit union for a quote and compare the total cost of credit.` },
+      { q: "Is a credit union loan cheaper than a bank loan?", a: `Not always. ${banksBelow.length ? `${banksBelow.length === 1 ? "One bank loan we list beats" : `${banksBelow.length} bank and fintech loans we list beat`} the lowest standard credit union rate we've found (${bestCu.name}, ${bestCu.rate}). ` : ""}The cheapest standard bank loan is ${label(L.best)} at ${L.best.rate} APR. Ask your credit union for a quote and compare the total cost of credit.` },
     ],
     crumbs, related: [{ href: "/guides/credit-union-vs-bank-loan-ireland.html", label: "Credit union vs bank loans: which is cheaper?" }, ...related], dateIso: checked,
   });

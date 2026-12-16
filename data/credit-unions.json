@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "checked": "2026-12-16",
+    "note": "Personal (standard) loan APRs published by individual credit unions on their own websites. Each credit union sets its own rates; most quote one rate for any amount. 'from' means the lowest rate in a range. Checked by hand; scripts/check-credit-unions.mjs confirms each figure is still on the source page during the fortnightly rate check."
+  },
+  "creditUnions": [
+    {
+      "id": "northeast",
+      "name": "North East Credit Union",
+      "area": "Dundalk, Co. Louth and Carrickmacross, Co. Monaghan",
+      "apr": 7.99,
+      "rate": 7.69,
+      "note": "Representative example: €10,000 over 5 years",
+      "url": "https://northeastcu.ie/personal-loan/",
+      "match": "7.99% APR"
+    },
+    {
+      "id": "eastcoast",
+      "name": "East Coast Credit Union",
+      "area": "Bray, Shankill, Enniskerry and nearby",
+      "apr": 7.12,
+      "rate": 6.9,
+      "from": true,
+      "note": "",
+      "url": "https://eastcoastcu.ie/loans/",
+      "match": "7.12% APR"
+    },
+    {
+      "id": "hsscu",
+      "name": "Health Services Staffs Credit Union",
+      "area": "Health service staff, and some other employers",
+      "apr": 8.83,
+      "note": "Personal loan, from its loan calculator",
+      "url": "https://www.hsscu.ie/loans/",
+      "match": "8.83%"
+    },
+    {
+      "id": "tuicu",
+      "name": "TUI Credit Union",
+      "area": "Teachers and the education sector",
+      "apr": 8.99,
+      "rate": 8.64,
+      "from": true,
+      "note": "",
+      "url": "https://tuicu.ie/loans/personal-loan/",
+      "match": "8.99%"
+    },
+    {
+      "id": "peoplefirst",
+      "name": "People First Credit Union",
+      "area": "Portlaoise, Co. Laois and nearby",
+      "apr": 9.2,
+      "rate": 8.99,
+      "note": "Representative example: €5,000 over 4 years",
+      "url": "https://peoplefirstcu.ie/personal-loan/",
+      "match": "9.2% APR"
+    },
+    {
+      "id": "capital",
+      "name": "Capital Credit Union",
+      "area": "South Dublin (Dundrum, Sandymount, Ballinteer)",
+      "apr": 9.28,
+      "rate": 8.9,
+      "note": "",
+      "url": "https://capitalcu.ie/loan/personal-loan/",
+      "match": "9.28% APR"
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix Credit Union",
+      "area": "Dublin 7, 15 and 22",
+      "apr": 9.33,
+      "note": "Representative APR; personal loans from 7.77% APR",
+      "url": "https://www.phoenixcu.ie/loans/personal-loan/",
+      "match": "9.33% APR"
+    },
+    {
+      "id": "firstchoice",
+      "name": "First Choice Credit Union",
+      "area": "Co. Mayo (Castlebar, Balla, Ballyhaunis)",
+      "apr": 9.82,
+      "note": "Representative example: €10,000 over 5 years; personal loans from 6.06% APR",
+      "url": "https://www.firstchoicecreditunion.ie/loans/personal-loans",
+      "match": "9.82%"
+    },
+    {
+      "id": "killarney",
+      "name": "Killarney Credit Union",
+      "area": "Killarney, Co. Kerry",
+      "apr": 10.5,
+      "rate": 10,
+      "note": "",
+      "url": "https://www.killarneycu.ie/loans/personal-loan/",
+      "match": "10.5% APR"
+    },
+    {
+      "id": "progressive",
+      "name": "Progressive Credit Union",
+      "area": "North Dublin city and Fingal",
+      "apr": 10.75,
+      "rate": 10.25,
+      "note": "Over €5,000; 12.13% APR up to €5,000",
+      "url": "https://progressivecu.ie/loans/personal-loan/",
+      "match": "10.75% APR"
+    },
+    {
+      "id": "northwest",
+      "name": "North West Credit Union",
+      "area": "Sligo, and parts of Leitrim and Roscommon",
+      "apr": 11.02,
+      "rate": 10.5,
+      "note": "",
+      "url": "https://www.nwcu.ie/loans/personal-loan/",
+      "match": "11.02%"
+    },
+    {
+      "id": "elevate",
+      "name": "Elevate Credit Union",
+      "area": "Cork (Douglas)",
+      "apr": 11.5,
+      "rate": 10.9,
+      "note": "",
+      "url": "https://elevatecu.ie/loans/personal-loan/",
+      "match": "11.5% APR"
+    }
+  ]
+}
