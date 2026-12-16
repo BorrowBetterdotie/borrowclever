@@ -96,6 +96,88 @@ function cardsSection() {
   return section(`Our analysis · rates checked ${longDate(f.checked)}`, "What these rates mean if you carry a balance", paras);
 }
 
+// ── Cards: "Which is the best credit card in Ireland for you?" ─────────────
+// Five picks above the table, one per need, chosen by rule from
+// data/cards.json so they move with each rate check. A pick is left out
+// rather than guessed when no card in the data matches its rule.
+const cardName = (c) => `${c.lender} ${c.product}`;
+const months = (s, re) => { const m = re.exec(s || ""); return m ? Number(m[1]) : 0; };
+const BT_ZERO = /0% on balance transfers(?: & purchases)? for (?:up to )?(\d+) months/i;
+const PURCHASE_ZERO = /0% on (?:balance transfers & )?purchases (?:for (?:up to )?(\d+) months|\((\d+) mths\))/i;
+const purchaseMonths = (c) => {
+  for (const s of [c.balanceTransferOffer, c.notes]) {
+    const m = PURCHASE_ZERO.exec(s || "");
+    if (m) return Number(m[1] || m[2]);
+  }
+  return 0;
+};
+const REWARD = /cash ?back|rewards|RevPoints|Avios/i;
+const sentence = (s, re) => (String(s || "").split(/(?<=\.)\s+/).find((x) => re.test(x)) || "").replace(/\.$/, "");
+const feeText = (c) => (c.annualFee ? `€${Number(c.annualFee).toFixed(2).replace(/\.00$/, "")} annual fee` : "no annual fee");
+
+function cardPicks() {
+  const f = cardFacts(data);
+  const cards = data.cardsData.cards.filter((c) => typeof c.apr === "number");
+  const byApr = (a, b) => a.apr - b.apr;
+  const picks = [];
+
+  if (f.low) {
+    picks.push(["Lowest standard APR", cardName(f.low), `${pct(f.low.apr)} APR, ${feeText(f.low)}. The cheapest card to carry a balance on: €2,000 for a year costs about ${eur0(f.interestLow)} in interest${f.low.balanceTransferOffer ? "" : ". There is no introductory offer"}.`]);
+  }
+
+  const bt = cards.filter((c) => months(c.balanceTransferOffer, BT_ZERO)).sort((a, b) => months(b.balanceTransferOffer, BT_ZERO) - months(a.balanceTransferOffer, BT_ZERO) || byApr(a, b));
+  if (bt.length) {
+    const [c, next] = bt;
+    const n = months(c.balanceTransferOffer, BT_ZERO);
+    const within = /within (\d+) days/i.exec(c.balanceTransferOffer)?.[1];
+    picks.push(["Balance transfers", cardName(c), `0% on balance transfers for ${n} months${within ? ` (move the balance within ${within} days of opening)` : ""}, then ${pct(c.apr)} APR, so plan to clear it before the offer ends.${next ? ` Next longest: ${cardName(next)}, ${months(next.balanceTransferOffer, BT_ZERO)} months.` : ""}`]);
+  }
+
+  const buy = cards.filter((c) => purchaseMonths(c)).sort((a, b) => purchaseMonths(b) - purchaseMonths(a) || byApr(a, b));
+  if (buy.length) {
+    const [c, next] = buy;
+    picks.push(["Spreading the cost of a purchase", cardName(c), `0% on purchases for ${purchaseMonths(c)} months, then the card's standard rate; ${feeText(c)}.${next ? ` Next longest: ${cardName(next)}, ${purchaseMonths(next)} months.` : ""}`]);
+  }
+
+  const rewards = cards.filter((c) => REWARD.test(c.notes || "")).sort(byApr);
+  if (rewards.length) {
+    const list = rewards.map((c) => {
+      const perk = sentence(c.notes, REWARD);
+      const salary = sentence(c.notes, /salary/i);
+      return `<li><strong>${esc(cardName(c))}:</strong> ${esc([perk, salary && salary.toLowerCase(), c.annualFee ? feeText(c) : ""].filter(Boolean).join(", "))}</li>`;
+    });
+    const aprs = rewards.map((c) => c.apr);
+    picks.push(["Rewards and cashback", rewards.length === 1 ? cardName(rewards[0]) : `${rewards.length} cards with rewards`, `Their APRs run from ${pct(Math.min(...aprs))} to ${pct(Math.max(...aprs))}, so rewards only pay if you clear the balance every month.`, `<ul class="card-pick-list">${list.join("")}</ul>`]);
+  }
+
+  const noFee = cards.filter((c) => !c.annualFee);
+  const fee = cards.filter((c) => c.annualFee).sort((a, b) => b.annualFee - a.annualFee);
+  picks.push(["Everyday spending you clear in full", `${noFee.length} of ${cards.length} cards with no annual fee`, `If you repay in full each month you pay no interest on any card, so the fee matters more than the APR.${fee.length ? ` Only ${fee.map((c) => `${cardName(c)} (${feeText(c)})`).join(" and ")} charge${fee.length === 1 ? "s" : ""} one.` : ""} Every card also carries €30 government stamp duty a year.`]);
+
+  const items = picks.map(([need, card, text, extra = ""]) => `      <div class="card-pick">
+        <h3>${esc(need)}</h3>
+        <div class="card-pick-name">${esc(card)}</div>
+        ${extra}<p>${esc(text)}</p>
+      </div>`).join("\n");
+  return `<!-- bc:card-picks:start -->
+<section class="card-picks" id="which-card">
+  <div class="card-picks-inner">
+    <div class="section-eyebrow">Choosing a card · offers checked ${longDate(f.checked)}</div>
+    <h2 class="section-title">Which is the best credit card in Ireland for you?</h2>
+    <p class="section-sub">The lowest-APR card is the cheapest only if you carry a balance. If you clear it every month, fees, introductory offers and rewards matter more. These picks come from the cards in the table below and change when the rates do. <a href="/how-we-check-rates.html">How we check rates</a>.</p>
+    <div class="card-picks-grid">
+${items}
+    </div>
+  </div>
+</section>
+<!-- bc:card-picks:end -->`;
+}
+function withCardPicks(html) {
+  const mark = /<!-- bc:card-picks:start -->[\s\S]*?<!-- bc:card-picks:end -->/;
+  if (!mark.test(html)) throw new Error("cards.html: missing <!-- bc:card-picks:start/end --> markers");
+  return html.replace(mark, () => cardPicks());
+}
+
 // ── Savings ────────────────────────────────────────────────────────────────
 function savingsSection() {
   const f = savingsFacts(data);
@@ -167,7 +249,7 @@ for (const [page, build] of [["loans.html", loansSection], ["cards.html", cardsS
   const html = read(page);
   if (!MARK.test(html)) throw new Error(`${page}: missing <!-- bc:analysis:start/end --> markers`);
   let out = html.replace(MARK, build());
-  if (page === "cards.html") out = withLowestCost(out);
+  if (page === "cards.html") out = withCardPicks(withLowestCost(out));
   if (out !== html) {
     stale++;
     if (check) console.log(`analysis out of date: ${page}`);
