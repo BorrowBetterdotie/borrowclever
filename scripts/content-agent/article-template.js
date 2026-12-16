@@ -8,7 +8,7 @@
  * getting site structure subtly wrong.
  */
 
-import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon } from '../lib/site-chrome.mjs';
+import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD } from '../lib/site-chrome.mjs';
 
 function escapeHtml(str) {
   return String(str)
@@ -112,8 +112,8 @@ ${socialImageMeta()}
 <script type="application/ld+json">
 ${escapeForInlineScript(JSON.stringify(jsonLd, null, 2))}
 </script>
-<link rel="stylesheet" href="/site.css">
-<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+${FONT_PRELOAD}
+${SITE_CSS_LINK}
 <style>
 .page-header { padding: 4rem 6%; }
 .page-header-inner { max-width: 860px; }
