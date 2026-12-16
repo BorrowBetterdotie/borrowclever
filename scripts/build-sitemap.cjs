@@ -33,6 +33,7 @@ function isRedirectStub(file) {
 const loansMeta = readMeta('loans.json');
 const cardsMeta = readMeta('cards.json');
 const savingsMeta = readMeta('savings.json');
+const currentMeta = readMeta('current-accounts.json');
 
 // A folder's index.html is listed by its folder URL (/guides/), matching the
 // page's canonical tag.
@@ -44,6 +45,7 @@ function buildSitemap() {
     { loc: '/loans.html',   lastmod: loansMeta.last_full_review,   changefreq: 'weekly',  priority: '0.9' },
     { loc: '/cards.html',   lastmod: cardsMeta.last_full_review,   changefreq: 'weekly',  priority: '0.9' },
     { loc: '/savings.html', lastmod: savingsMeta.last_full_review, changefreq: 'weekly',  priority: '0.9' },
+    { loc: '/current-accounts.html', lastmod: currentMeta.last_full_review, changefreq: 'monthly', priority: '0.8' },
     { loc: '/rate-tracker/', lastmod: lastModified('rate-tracker/index.html'),                   changefreq: 'weekly',  priority: '0.8' },
     { loc: '/calculator/',   lastmod: lastModified('calculator/index.html'),                   changefreq: 'monthly', priority: '0.8' },
     // Single-purpose calculators from scripts/build-calculators.mjs.
