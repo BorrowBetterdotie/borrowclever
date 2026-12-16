@@ -39,6 +39,7 @@ const BEST_CARDS = "best/lowest-interest-credit-cards-ireland.html";
 const BEST_SAVINGS = "best/best-savings-accounts-ireland.html";
 const CAR = "loans-for/car-loans-ireland.html";
 const HOME = "loans-for/home-improvement-loans-ireland.html";
+const CU_LOANS = "loans-for/credit-union-loans-ireland.html";
 const C_BORROW = "calculator/how-much-can-i-borrow.html";
 const C_PAYOFF = "calculator/credit-card-payoff.html";
 const C_BT = "calculator/balance-transfer.html";
@@ -46,12 +47,12 @@ const C_DIRT = "calculator/savings-after-dirt.html";
 
 // page → the pages it links to, most relevant first.
 export const RELATED = {
-  "loans.html": [BEST_LOANS, CAR, HOME, C_BORROW, CU, TCC, SEAI, DEBT, EX10K],
+  "loans.html": [BEST_LOANS, CAR, HOME, CU_LOANS, C_BORROW, CU, TCC, SEAI, DEBT, EX10K],
   "cards.html": [BEST_CARDS, C_PAYOFF, C_BT, BENEFITS, BT, APR],
   "savings.html": [BEST_SAVINGS, C_DIRT, INVEST, "current-accounts.html"],
   [BT]: [C_BT, BENEFITS, APR, DEBT, "cards.html"],
   [BENEFITS]: [BT, APR, EXAPR, "cards.html"],
-  [CU]: [EX10K, TCC, DEBT, SEAI, "loans.html"],
+  [CU]: [CU_LOANS, EX10K, TCC, DEBT, SEAI, "loans.html"],
   [DEBT]: [EXDEBT, BT, TCC, CU, "calculator/index.html", "loans.html"],
   [INVEST]: ["savings.html", C_DIRT, TCC, CU],
   [APR]: [EXAPR, TCC, BT, BENEFITS, "cards.html"],
