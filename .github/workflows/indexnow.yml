@@ -1,0 +1,71 @@
+name: IndexNow ping
+
+# After each successful GitHub Pages deploy, tell Bing and the other IndexNow
+# engines which pages' content changed since the previous successful deploy
+# (see scripts/indexnow-submit.mjs). Cloudflare's Crawler Hints only covers
+# files Cloudflare caches, which excludes the HTML pages.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment", "pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Comma-separated URLs to submit (leave empty to use the last deploy's changes)"
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # The deploy just finished for TO. FROM is the commit of the previous
+      # successful deploy, so changes from superseded (cancelled) deploys are
+      # still included.
+      - name: Work out the commit range
+        id: range
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TO: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          from=$(gh api "repos/${{ github.repository }}/actions/workflows/${{ github.event.workflow_run.workflow_id }}/runs?status=success&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != ${RUN_ID} and .head_sha != \"${TO}\")][0].head_sha // empty")
+          if [ -z "$from" ] || ! git cat-file -e "$from^{commit}" 2>/dev/null; then from="${TO}^"; fi
+          echo "from=$from" >> "$GITHUB_OUTPUT"
+          echo "to=$TO" >> "$GITHUB_OUTPUT"
+          echo "Range: $from..$TO"
+
+      - name: Submit changed pages
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          set +e
+          if [ -n "$URLS" ]; then
+            node scripts/indexnow-submit.mjs --urls "$URLS"
+          elif [ -n "${{ steps.range.outputs.from }}" ]; then
+            node scripts/indexnow-submit.mjs "${{ steps.range.outputs.from }}" "${{ steps.range.outputs.to }}"
+          else
+            node scripts/indexnow-submit.mjs "${{ github.sha }}^" "${{ github.sha }}"
+          fi
+          code=$?
+          if [ "$code" = 3 ]; then echo "::warning title=IndexNow::Not submitted, see the log"; exit 0; fi
+          exit $code
