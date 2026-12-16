@@ -168,7 +168,7 @@ ${field("rate", "Interest rate (% APR)", num("rate", 22.9, 'min="0" max="40" ste
 ${results([["r-time", "Time to clear"], ["r-interest", "Total interest"], ["r-12", "To clear in 12 months"]])}
   </section>
 
-  <h2>Why small payments cost so much</h2>
+  <h2>Why do small payments cost so much?</h2>
   <p>Card interest is charged monthly on what you still owe, so while the balance is high most of each payment goes on interest. Paying a little more each month shortens the time to clear and cuts the interest by more than you might expect. Every Irish credit card also costs €30 a year in government stamp duty, which this doesn't include.</p>
   <p>If you can't clear the balance quickly, a <a href="/calculator/balance-transfer.html">balance transfer</a> to a 0% card or a <a href="/loans.html">personal loan</a> at a lower rate may cost less.</p>`,
   faqs: [
