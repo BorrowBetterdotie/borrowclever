@@ -48,7 +48,7 @@ const C_DIRT = "calculator/savings-after-dirt.html";
 export const RELATED = {
   "loans.html": [BEST_LOANS, CAR, HOME, C_BORROW, CU, TCC, SEAI, DEBT, EX10K],
   "cards.html": [BEST_CARDS, C_PAYOFF, C_BT, BENEFITS, BT, APR],
-  "savings.html": [BEST_SAVINGS, C_DIRT, INVEST],
+  "savings.html": [BEST_SAVINGS, C_DIRT, INVEST, "current-accounts.html"],
   [BT]: [C_BT, BENEFITS, APR, DEBT, "cards.html"],
   [BENEFITS]: [BT, APR, EXAPR, "cards.html"],
   [CU]: [EX10K, TCC, DEBT, SEAI, "loans.html"],
@@ -63,6 +63,7 @@ const LABELS = {
   "loans.html": "Compare all personal loan rates",
   "cards.html": "Compare all Irish credit cards",
   "savings.html": "Compare Irish savings and deposit rates",
+  "current-accounts.html": "Compare Irish current account fees",
   "calculator/index.html": "Loan repayment and debt consolidation calculator",
   "rate-tracker/index.html": "Irish rate tracker: every rate change since June 2026",
   [C_BORROW]: "How much can I borrow? calculator",
@@ -129,7 +130,7 @@ for (const [page, targets] of Object.entries(RELATED)) {
 // appears on the homepage at the next build.
 const listDir = (dir) => readdirSync(new URL(dir + "/", root)).filter((f) => f.endsWith(".html") && f !== "index.html").sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((f) => `${dir}/${f}`);
 const HUB = [
-  ["Compare", ["loans.html", "cards.html", "savings.html", ...listDir("best"), ...listDir("loans-for")]],
+  ["Compare", ["loans.html", "cards.html", "savings.html", "current-accounts.html", ...listDir("best"), ...listDir("loans-for")]],
   ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", C_BORROW, C_PAYOFF, C_BT, C_DIRT, "how-we-check-rates.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
   ["Worked examples", listDir("examples")],

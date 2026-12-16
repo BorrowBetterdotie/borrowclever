@@ -14,6 +14,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { loadData, loanFacts, cardFacts, savingsFacts, longDate, label, pct } from "./lib/rate-facts.mjs";
+import { loadAccounts, currentAccountFacts } from "./build-current-accounts.mjs";
 
 const root = new URL("../", import.meta.url);
 const BASE = "https://borrowclever.ie";
@@ -34,7 +35,7 @@ function pageInfo(path) {
 
 // Sections in reading order: the first pattern a path matches wins.
 const SECTIONS = [
-  ["Rate tables", /^\/(loans|cards|savings)\.html$/],
+  ["Rate tables", /^\/(loans|cards|savings|current-accounts)\.html$/],
   ["Best and cheapest", /^\/best\//],
   ["Lenders", /^\/lenders\//],
   ["Loans by purpose", /^\/loans-for\//],
@@ -61,11 +62,12 @@ const byPath = (a, b) => (b.endsWith("/") - a.endsWith("/")) || a.localeCompare(
 for (const list of grouped.values()) list.sort(byPath);
 
 const d = loadData();
-const lf = loanFacts(d), cf = cardFacts(d), sf = savingsFacts(d);
+const lf = loanFacts(d), cf = cardFacts(d), sf = savingsFacts(d), ca = currentAccountFacts(loadAccounts());
 const facts = [
   lf.best && `- Cheapest standard personal loan: ${label(lf.best)} at ${lf.best.rate} APR, ${lf.best.costOfCredit} interest on €10,000 over 5 years (checked ${longDate(lf.checked)}).`,
   lf.gap && lf.worst && `- The dearest standard loan we list (${label(lf.worst)}) costs €${Math.round(lf.gap).toLocaleString("en-IE")} more on the same €10,000.`,
   cf.low && `- Lowest-APR credit card: ${cf.low.lender} ${cf.low.product} at ${pct(cf.low.apr)} APR (checked ${longDate(cf.checked)}).`,
+  ca.free.length && `- Current accounts with no monthly fee: ${ca.free.map((a) => `${a.provider} ${a.account}`).join(", ")}; AIB, Bank of Ireland and An Post Money charge €6 a month, PTSB €8 (checked ${longDate(ca.checked)}).`,
   sf.ongoing && `- Best easy-access savings rate without conditions: ${sf.ongoing.lender} ${sf.ongoing.product} at ${pct(sf.ongoing.aer)} AER (checked ${longDate(sf.checked)}).`,
 ].filter(Boolean);
 
