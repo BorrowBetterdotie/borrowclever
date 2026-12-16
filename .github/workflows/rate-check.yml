@@ -65,6 +65,22 @@ jobs:
         run: |
           node scripts/append-rate-history.mjs
           node scripts/build-rate-tracker.mjs
+
+      # Move the "Rates verified" stamp on loans.html, cards.html and
+      # savings.html to today. It only goes live when the PR below is merged,
+      # so merging is the sign-off that flagged rows were reviewed (see PR
+      # body). stamp-verified.mjs also moves meta.last_full_review in
+      # data/loans.json, data/cards.json and data/savings.json; data/savings.json
+      # is staged here, not in the commit step's list.
+      # It must run before the page builds below: they all print
+      # last_full_review as their "Rates checked" date.
+      - name: Stamp loans, cards and savings pages as verified
+        run: |
+          node scripts/stamp-verified.mjs
+          git add data/savings.json
+
+      - name: Rebuild pages from the stamped rates
+        run: |
           # "What changed since the last check" on loans/cards/savings
           node scripts/build-page-analysis.mjs
           node scripts/build-best-pages.mjs
@@ -74,16 +90,6 @@ jobs:
           node scripts/build-purpose-pages.mjs
           node scripts/build-amount-examples.mjs
           node scripts/build-calculators.mjs
-
-      # Move the "Rates verified" stamp on loans.html and cards.html to
-      # today. It only goes live when the PR below is merged, so merging is
-      # the sign-off that flagged rows were reviewed (see PR body).
-      # stamp-verified.mjs also moves savings.html and data/savings.json;
-      # data/savings.json is staged here, not in the commit step's list.
-      - name: Stamp loans, cards and savings pages as verified
-        run: |
-          node scripts/stamp-verified.mjs
-          git add data/savings.json
           # Product markup (APR/AER + checked date) on loans, cards and savings.html.
           node scripts/build-product-schema.mjs
           # One-sentence 'Short answer' at the top of each guide, from the same rates.
