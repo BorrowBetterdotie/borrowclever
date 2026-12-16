@@ -219,9 +219,18 @@ const PARSERS = {
 
   "An Post Money": (html, row) => {
     const id = row.products_json_id;
-    if (id === "anpost-card-classic") return pctNear(html, "classic");
-    if (id === "anpost-card-flex") return pctNear(html, "flex");
-    return pctNear(html, "personal loan") || pctNear(html, "fixed rate loan");
+    // The card page leads with "0% interest" offers, which the old keyword
+    // search returned as the rate. Classic's APR is stated once, in its terms:
+    // "Classic Credit Card balance transfer offer … Standard variable rate of
+    // 16.8% nominal, 22.9% Annual Percentage Rate (APR) will apply …".
+    if (id === "anpost-card-classic") return rateAfter(html, String.raw`Classic Credit Card balance transfer offer[^.]*\. Standard variable rate of \d{1,2}(?:\.\d{1,2})?% nominal, ` + RATE + String.raw` Annual Percentage Rate`);
+    // Flex's APR isn't stated on the page (only its 16.8% standard rate), so
+    // return null: the row then falls back to CCPC's figure, marked source=ccpc.
+    if (id === "anpost-card-flex") return null;
+    // Rate table rows: "€5,000 - €19,999 8.1% - 18.3% 8.4% - 19.9%" (amount band,
+    // fixed nominal range, APR range). The published figure is the lowest APR
+    // in the band covering €10,000; the old search returned the nominal 8.1%.
+    return aprForAmountTier(html, String.raw`€([\d,]+) [–-] €([\d,]+) \d{1,2}(?:\.\d{1,2})?% [–-] \d{1,2}(?:\.\d{1,2})?% ` + RATE + String.raw` [–-] `);
   },
 
   "Revolut": (html, row) => {
