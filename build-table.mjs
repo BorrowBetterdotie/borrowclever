@@ -131,7 +131,7 @@ const savingFigures = (() => {
     heroSaving: Math.round(cost(aib) - cost(bestStd)).toLocaleString("en-IE"),
     heroLabel: `${esc(bestStd.lenderName)} vs AIB personal loan, €10k over 5 yrs`,
     maxSaving: eur(cost(costliest) - cost(cheapest)),
-    maxLabel: "Max saving on €10k over 5 yrs, cheapest vs costliest loan listed",
+    maxLabel: "Max saving on €10k over 5 yrs, cheapest vs costliest lender-priced loan (excl. credit union average)",
   };
 })();
 const injectMarker = (html, tag, value, file) => {
