@@ -141,3 +141,24 @@ export async function fetchCcpcSavings(queryName) {
   }
   return result;
 }
+
+// ── Current accounts ─────────────────────────────────────────────────────
+// CCPC's "Compare current accounts" page (ccpc.ie, rebuilt 2026) loads every
+// listed account from this endpoint with an empty body (found 2026-12-16 from
+// that page's own network requests). Fees are Name/Value attributes, read
+// with ccpcAttr(); the monthly fee comes from
+// "Maintaining the account (quarterly fee):".
+export const CCPC_CURRENT_ACCOUNTS_URL = "https://compare.ccpc.ie/account/get-current-accounts";
+export const CCPC_CA_FEE = "Maintaining the account (quarterly fee):";
+
+export async function fetchCcpcCurrentAccounts() {
+  const result = await postJsonArray(CCPC_CURRENT_ACCOUNTS_URL, {});
+  if (!result.ok) return result;
+  const missing = result.data.filter(
+    (item) => typeof item.Id !== "number" || typeof item.ProviderName !== "string" || ccpcAttr(item, CCPC_CA_FEE) === undefined
+  );
+  if (missing.length > 0) {
+    return { ok: false, runStatus: "CCPC_SCHEMA_CHANGED_OR_UNAVAILABLE", detail: `${missing.length} of ${result.data.length} current accounts missing Id/ProviderName/"${CCPC_CA_FEE}" — CCPC's response shape may have changed, see docs/ccpc-endpoint-notes.md` };
+  }
+  return result;
+}

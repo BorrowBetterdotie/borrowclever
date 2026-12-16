@@ -2,7 +2,8 @@
   "meta": {
     "last_full_review": "2026-12-16",
     "ccpc": "https://www.ccpc.ie/manage-your-money/day-to-day-finances/compare-current-accounts/",
-    "stampDuty": "Government stamp duty on debit cards issued in Ireland: €0.12 per ATM withdrawal in Ireland, capped at €2.50 a year for an ATM-only card or €5 for a card also used for purchases, charged each January."
+    "stampDuty": "Government stamp duty on debit cards issued in Ireland: €0.12 per ATM withdrawal in Ireland, capped at €2.50 a year for an ATM-only card or €5 for a card also used for purchases, charged each January.",
+    "checkedBy": "scripts/check-current-accounts-ccpc.mjs compares every monthly fee with CCPC in the fortnightly rate check; fixes are made by hand from the provider's own page."
   },
   "accounts": [
     {
