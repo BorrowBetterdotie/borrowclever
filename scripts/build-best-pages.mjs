@@ -66,13 +66,13 @@ function loansPage() {
   <p>We rank by the total interest you pay on the same loan, €10,000 over 60 months, not by the monthly repayment. Two loans a few euro apart each month can be hundreds of euro apart in total.</p>
   ${table([["#", "m-hide"], ["Lender and loan"], ["APR", "num"], ["Monthly", "num m-hide"], ["Total interest", "num"]], rows)}
 
-  <h2>Why ${esc(f.best.lenderName)} comes out on top</h2>
+  <h2>Which bank has the cheapest personal loan in Ireland?</h2>
   <p>${esc(label(f.best))} has the lowest representative APR of the loans whose rate doesn't depend on your credit score. ${r && revolut ? `Revolut's ${pct(r.low)} is lower on paper, but it is the bottom of a ${pct(r.low)}–${pct(r.high)} range: at ${pct(r.high)} the same loan would cost about ${eur0(r.costAtHigh)} in interest. Get a Revolut quote, then compare it with ${esc(f.best.lenderName)}.` : ""}</p>
 
-  ${f.green ? `<h2>If the loan is for energy upgrades</h2>
+  ${f.green ? `<h2>Is there a cheaper loan for energy upgrades?</h2>
   <p>The SBCI Home Energy Upgrade loans are far cheaper: ${esc(label(f.green))} at ${esc(f.green.rate)} APR costs ${esc(f.green.costOfCredit)} on the same loan, ${eur0(f.greenSaving)} less than ${esc(f.best.lenderName)}. You need an SEAI grant, and most of the money must go on qualifying works. See <a href="/guides/seai-green-loan-eligibility.html">who qualifies</a>.</p>` : ""}
 
-  ${f.creditUnion ? `<h2>Credit unions</h2>
+  ${f.creditUnion ? `<h2>What do credit unions charge for a personal loan?</h2>
   <p>${esc(f.creditUnion.cu.lenderName)} charges ${esc(f.creditUnion.cu.rate)} APR, but credit-union rates vary from one to the next: the Irish League of Credit Unions' survey average is ${esc(f.creditUnion.avg.rate)}. Ask your own credit union for a quote. Our <a href="/guides/credit-union-vs-bank-loan-ireland.html">credit union vs bank guide</a> explains when they win.</p>` : ""}
 
   <p><a href="/loans.html">See the full loan comparison, including green loans →</a></p>`;
@@ -111,7 +111,7 @@ function cardsPage() {
   <p>The APR only matters for a balance you carry from month to month. Interest on €2,000 is approximate: a year's balance at the card's APR.</p>
   ${table([["#", "m-hide"], ["Card"], ["APR", "num"], ["Annual fee", "num m-hide"], ["Interest on €2,000", "num"]], rows)}
 
-  <h2>Which card is cheapest depends on how you pay</h2>
+  <h2>Which credit card is cheapest in Ireland?</h2>
   <ul>
     <li><strong>You carry a balance:</strong> pick the lowest APR. ${esc(f.low.lender)} ${esc(f.low.product)} at ${pct(f.low.apr)} is the cheapest we list.</li>
     <li><strong>You clear the balance every month:</strong> you pay no interest on any card, so choose on fees and perks. See <a href="/guides/credit-card-benefits-ireland.html">Irish credit card benefits ranked</a>.</li>
@@ -172,7 +172,7 @@ function savingsPage() {
   ${f.headline ? `<h2>Why the top headline rate isn't our pick</h2>
   <p>${esc(f.headline.lender)}'s ${pct(f.headline.aer)} is higher, but it is an introductory or conditional rate. Several of the highest instant-access rates are, and some come from investment platforms where part of your cash can sit in money market funds, which are not deposits.</p>` : ""}
 
-  <h2>Tax and protection</h2>
+  <h2>Is savings interest taxed in Ireland, and is my money protected?</h2>
   <p>Irish banks deduct 33% DIRT before paying interest. ${f.grossCount} of the accounts we list are based outside Ireland and pay interest gross, so you declare it and pay the DIRT yourself through Revenue. Deposits are protected up to €100,000 per person per bank by that bank's home-country scheme. ${f.bond ? `The ${esc(f.bond.product)} pays ${pct(f.bond.aer)} tax-free, which matches about ${pct(f.bondEquivalent)} from a taxed account, if you can hold it to maturity.` : ""}</p>
 
   <p><a href="/savings.html">See all ${accts.length} savings accounts we compare →</a></p>`;
