@@ -288,3 +288,19 @@ POST https://compare.ccpc.ie/regular-saving/get-regular-savings
 - On 2026-12-15, 18 of the 19 products mapped in `CCPC_MATCH` matched to the
   hundredth. The one difference was AIB's 1-year fixed term: CCPC showed 2.00%,
   and savings.json had the 2.25% AIB announced from 16 December 2026.
+
+## Current account endpoint (found 2026-12-16)
+
+`POST https://compare.ccpc.ie/account/get-current-accounts` with an empty JSON
+body (`{}`) returns every account in CCPC's "Compare current accounts" tool
+(14 on 2026-12-16: personal and student accounts from AIB, BOI, PTSB, An Post
+Money, the credit unions, EBS, Revolut and bunq). Found from the ccpc.ie page's
+own network requests; the old `TypeId: 1` on the loan endpoint returns only
+overdraft-style entries, not fees.
+
+Each entry has a stable numeric `Id`, `ProviderName`, `ProductName`,
+`LastEdited`, and numeric-keyed Name/Value attributes. The monthly fee comes
+from `"Maintaining the account (quarterly fee):"`, e.g. `"€18.00 **"` (÷ 3) or
+`"€11.97 (€3.99 billed monthly)"` (monthly as given); parsed by
+`scripts/lib/current-account-fee.mjs`. Used by
+`scripts/check-current-accounts-ccpc.mjs`, which matches by `Id`.
