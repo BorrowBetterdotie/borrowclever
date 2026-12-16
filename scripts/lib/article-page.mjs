@@ -6,13 +6,14 @@
 
 import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD, applySiteChrome, BASE } from "./site-chrome.mjs";
 import { esc, longDate } from "./rate-facts.mjs";
+import { SAME_AS } from "./same-as.mjs";
 
 export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso, extraLd = [] }) {
   const url = `${BASE}/${path}`;
   const jsonld = [
     { "@context": "https://schema.org", "@type": "Article", headline: h1, url, description, dateModified: dateIso, inLanguage: "en-IE",
       author: { "@type": "Person", name: "Luke Watters", url: `${BASE}/about.html` },
-      publisher: { "@type": "Organization", name: "BorrowClever", url: BASE } },
+      publisher: { "@type": "Organization", name: "BorrowClever", url: BASE, sameAs: SAME_AS } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
       ...crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 2, name: c.name, item: `${BASE}${c.href}` })),

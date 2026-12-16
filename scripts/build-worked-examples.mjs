@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD } from "./lib/site-chrome.mjs";
 import { amortize, payoff } from "../lib/amortization.mjs";
+import { SAME_AS } from "./lib/same-as.mjs";
 
 const BASE = "https://borrowclever.ie";
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -47,6 +48,7 @@ function page({ path, title, ogTitle, description, eyebrow, h1, sub, body, faqs,
       "@type": "Organization",
       name: "BorrowClever",
       url: BASE,
+      sameAs: SAME_AS,
       description: "Ireland's independent personal loan and credit card comparison service. Rates verified fortnightly from lender websites and CCPC.ie.",
     },
     {
@@ -57,7 +59,7 @@ function page({ path, title, ogTitle, description, eyebrow, h1, sub, body, faqs,
       description,
       dateModified: TODAY,
       inLanguage: "en-IE",
-      publisher: { "@type": "Organization", name: "BorrowClever", url: BASE },
+      publisher: { "@type": "Organization", name: "BorrowClever", url: BASE, sameAs: SAME_AS },
       isPartOf: { "@type": "WebSite", url: BASE, name: "BorrowClever" },
     },
     {

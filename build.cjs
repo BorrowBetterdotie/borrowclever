@@ -113,6 +113,7 @@ function org() {
     name: 'BorrowClever',
     url: BASE,
     logo: `${BASE}/logo.svg`,
+    sameAs: ['https://www.instagram.com/borrowclever/'],
     description: "Ireland's independent personal loan, credit card and savings comparison service. Rates verified periodically from provider websites and CCPC.ie.",
   };
 }

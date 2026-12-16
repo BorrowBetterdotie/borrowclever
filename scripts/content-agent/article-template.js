@@ -65,6 +65,7 @@ export function renderArticle({ title, metaDescription, bodyHtml, dateIso, slug,
       '@type': 'Organization',
       name: 'BorrowClever',
       url: 'https://borrowclever.ie',
+      sameAs: ['https://www.instagram.com/borrowclever/'],
       description: "Ireland's independent personal loan and credit card comparison service. Rates verified fortnightly from lender websites and CCPC.ie.",
     },
     {

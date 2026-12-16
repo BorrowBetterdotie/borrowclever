@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD } from "./lib/site-chrome.mjs";
+import { SAME_AS } from "./lib/same-as.mjs";
 
 const BASE = "https://borrowclever.ie";
 const history = JSON.parse(readFileSync(new URL("../rates/rate-history.json", import.meta.url), "utf8"));
@@ -424,6 +425,7 @@ const jsonld = [
     "@type": "Organization",
     name: "BorrowClever",
     url: BASE,
+    sameAs: SAME_AS,
     description: "Ireland's independent personal loan and credit card comparison service. Rates verified fortnightly from lender websites and CCPC.ie.",
   },
   {
@@ -453,7 +455,7 @@ const jsonld = [
     url: `${BASE}/rate-tracker/`,
     temporalCoverage: `${firstDate}/${lastDate}`,
     dateModified: lastDate,
-    creator: { "@type": "Organization", name: "BorrowClever", url: BASE },
+    creator: { "@type": "Organization", name: "BorrowClever", url: BASE, sameAs: SAME_AS },
     spatialCoverage: { "@type": "Place", name: "Ireland" },
     inLanguage: "en-IE",
     isAccessibleForFree: true,
