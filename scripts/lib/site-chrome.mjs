@@ -10,7 +10,22 @@
 //      applySiteChrome() over every hand-maintained HTML page, so editing a
 //      value here and rebuilding updates the whole site.
 
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
 export const BASE = "https://borrowclever.ie";
+
+// site.css is linked with a version tag taken from its own content, so a
+// change to the stylesheet gives every page a new URL and browsers fetch it at
+// once, instead of using a copy cached for up to 4 hours (Cloudflare's Browser
+// Cache TTL). Rebuild after editing site.css: `apply-site-chrome --check`
+// reports every page whose tag is out of date.
+export const SITE_CSS_VERSION = createHash("sha256")
+  .update(readFileSync(new URL("../../site.css", import.meta.url)))
+  .digest("hex")
+  .slice(0, 10);
+export const SITE_CSS_HREF = `/site.css?v=${SITE_CSS_VERSION}`;
+export const SITE_CSS_LINK = `<link rel="stylesheet" href="${SITE_CSS_HREF}">`;
 
 // Cloudflare dashboard → Analytics & Logs → Web Analytics → borrowclever.ie →
 // copy the `token` value from the JS snippet. Change it here only, then run
@@ -143,12 +158,13 @@ export function applySiteChrome(html, pagePath) {
 
   // <head> hygiene: one site.css link; the self-hosted font (@font-face in
   // site.css) is preloaded instead of loading Google Fonts.
+  // Every site.css link becomes the versioned one (SITE_CSS_LINK).
   let seenCss = false;
-  html = html.replace(/\n?<link rel="stylesheet" href="[./]*site\.css">/g, (m) => (seenCss ? "" : ((seenCss = true), m)));
+  html = html.replace(/\n?<link rel="stylesheet" href="[./]*site\.css(?:\?v=[^"]*)?">/g, (m) => (seenCss ? "" : ((seenCss = true), m.replace(/<link[^>]*>/, SITE_CSS_LINK))));
   html = html.replace(/\n?<link rel="preconnect" href="https:\/\/fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>/g, "");
   html = html.replace(/\n?<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/g, "");
   html = html.replace(/\n?<link rel="preload" href="\/fonts\/[^"]*"[^>]*>/g, "");
-  html = html.replace(/(<link rel="stylesheet" href="[./]*site\.css">)/, `${FONT_PRELOAD}\n$1`);
+  html = html.replace(/(<link rel="stylesheet" href="[./]*site\.css(?:\?v=[^"]*)?">)/, `${FONT_PRELOAD}\n$1`);
 
   html = applyGuideByline(html, pagePath);
 

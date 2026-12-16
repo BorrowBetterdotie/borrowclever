@@ -11,7 +11,7 @@
 // fortnightly workflow runs it after append-rate-history.mjs)
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon } from "./lib/site-chrome.mjs";
+import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD } from "./lib/site-chrome.mjs";
 
 const BASE = "https://borrowclever.ie";
 const history = JSON.parse(readFileSync(new URL("../rates/rate-history.json", import.meta.url), "utf8"));
@@ -508,8 +508,8 @@ ${socialImageMeta()}
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
 </script>
-<link rel="stylesheet" href="/site.css">
-<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+${FONT_PRELOAD}
+${SITE_CSS_LINK}
 <style>
 /* ── PAGE HEADER OVERRIDES (narrower layout) ── */
 .page-header { padding: 4rem 6%; background: #0c0c0c; }

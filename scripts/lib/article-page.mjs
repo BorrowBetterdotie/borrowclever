@@ -4,7 +4,7 @@
 // as the worked examples, Article + Breadcrumb + FAQ JSON-LD, and the result
 // run through applySiteChrome so apply-site-chrome.mjs --check stays clean.
 
-import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, applySiteChrome, BASE } from "./site-chrome.mjs";
+import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD, applySiteChrome, BASE } from "./site-chrome.mjs";
 import { esc, longDate } from "./rate-facts.mjs";
 
 export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso, extraLd = [] }) {
@@ -42,8 +42,8 @@ ${socialImageMeta()}
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
 </script>
-<link rel="stylesheet" href="/site.css">
-<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+${FONT_PRELOAD}
+${SITE_CSS_LINK}
 <style>
 .page-header { padding: 3.5rem 6%; background: #0c0c0c; }
 .page-header-inner { max-width: 860px; }

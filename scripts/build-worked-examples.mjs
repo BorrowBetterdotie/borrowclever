@@ -11,7 +11,7 @@
 // Run:  node scripts/build-worked-examples.mjs   (part of npm run build)
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon } from "./lib/site-chrome.mjs";
+import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LINK, FONT_PRELOAD } from "./lib/site-chrome.mjs";
 import { amortize, payoff } from "../lib/amortization.mjs";
 
 const BASE = "https://borrowclever.ie";
@@ -97,8 +97,8 @@ ${socialImageMeta()}
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
 </script>
-<link rel="stylesheet" href="/site.css">
-<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+${FONT_PRELOAD}
+${SITE_CSS_LINK}
 <style>
 /* ── PAGE HEADER OVERRIDES (narrower layout) ── */
 .page-header { padding: 4rem 6%; background: #0c0c0c; }
