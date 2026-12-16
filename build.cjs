@@ -82,7 +82,7 @@ const CARDS_FAQ = [
   },
   {
     q: 'How do balance-transfer offers work?',
-    a: 'An introductory balance-transfer offer lets you move debt from another card at a lower rate for a set period. Offers vary widely: some are 0% (Revolut: up to 6 months; PTSB Ice: 6 months; BOI Classic/Platinum Advantage/Aer: 7 months; Avant One Card: 9 months) while others are a reduced rate rather than 0% (AIB Platinum: 3.83% variable for 12 months; BOI Affinity: 2.9% fixed for 12 months). Several BOI offers are new-customer-only and an either/or choice with a 0% purchase offer. Some require the transfer within a deadline (Avant: 90 days from opening). Some have a balance cap (AIB Platinum: €5,000). All terms change frequently — always confirm directly with the issuer before applying.',
+    a: 'An introductory balance-transfer offer lets you move debt from another card at a lower rate for a set period. Offers vary widely: some are 0% (Revolut: up to 6 months; PTSB Ice: 6 months; BOI Classic/Platinum Advantage/Aer: 7 months; Avant One Card: 9 months; An Post Money Classic: 12 months) while others are a reduced rate rather than 0% (AIB Platinum: 3.83% variable for 12 months; BOI Affinity: 2.9% fixed for 12 months). Several BOI offers are new-customer-only and an either/or choice with a 0% purchase offer. Some require the transfer within a deadline (Avant and An Post Money Classic: 90 days from opening). Some have a balance cap (AIB Platinum: €5,000). All terms change frequently — always confirm directly with the issuer before applying.',
   },
   {
     q: 'What annual fees do Irish credit cards charge?',
