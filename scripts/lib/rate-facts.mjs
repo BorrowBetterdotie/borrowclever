@@ -117,7 +117,7 @@ export function cardFacts(d) {
   };
 }
 
-const CONDITIONAL = /new-customer|bonus|introductory|first \d+ months|offer/i;
+export const CONDITIONAL = /new-customer|bonus|introductory|first \d+ months|offer/i;
 
 export function savingsFacts(d) {
   const accts = d.savingsData.savings.filter((s) => typeof s.aer === "number");

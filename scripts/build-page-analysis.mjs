@@ -1,6 +1,8 @@
 // scripts/build-page-analysis.mjs
 // Writes the "Our analysis" section on loans.html, cards.html and savings.html,
-// between <!-- bc:analysis:start --> and <!-- bc:analysis:end -->.
+// between <!-- bc:analysis:start --> and <!-- bc:analysis:end -->, and the
+// "which one is best for you" picks on cards.html (bc:card-picks) and
+// savings.html (bc:savings-picks).
 //
 // The prose is hand-written for each page. Every number in it (euro costs,
 // rates, lender names, what changed since the last check) comes from
@@ -16,7 +18,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import {
   loadData, loanFacts, cardFacts, savingsFacts, rateMoves,
-  esc, eur0, pct, longDate, label,
+  esc, eur0, pct, longDate, label, CONDITIONAL,
 } from "./lib/rate-facts.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -199,6 +201,89 @@ function savingsSection() {
   return section(`Our analysis · rates checked ${longDate(f.checked)}`, "What these rates mean for €10,000 of savings", paras);
 }
 
+// ── Savings picks: "Which savings account is best for you?" ─────────────────
+// One pick per saving need, each the top-AER account in the table that fits it.
+// A pick whose accounts are missing from data/savings.json is left out.
+const firstSentence = (s) => (String(s || "").split(/(?<=\.)\s+/)[0] || "").replace(/\.$/, "");
+// Short display name: no parentheticals, and State Savings by product alone.
+const acctName = (a) => (a.accountType === "State savings" ? a.product : `${a.lender} ${a.product}`).replace(/\s*\([^)]*\)/g, "");
+const capText = (a) => String(a.maxDeposit || "").split(/[(;]/)[0].trim();
+const isOneYear = (a) => /\b(1 year|12 months)\b/i.test(a.term || "");
+const stateYears = (a) => Number(/(\d+)-Year/.exec(a.product || "")?.[1]) || null;
+
+function savingsPicks() {
+  const f = savingsFacts(data);
+  const accts = data.savingsData.savings.filter((s) => typeof s.aer === "number");
+  const byAer = (a, b) => b.aer - a.aer;
+  const of = (type) => accts.filter((s) => s.accountType === type).sort(byAer);
+  const picks = [];
+
+  if (f.ongoing) {
+    const o = f.ongoing;
+    const plan = (a) => (/plan/i.test(a.notes || "") ? " on its top plan" : "");
+    const taxed = of("Instant access").find((s) => s !== o && s.taxAtSource && !CONDITIONAL.test(s.notes || ""));
+    picks.push(["Easy access, no strings", acctName(o), [
+      `${pct(o.aer)} AER${plan(o)} with no introductory or bonus condition: €10,000 earns about ${eur0(o.aer * 100)} a year before tax.`,
+      /money market/i.test(o.notes || "") ? "Part of the cash is held in money market funds, which are not deposits." : "",
+      o.taxAtSource ? "" : "Interest is paid gross, so you declare and pay DIRT yourself.",
+      taxed ? `Best with DIRT deducted for you: ${acctName(taxed)}, ${pct(taxed.aer)}${plan(taxed)}.` : "",
+    ].filter(Boolean).join(" ")]);
+  }
+
+  if (f.headline) {
+    const h = f.headline;
+    picks.push(["The highest headline rate", acctName(h), `${firstSentence(h.notes)}. Check what the rate drops to afterwards before you move your savings for it.`]);
+  }
+
+  const reg = of("Regular saver");
+  if (reg.length) {
+    const top = reg.filter((s) => s.aer === reg[0].aer);
+    const list = top.map((s) => `<li><strong>${esc(acctName(s))}:</strong> ${esc([s.minDeposit && s.minDeposit !== "No minimum" ? `from ${s.minDeposit}` : "", capText(s) && (/cap/i.test(capText(s)) ? capText(s) : `up to ${capText(s)}`)].filter(Boolean).join(", "))}</li>`);
+    const names = top.map((s) => s.lender);
+    picks.push(["Saving a set amount each month", top.length === 1 ? acctName(top[0]) : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`,
+      `${top.length === 1 ? "" : "All pay "}${pct(top[0].aer)} AER on what you pay in each month, up to a limit. Some drop to a lower rate after the first year, so check the term in the table.`,
+      `<ul class="card-pick-list">${list.join("")}</ul>`]);
+  }
+
+  const fixed = of("Fixed term deposit").filter(isOneYear);
+  if (fixed.length) {
+    const [b] = fixed;
+    const irish = fixed.find((s) => !s.crossBorder);
+    picks.push(["Money you won't need for a year", acctName(b),
+      `${pct(b.aer)} AER fixed for a year: €10,000 earns about ${eur0(b.aer * 100)} before tax.${b.crossBorder && irish ? ` Best from an Irish bank: ${acctName(irish)}, ${pct(irish.aer)}.` : ""} You usually can't withdraw early without losing interest.`]);
+  }
+
+  if (f.bond) {
+    const b = f.bond;
+    const short = of("State savings").filter((s) => s !== b && stateYears(s)).sort((a, c) => stateYears(a) - stateYears(c))[0];
+    picks.push(["Tax-free, backed by the State", acctName(b),
+      `${pct(b.aer)} a year with no DIRT if held for ${String(b.term || "").split(" (")[0]}, the same as about ${pct(f.bondEquivalent)} from a taxable account.${short ? ` Shortest lock-in: ${short.product}, ${pct(short.aer)}.` : ""}`]);
+  }
+
+  const items = picks.map(([need, name, text, extra = ""]) => `      <div class="card-pick">
+        <h3>${esc(need)}</h3>
+        <div class="card-pick-name">${esc(name)}</div>
+        ${extra}<p>${esc(text)}</p>
+      </div>`).join("\n");
+  return `<!-- bc:savings-picks:start -->
+<section class="card-picks" id="which-account">
+  <div class="card-picks-inner">
+    <div class="section-eyebrow">Choosing an account · rates checked ${longDate(f.checked)}</div>
+    <h2 class="section-title">Which savings account is best for you?</h2>
+    <p class="section-sub">The best account depends on when you'll need the money, whether you're adding to it every month, and how the interest is taxed. The highest rate on the page is often an introductory offer. These picks come from the accounts in the table below and change when the rates do. <a href="/how-we-check-rates.html">How we check rates</a>.</p>
+    <div class="card-picks-grid">
+${items}
+    </div>
+  </div>
+</section>
+<!-- bc:savings-picks:end -->`;
+}
+function withSavingsPicks(html) {
+  const mark = /<!-- bc:savings-picks:start -->[\s\S]*?<!-- bc:savings-picks:end -->/;
+  if (!mark.test(html)) throw new Error("savings.html: missing <!-- bc:savings-picks:start/end --> markers");
+  return html.replace(mark, () => savingsPicks());
+}
+
 // ── Cards FAQ: "Which Irish credit card has the lowest overall cost?" ─────
 // Plain text, used both in the visible note card and in the FAQPage JSON-LD,
 // so the answer Google shows always names the card the table ranks first.
@@ -250,6 +335,7 @@ for (const [page, build] of [["loans.html", loansSection], ["cards.html", cardsS
   if (!MARK.test(html)) throw new Error(`${page}: missing <!-- bc:analysis:start/end --> markers`);
   let out = html.replace(MARK, build());
   if (page === "cards.html") out = withCardPicks(withLowestCost(out));
+  if (page === "savings.html") out = withSavingsPicks(out);
   if (out !== html) {
     stale++;
     if (check) console.log(`analysis out of date: ${page}`);
