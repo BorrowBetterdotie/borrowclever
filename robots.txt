@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+# Outbound lender links (/go/ redirects to the lender), the keyed rates API
+# (401 without a key; documented at /api-docs.html) and Cloudflare's own
+# email-protection path: nothing for search engines to index.
+Disallow: /go/
+Disallow: /api/
+Disallow: /cdn-cgi/
 
 Sitemap: https://borrowclever.ie/sitemap.xml

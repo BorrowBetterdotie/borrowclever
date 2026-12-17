@@ -9,7 +9,7 @@ import { esc, longDate } from "./rate-facts.mjs";
 import { SAME_AS } from "./same-as.mjs";
 
 export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso, extraLd = [] }) {
-  const url = `${BASE}/${path}`;
+  const url = `${BASE}/${path.replace(/(^|\/)index\.html$/, "$1")}`; // a folder index is canonical at its folder URL
   const jsonld = [
     { "@context": "https://schema.org", "@type": "Article", headline: h1, url, description, dateModified: dateIso, inLanguage: "en-IE",
       author: { "@type": "Person", name: "Luke Watters", url: `${BASE}/about.html` },
@@ -18,8 +18,8 @@ export function articlePage({ path, title, h1, description, eyebrow, sub, body, 
       { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
       ...crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 2, name: c.name, item: `${BASE}${c.href}` })),
       { "@type": "ListItem", position: crumbs.length + 2, name: eyebrow, item: url } ] },
-    { "@context": "https://schema.org", "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    ...(faqs.length ? [{ "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
     ...extraLd,
   ];
   const html = `<!DOCTYPE html>
