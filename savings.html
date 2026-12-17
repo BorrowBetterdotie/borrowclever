@@ -841,6 +841,20 @@ tbody tr.section-row:first-child td { border-top: none; }
 }
 
 /* ── DARK THEME ── */
+/* "Which savings account is best for you?" (written by scripts/build-page-analysis.mjs) */
+.card-picks { padding: 3rem 6% 0; }
+.card-picks-inner { max-width: 1280px; margin: 0 auto; }
+.card-picks .section-sub a { color: #22c55e; font-weight: 600; text-decoration: underline; }
+.card-picks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.card-pick { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.25rem; }
+.card-pick h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22c55e; margin-bottom: 0.35rem; }
+.card-pick-name { font-size: 1rem; font-weight: 800; color: #f0f0f0; margin-bottom: 0.45rem; letter-spacing: -0.01em; }
+.card-pick p { font-size: 0.82rem; color: rgba(255,255,255,0.88); line-height: 1.6; margin: 0; }
+.card-pick-list { list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.88); line-height: 1.5; }
+.card-pick-list li { margin-bottom: 0.35rem; }
+.card-pick-list strong { color: #f0f0f0; }
+@media (max-width: 600px) { .card-picks { padding: 2rem 4% 0; } }
+
 .page-header { background: #0c0c0c; }
 .section-eyebrow { color: #22c55e; }
 .section-title { color: #f0f0f0; }
@@ -960,6 +974,43 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
     </div>
   </div>
 </div>
+
+<!-- bc:savings-picks:start -->
+<section class="card-picks" id="which-account">
+  <div class="card-picks-inner">
+    <div class="section-eyebrow">Choosing an account · rates checked 16 December 2026</div>
+    <h2 class="section-title">Which savings account is best for you?</h2>
+    <p class="section-sub">The best account depends on when you'll need the money, whether you're adding to it every month, and how the interest is taxed. The highest rate on the page is often an introductory offer. These picks come from the accounts in the table below and change when the rates do. <a href="/how-we-check-rates.html">How we check rates</a>.</p>
+    <div class="card-picks-grid">
+      <div class="card-pick">
+        <h3>Easy access, no strings</h3>
+        <div class="card-pick-name">Trading212 Cash</div>
+        <p>2.8% AER with no introductory or bonus condition: €10,000 earns about €280 a year before tax. Part of the cash is held in money market funds, which are not deposits. Interest is paid gross, so you declare and pay DIRT yourself. Best with DIRT deducted for you: Revolut Instant Access Savings, 2.75% on its top plan.</p>
+      </div>
+      <div class="card-pick">
+        <h3>The highest headline rate</h3>
+        <div class="card-pick-name">Trade Republic Interest on Cash</div>
+        <p>4.07% AER is a new-customer offer on balances up to €20,000, running until 1 March 2027. Check what the rate drops to afterwards before you move your savings for it.</p>
+      </div>
+      <div class="card-pick">
+        <h3>Saving a set amount each month</h3>
+        <div class="card-pick-name">AIB, Bank of Ireland and EBS</div>
+        <ul class="card-pick-list"><li><strong>AIB Online Saver:</strong> from €10/month, up to €1,000/month</li><li><strong>Bank of Ireland Super Saver:</strong> €30,000 balance cap</li><li><strong>EBS Family Savings Account:</strong> from €100/month, up to €1,000/month, plus a €1,000 initial lodgement</li></ul><p>All pay 3% AER on what you pay in each month, up to a limit. Some drop to a lower rate after the first year, so check the term in the table.</p>
+      </div>
+      <div class="card-pick">
+        <h3>Money you won&#39;t need for a year</h3>
+        <div class="card-pick-name">Raisin 1-Year Fixed Term Deposit</div>
+        <p>3.7% AER fixed for a year: €10,000 earns about €370 before tax. Best from an Irish bank: Bank of Ireland Advantage Fixed Term Deposit, 2.4%. You usually can&#39;t withdraw early without losing interest.</p>
+      </div>
+      <div class="card-pick">
+        <h3>Tax-free, backed by the State</h3>
+        <div class="card-pick-name">10-Year National Solidarity Bond</div>
+        <p>2.66% a year with no DIRT if held for 10 years, the same as about 3.97% from a taxable account. Shortest lock-in: 3-Year Savings Bond, 1.96%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- bc:savings-picks:end -->
 
 <!-- TABLE -->
 <div class="compare-section">
