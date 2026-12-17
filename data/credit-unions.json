@@ -5,16 +5,6 @@
   },
   "creditUnions": [
     {
-      "id": "northeast",
-      "name": "North East Credit Union",
-      "area": "Dundalk, Co. Louth and Carrickmacross, Co. Monaghan",
-      "apr": 7.99,
-      "rate": 7.69,
-      "note": "Representative example: €10,000 over 5 years",
-      "url": "https://northeastcu.ie/personal-loan/",
-      "match": "7.99% APR"
-    },
-    {
       "id": "eastcoast",
       "name": "East Coast Credit Union",
       "area": "Bray, Shankill, Enniskerry and nearby",
@@ -24,6 +14,16 @@
       "note": "",
       "url": "https://eastcoastcu.ie/loans/",
       "match": "7.12% APR"
+    },
+    {
+      "id": "northeast",
+      "name": "North East Credit Union",
+      "area": "Dundalk, Co. Louth and Carrickmacross, Co. Monaghan",
+      "apr": 7.99,
+      "rate": 7.69,
+      "note": "Representative example: €10,000 over 5 years",
+      "url": "https://northeastcu.ie/personal-loan/",
+      "match": "7.99% APR"
     },
     {
       "id": "hsscu",
@@ -46,6 +46,16 @@
       "match": "8.99%"
     },
     {
+      "id": "life",
+      "name": "Life Credit Union",
+      "area": "Naas, Co. Kildare",
+      "apr": 9.11,
+      "rate": 8.75,
+      "note": "€10,000–€24,999; 10.74% APR under €10,000",
+      "url": "https://lifecu.ie/standard-personal-loans/",
+      "match": "9.11%"
+    },
+    {
       "id": "peoplefirst",
       "name": "People First Credit Union",
       "area": "Portlaoise, Co. Laois and nearby",
@@ -54,6 +64,16 @@
       "note": "Representative example: €5,000 over 4 years",
       "url": "https://peoplefirstcu.ie/personal-loan/",
       "match": "9.2% APR"
+    },
+    {
+      "id": "kildare",
+      "name": "Kildare Credit Union",
+      "area": "Kildare town and Kilcullen, Co. Kildare",
+      "apr": 9.27,
+      "rate": 8.9,
+      "note": "",
+      "url": "https://kildarecu.ie/loans/standard-loan/",
+      "match": "9.27% APR"
     },
     {
       "id": "capital",
@@ -75,6 +95,16 @@
       "match": "9.33% APR"
     },
     {
+      "id": "listowel",
+      "name": "Listowel Credit Union",
+      "area": "Listowel, Co. Kerry",
+      "apr": 9.42,
+      "rate": 9,
+      "note": "",
+      "url": "https://www.listowelcu.ie/Personal-Loan",
+      "match": "9.42% APR"
+    },
+    {
       "id": "firstchoice",
       "name": "First Choice Credit Union",
       "area": "Co. Mayo (Castlebar, Balla, Ballyhaunis)",
@@ -82,6 +112,16 @@
       "note": "Representative example: €10,000 over 5 years; personal loans from 6.06% APR",
       "url": "https://www.firstchoicecreditunion.ie/loans/personal-loans",
       "match": "9.82%"
+    },
+    {
+      "id": "cairde",
+      "name": "Cairde Credit Union",
+      "area": "Dungarvan and Cappoquin, Co. Waterford",
+      "apr": 10.46,
+      "rate": 9.99,
+      "note": "",
+      "url": "https://www.cairdecu.ie/loans/standard-loan/",
+      "match": "10.46% APR"
     },
     {
       "id": "killarney",
@@ -92,6 +132,16 @@
       "note": "",
       "url": "https://www.killarneycu.ie/loans/personal-loan/",
       "match": "10.5% APR"
+    },
+    {
+      "id": "ashbourne",
+      "name": "Ashbourne Credit Union",
+      "area": "Ashbourne, Co. Meath",
+      "apr": 10.52,
+      "rate": 9.99,
+      "note": "",
+      "url": "https://ashbournecu.ie/our-loans/standard-loan/",
+      "match": "10.52% APR"
     },
     {
       "id": "progressive",
@@ -114,6 +164,26 @@
       "match": "11.02%"
     },
     {
+      "id": "nenagh",
+      "name": "Nenagh Credit Union",
+      "area": "Nenagh, Co. Tipperary",
+      "apr": 11.02,
+      "rate": 10.5,
+      "note": "",
+      "url": "https://nenaghcu.ie/borrow/standard-loan/",
+      "match": "11.02% APR"
+    },
+    {
+      "id": "claddagh",
+      "name": "Claddagh Credit Union",
+      "area": "Galway",
+      "apr": 11.02,
+      "rate": 10.5,
+      "note": "",
+      "url": "https://hub.claddaghcu.ie/personal-2021/",
+      "match": "11.02% APR"
+    },
+    {
       "id": "elevate",
       "name": "Elevate Credit Union",
       "area": "Cork (Douglas)",
@@ -122,6 +192,16 @@
       "note": "",
       "url": "https://elevatecu.ie/loans/personal-loan/",
       "match": "11.5% APR"
+    },
+    {
+      "id": "premier",
+      "name": "Premier Credit Union",
+      "area": "Thurles, Co. Tipperary and Urlingford, Co. Kilkenny",
+      "apr": 12.68,
+      "rate": 11.95,
+      "note": "At the legal maximum",
+      "url": "https://premiercu.ie/loans/standard-loan/",
+      "match": "APR 12.68%"
     }
   ]
 }

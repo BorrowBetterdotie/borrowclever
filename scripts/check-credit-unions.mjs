@@ -25,7 +25,10 @@ export function pageText(html) {
   return String(html)
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&#8211;|&ndash;/g, "–")
+    .replace(/&nbsp;/g, " ").replace(/&ndash;/g, "–").replace(/&percnt;/g, "%")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
 }
 

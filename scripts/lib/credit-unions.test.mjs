@@ -24,4 +24,6 @@ test("figures are found despite markup and spacing", () => {
   assert.ok(hasFigure(text, "9.28% APR"));
   assert.ok(!hasFigure(text, "9.82% APR"));
   assert.deepEqual(aprFigures(text), ["9.28% APR"]);
+  assert.ok(hasFigure(pageText("rate of *9&#37; (9.42&#37; APR)."), "9.42% APR"), "numeric entities");
+  assert.ok(hasFigure(pageText("10&#x25;&nbsp;APR"), "10% APR"), "hex entities");
 });
