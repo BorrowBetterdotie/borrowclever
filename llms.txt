@@ -43,6 +43,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 
 ## Worked examples
 
+- [Irish Loan Examples 2026: Repayments by Amount and Worked Calculations](https://borrowclever.ie/examples/): What €5,000 to €30,000 loans cost at every Irish lender, plus worked examples of debt consolidation and representative APR, calculated from current rates.
 - [€5,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/5000-euro-loan-ireland.html): What a €5,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: An Post Money Personal Loan at 8.4%, €102 a month over five years.
 - [€10,000 Loan Over 5 Years: Bank vs Credit Union vs Avant Money](https://borrowclever.ie/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html): Full repayment comparison on a €10,000 loan over 60 months: PTSB Personal Loan costs €1,873 in interest vs €2,734 at the credit union average (ilcu) — with the complete month-by-month schedule.
 - [€15,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/15000-euro-loan-ireland.html): What a €15,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: PTSB Personal Loan at 7.2%, €297 a month over five years.

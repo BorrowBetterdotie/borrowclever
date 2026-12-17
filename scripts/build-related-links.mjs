@@ -47,7 +47,7 @@ const C_DIRT = "calculator/savings-after-dirt.html";
 
 // page → the pages it links to, most relevant first.
 export const RELATED = {
-  "loans.html": [BEST_LOANS, CAR, HOME, CU_LOANS, C_BORROW, CU, TCC, SEAI, DEBT, EX10K],
+  "loans.html": [BEST_LOANS, CAR, HOME, CU_LOANS, C_BORROW, CU, TCC, SEAI, DEBT, EX10K, "examples/index.html"],
   "cards.html": [BEST_CARDS, C_PAYOFF, C_BT, BENEFITS, BT, APR],
   "savings.html": [BEST_SAVINGS, C_DIRT, INVEST, "current-accounts.html"],
   [BT]: [C_BT, BENEFITS, APR, DEBT, "cards.html"],
@@ -134,10 +134,11 @@ const HUB = [
   ["Compare", ["loans.html", "cards.html", "savings.html", "current-accounts.html", ...listDir("best"), ...listDir("loans-for")]],
   ["Tools and data", ["rate-tracker/index.html", "calculator/index.html", C_BORROW, C_PAYOFF, C_BT, C_DIRT, "how-we-check-rates.html", "api-docs.html"]],
   ["Guides", listDir("guides")],
-  ["Worked examples", listDir("examples")],
+  ["Worked examples", ["examples/index.html", ...listDir("examples")]],
   ["Lenders", ["lenders/index.html", ...listDir("lenders")]],
 ];
 LABELS["lenders/index.html"] ??= "All Irish lenders compared";
+LABELS["examples/index.html"] ??= "All worked loan examples";
 LABELS["api-docs.html"] ??= "Irish loan and card rates API";
 LABELS["how-we-check-rates.html"] ??= "How we check rates";
 {
