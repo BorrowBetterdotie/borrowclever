@@ -175,68 +175,6 @@ h1 {
   flex-shrink: 0;
 }
 
-/* RIGHT — bold bg panel */
-.hero-right {
-  background: #0f4a2a;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 2.5rem;
-}
-
-/* decorative shapes */
-.hero-right::before {
-  content: '';
-  position: absolute;
-  top: -80px; right: -80px;
-  width: 340px; height: 340px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.05);
-}
-
-.hero-right::after {
-  content: '';
-  position: absolute;
-  bottom: -60px; left: -60px;
-  width: 260px; height: 260px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.04);
-}
-
-/* floating mini card — top right */
-.mini-card {
-  position: absolute;
-  top: 2.5rem;
-  right: 1.5rem;
-  background: white;
-  border-radius: 12px;
-  padding: 12px 14px;
-  width: 160px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
-  z-index: 3;
-  transform: rotate(2deg);
-}
-
-.mini-label { font-size: 9px; color: #718096; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-.mini-stat { font-size: 18px; font-weight: 800; color: #1a6e42; line-height: 1; }
-.mini-sub { font-size: 9px; color: #718096; margin-top: 3px; }
-
-/* floating mini card — bottom left */
-.mini-card-2 {
-  position: absolute;
-  bottom: 3rem;
-  left: 1rem;
-  background: white;
-  border-radius: 12px;
-  padding: 11px 13px;
-  width: 150px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
-  z-index: 3;
-  transform: rotate(-1.5deg);
-}
-
 
 /* ── EMAIL SECTION ── */
 .email-section {
@@ -656,9 +594,6 @@ h1 {
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: auto; }
-  .hero-right { display: none; }
-  .mini-card { display: none; }
-  .mini-card-2 { display: none; }
   .hero-left { padding: 3.5rem 5%; }
   .features-grid { grid-template-columns: 1fr; }
   .stats-inner { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -748,8 +683,9 @@ h1 {
 
 /* Hero — full-width single column */
 .hero { grid-template-columns: 1fr; background: #0c0c0c; }
-.hero-right { display: none !important; }
-.hero-left { padding: 7rem 6% 6rem; max-width: 820px; }
+.hero-left { padding: 7rem 6% 6rem; max-width: 820px; margin: 0 auto; text-align: center; }
+.hero-left .btn-group, .hero-left .trust-row { justify-content: center; }
+.hero-left .hero-sub, .hero-left .hero-rates { margin-left: auto; margin-right: auto; }
 h1 { color: #ffffff; }
 .eyebrow { color: #22c55e; }
 .hero-sub { color: rgba(255,255,255,0.88); }
@@ -928,25 +864,6 @@ h1 { color: #ffffff; }
       <div class="trust-item"><div class="trust-dot"></div> Rates verified fortnightly</div>
       <div class="trust-item"><div class="trust-dot"></div> 100% independent</div>
     </div>
-  </div>
-
-  <!-- RIGHT — dark panel with floating cards -->
-  <div class="hero-right">
-
-    <!-- floating top-right mini card -->
-    <div class="mini-card">
-      <div class="mini-label">You could save</div>
-      <div class="mini-stat">€<!-- HERO_SAVING_START -->686<!-- HERO_SAVING_END --></div>
-      <div class="mini-sub"><!-- HERO_SAVING_LABEL_START -->Revolut vs AIB personal loan, €10k over 5 yrs<!-- HERO_SAVING_LABEL_END --></div>
-    </div>
-
-    <!-- floating bottom-left mini card -->
-    <div class="mini-card-2">
-      <div class="mini-label">Loans compared</div>
-      <div class="mini-stat" style="color:#0f4a2a;font-size:20px;font-weight:800;">14</div>
-      <div class="mini-sub">banks, fintechs + credit unions</div>
-    </div>
-
   </div>
 </section>
 

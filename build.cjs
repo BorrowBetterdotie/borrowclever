@@ -191,8 +191,6 @@ require('./scripts/build-sitemap.cjs');
     return;
   }
 
-  // The hero saving figure (HERO_SAVING markers) is written by build-table.mjs
-  // from products.json, on the same basis as the loans.html "Max saving" stat.
   const bestFeatured = featured[0];
 
   // JSON-LD for homepage
