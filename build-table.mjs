@@ -112,24 +112,16 @@ ${cardsTable}
 </body></html>
 `);
 
-// 3) headline saving figures — homepage hero (index.html) and loans.html header.
-// Both use the same basis: the difference in total cost of credit on €10,000
-// over 60 months, taken from products.json costOfCredit. Only the comparison
-// differs, and each label says which:
-//   hero:  cheapest standard personal loan (no SEAI/green conditions) vs AIB's personal loan
-//   loans: cheapest loan listed (any product) vs the costliest loan listed
+// 3) headline saving figure for the loans.html header: the difference in total
+// cost of credit on €10,000 over 60 months (products.json costOfCredit),
+// cheapest loan listed (any product) vs the costliest loan listed.
 const cost = (p) => Number(String(p.costOfCredit ?? "").replace(/[^0-9.]/g, "")) || null;
 const costed = loans.filter((p) => cost(p) !== null).sort((a, b) => cost(a) - cost(b));
 const eur = (n) => "€" + Math.round(n).toLocaleString("en-IE");
 const savingFigures = (() => {
-  const standard = costed.filter((p) => p.product === "personal");
-  const aib = costed.find((p) => p.slug === "aib-loan-personal");
   const cheapest = costed[0], costliest = costed[costed.length - 1];
-  if (!standard.length || !aib || !cheapest) throw new Error("build-table: products.json is missing loans needed for the saving figures");
-  const bestStd = standard[0];
+  if (!cheapest) throw new Error("build-table: products.json is missing loans needed for the saving figures");
   return {
-    heroSaving: Math.round(cost(aib) - cost(bestStd)).toLocaleString("en-IE"),
-    heroLabel: `${esc(bestStd.lenderName)} vs AIB personal loan, €10k over 5 yrs`,
     maxSaving: eur(cost(costliest) - cost(cheapest)),
     maxLabel: "Max saving on €10k over 5 yrs, cheapest vs costliest lender-priced loan (excl. credit union average)",
   };
@@ -150,8 +142,6 @@ if (existsSync(target)) {
   };
   html = inject(html, "loans", loansTable);
   html = inject(html, "cards", cardsTable);
-  html = injectMarker(html, "HERO_SAVING", savingFigures.heroSaving, target);
-  html = injectMarker(html, "HERO_SAVING_LABEL", savingFigures.heroLabel, target);
   writeFileSync(target, html);
   console.log(`Injected loans + cards into ${target}.`);
 } else {
@@ -165,7 +155,7 @@ if (existsSync(loansPage)) {
   html = injectMarker(html, "LOANS_MAX_SAVING_LABEL", savingFigures.maxLabel, "loans.html");
   writeFileSync(loansPage, html);
 }
-console.log(`Saving figures: hero €${savingFigures.heroSaving} (${savingFigures.heroLabel}); loans ${savingFigures.maxSaving} (${savingFigures.maxLabel}).`);
+console.log(`Saving figures: loans ${savingFigures.maxSaving} (${savingFigures.maxLabel}).`);
 
 console.log(`Rendered ${loans.length} loans + ${cards.length} cards from products.json.`);
 
