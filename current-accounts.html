@@ -183,16 +183,57 @@
 <!-- CONTENT -->
 <div class="content">
 
-  <style>.ca-table .rate-table tbody th { min-width: 9.5rem; } @media (max-width: 640px) { .ca-table .rate-table tbody th { min-width: 0; } }</style>
-  <div class="pick">
-    <div class="pick-label">Cheapest current account</div>
-    <div class="pick-name">Revolut Standard: no monthly fee</div>
-    <p>AIB, Bank of Ireland, PTSB and An Post Money charge €6 to €8 a month, or €72 to €96 a year, unless you qualify for a free account; a credit union current account costs up to €4. Revolut has no branches and no overdraft, and deposits are protected by the Lithuanian deposit guarantee scheme.</p>
-  </div>
+  <style>
+  /* The overview and main table break out of the 860px article column on wide screens */
+  .ca-wide { width: min(1100px, 88vw); margin-left: calc(50% - min(1100px, 88vw) / 2); }
+  .ca-table .rate-table thead th { white-space: normal; }
+  .ca-table .rate-table tbody th { min-width: 9.5rem; }
+  .ca-picks { margin-bottom: 2.5rem; }
+  .ca-picks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  .ca-pick { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.25rem; }
+  .content .ca-pick h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22c55e; margin: 0 0 0.35rem; }
+  .ca-pick-name { font-size: 1rem; font-weight: 800; color: #f0f0f0; margin-bottom: 0.45rem; letter-spacing: -0.01em; }
+  .content .ca-pick p { font-size: 0.82rem; color: rgba(255,255,255,0.88); line-height: 1.6; margin: 0; }
+  .content .ca-pick-list { list-style: none; margin: 0 0 0.5rem; padding: 0; display: block; font-size: 0.82rem; color: rgba(255,255,255,0.88); line-height: 1.5; }
+  .ca-pick-list li { margin-bottom: 0.35rem; }
+  @media (max-width: 900px) { .ca-wide { width: auto; margin-left: 0; } }
+  @media (max-width: 760px) { .ca-table .rate-table tbody th { min-width: 0; } .ca-table .rate-table td, .ca-table .rate-table th { padding-left: 0.6rem; padding-right: 0.6rem; } }
+  </style>
+  <section class="ca-picks ca-wide" id="which-account">
+    <h2>Which current account is best for you?</h2>
+    <p>The cheapest account depends on whether you want a branch, whether a bank will waive its fee for you, how often you take out cash and how much you spend in other currencies. These picks come from the accounts in the table below and change when the fees do. <a href="/how-we-check-rates.html">How we check rates</a>.</p>
+    <div class="ca-picks-grid">
+      <div class="ca-pick">
+        <h3>No monthly fee</h3>
+        <div class="ca-pick-name">Revolut Standard</div>
+        <p>Free for anyone, with no conditions. App only: no branches and no overdraft.</p>
+      </div>
+      <div class="ca-pick">
+        <h3>You want a branch</h3>
+        <div class="ca-pick-name">Credit Union Current Account</div>
+        <p>Up to €4 a month, and the fee varies by credit union. Among the banks: AIB €6, Bank of Ireland €6, PTSB €8 a month.</p>
+      </div>
+      <div class="ca-pick">
+        <h3>A bank fee waived</h3>
+        <div class="ca-pick-name">If you qualify</div>
+        <ul class="ca-pick-list"><li><strong>AIB:</strong> free for 66+, students, graduates, and customers paying an AIB mortgage from the account</li><li><strong>Bank of Ireland:</strong> free for 66+, graduates within 3 years, children and students</li><li><strong>PTSB:</strong> PTSB&#39;s Student Account is free</li></ul><p>Otherwise these accounts cost €6 to €8 a month, €72 to €96 a year.</p>
+      </div>
+      <div class="ca-pick">
+        <h3>Spending in other currencies</h3>
+        <div class="ca-pick-name">Revolut Standard</div>
+        <p>Free on weekdays up to €1,000 a month, then 1%; 1% at weekends. Accounts with branches add 1.75% to 3%.</p>
+      </div>
+      <div class="ca-pick">
+        <h3>Taking out cash often</h3>
+        <div class="ca-pick-name">AIB, Bank of Ireland and PTSB</div>
+        <p>No charge for euro ATM withdrawals, apart from the debit card stamp duty. Revolut Standard: free up to 5 withdrawals or €200 a month, then 2% (min €1).</p>
+      </div>
+    </div>
+  </section>
 
   <h2>Every current account, cheapest first</h2>
   <p>Ranked by the account's own monthly fee. Fees checked 16 December 2026 on each provider's fee page and the <a href="https://www.ccpc.ie/manage-your-money/day-to-day-finances/compare-current-accounts/" rel="nofollow noopener">CCPC current account comparison</a>.</p>
-  <div class="ca-table"><div class="table-wrap"><table class="rate-table">
+  <div class="ca-table ca-wide"><div class="table-wrap"><table class="rate-table">
   <thead><tr><th class="m-hide">#</th><th>Account</th><th class="num">Fee a month</th><th class="m-hide">ATM withdrawals in Ireland</th><th class="m-hide">Card payments in other currencies</th><th>Service</th></tr></thead>
   <tbody>
     <tr class="best"><td class="m-hide">1</td><th scope="row">Revolut Standard<span class="sub">No monthly fee</span></th><td class="num rate">€0<span class="sub">€0 a year</span></td><td class="m-hide">Free up to 5 withdrawals or €200 a month, then 2% (min €1)</td><td class="m-hide">Free on weekdays up to €1,000 a month, then 1%; 1% at weekends</td><td>App only<span class="sub">Overdraft: No</span></td></tr>
