@@ -52,6 +52,7 @@ const NAV = [
   { key: "loans", href: "/loans.html", label: "Compare loans" },
   { key: "cards", href: "/cards.html", label: "Compare cards" },
   { key: "savings", href: "/savings.html", label: "Compare savings" },
+  { key: "current-accounts", href: "/current-accounts.html", label: "Current accounts" },
   // Homepage-only anchor, inserted after "Compare savings" on index.html.
   { key: "how", href: "#features", label: "How it works", homeOnly: true },
   { key: "rate-tracker", href: "/rate-tracker/", label: "Rate tracker" },
@@ -65,6 +66,7 @@ export function sectionFor(pagePath) {
   if (p === "/loans.html") return "loans";
   if (p === "/cards.html") return "cards";
   if (p === "/savings.html") return "savings";
+  if (p === "/current-accounts.html") return "current-accounts";
   if (p.startsWith("/rate-tracker/")) return "rate-tracker";
   if (p.startsWith("/calculator/")) return "calculator";
   if (p.startsWith("/guides/")) return "guides";

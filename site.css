@@ -169,10 +169,13 @@ footer {
 .footer-note a:hover { color: rgba(255,255,255,0.7); }
 
 /* ── RESPONSIVE NAV ── */
-@media (max-width: 1320px) {
+/* Link gaps shrink so 8 links (9 on the homepage) stay on one row down to 1200px */
+@media (max-width: 1400px) {
   .nav-links { gap: 1.25rem; }
 }
-/* 8 links (9 on the homepage) stop fitting on one row below ~1200px */
+@media (max-width: 1290px) {
+  .nav-links { gap: 0.75rem; }
+}
 @media (max-width: 1199px) {
   nav .nav-links { display: none; }
   .nav-hamburger { display: flex; }
