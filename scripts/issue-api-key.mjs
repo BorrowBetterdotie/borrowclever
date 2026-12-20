@@ -46,7 +46,7 @@ function parseArgs(argv) {
 
 function replyTemplate(key, tier, limit) {
   const terms = tier === "free"
-    ? `Free tier: ${limit} requests per calendar month (UTC), for non-commercial use only. If you want to use the data in a commercial product, reply and we'll move you to the Paid plan (€29/month).`
+    ? `Free tier: ${limit} requests per calendar month (UTC), for non-commercial use only. If you want to use the data in a commercial product, reply and we'll move you to the Paid plan (€19/month).`
     : `${tier === "paid" ? "Paid" : "Enterprise"} plan: ${limit.toLocaleString("en-IE")} requests per calendar month (UTC).`;
   return `Hi,
 
