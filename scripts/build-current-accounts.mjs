@@ -98,8 +98,7 @@ function build() {
   const freeNames = f.free.map(name).join(" and ");
   const body = `
   <style>
-  /* The overview and main table break out of the 860px article column on wide screens */
-  .ca-wide { width: min(1100px, 88vw); margin-left: calc(50% - min(1100px, 88vw) / 2); }
+  /* Let the main table's column headers wrap so it fits the page column */
   .ca-table .rate-table thead th { white-space: normal; }
   .ca-table .rate-table tbody th { min-width: 9.5rem; }
   .ca-picks { margin-bottom: 2.5rem; }
@@ -110,7 +109,6 @@ function build() {
   .content .ca-pick p { font-size: 0.82rem; color: rgba(255,255,255,0.88); line-height: 1.6; margin: 0; }
   .content .ca-pick-list { list-style: none; margin: 0 0 0.5rem; padding: 0; display: block; font-size: 0.82rem; color: rgba(255,255,255,0.88); line-height: 1.5; }
   .ca-pick-list li { margin-bottom: 0.35rem; }
-  @media (max-width: 900px) { .ca-wide { width: auto; margin-left: 0; } }
   @media (max-width: 760px) { .ca-table .rate-table tbody th { min-width: 0; } .ca-table .rate-table td, .ca-table .rate-table th { padding-left: 0.6rem; padding-right: 0.6rem; } }
   </style>
   <section class="ca-picks ca-wide" id="which-account">
