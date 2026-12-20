@@ -6,7 +6,7 @@
  * so adding a provider/card never means editing this Worker by hand.
  *
  * Routes:
- *   /go/{slug}  -> counts a real click (background) and 302-redirects to the product page
+ *   /go/{slug}  -> counts a real click (background; bots filtered in is-non-human.js) and 302-redirects to the product page
  *   /stats      -> token-protected dashboard (HTML, or ?format=json)
  *
  * Data model: one row per (slug, day), with lender/category/product columns so
@@ -18,16 +18,7 @@ import { PRODUCTS } from "./products.generated.js";
 import { generateApiKey, hashApiKey, authenticateApiKey, getUsageThisMonth, usageIncrementStatement, secondsUntilNextUTCMonth } from "./api-auth.js";
 import { API_DATA } from "./api-data.generated.js";
 
-const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|pinterest|whatsapp|telegram|discord|slackbot|twitterbot|linkedinbot|headless|lighthouse|gtmetrix|pingdom|uptimerobot|monitor|curl|wget|python-requests|node-fetch|go-http-client|okhttp|axios/i;
-
-function isNonHuman(request) {
-  const ua = request.headers.get("user-agent") || "";
-  if (!ua) return true;
-  if (BOT_RE.test(ua)) return true;
-  const purpose = request.headers.get("sec-purpose") || request.headers.get("purpose") || "";
-  if (/prefetch|prerender/i.test(purpose)) return true;
-  return false;
-}
+import { isNonHuman } from "./is-non-human.js";
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => (
@@ -253,7 +244,7 @@ export default {
       headers: { "Location": meta.url, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
     });
 
-    if (!isNonHuman(request)) {
+    if (!isNonHuman(request.headers, request.cf)) {
       const day = new Date().toISOString().slice(0, 10);
       ctx.waitUntil(
         env.DB.prepare(
