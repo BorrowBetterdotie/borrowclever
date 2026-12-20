@@ -78,7 +78,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 - [Irish rate history, CSV](https://borrowclever.ie/rate-tracker/irish-rate-history.csv): every loan, card and savings rate at every fortnightly check since June 2026. CC BY 4.0, free to reuse with attribution.
 - [Irish rate history, JSON](https://borrowclever.ie/rate-tracker/irish-rate-history.json): the same data as JSON.
 - [Irish Loan Rate Tracker — How Rates Have Moved](https://borrowclever.ie/rate-tracker/): How Irish personal loan and credit union rates have moved over time — a fortnightly-updated tracker of published APRs from every major lender, with full rate history tables. No other Irish comparison site publishes this.
-- [Irish Loan & Credit Card Rates API (JSON)](https://borrowclever.ie/api-docs.html): JSON API for Irish personal loan APRs and credit card rates, verified fortnightly from lender websites and CCPC.ie. Free for non-commercial use; paid plans from €29/month.
+- [Irish Loan & Credit Card Rates API (JSON)](https://borrowclever.ie/api-docs.html): JSON API for Irish personal loan APRs and credit card rates, verified fortnightly from lender websites and CCPC.ie. Free for non-commercial use; paid plans from €19/month.
 
 ## About BorrowClever
 
