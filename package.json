@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node build-products.mjs && node build-api-data.mjs && node build-table.mjs index.html && node scripts/build-rate-tracker.mjs && node scripts/build-worked-examples.mjs && node scripts/build-calculator.mjs && node scripts/build-calculators.mjs && node scripts/build-page-analysis.mjs && node scripts/build-best-pages.mjs && node scripts/build-lender-pages.mjs && node scripts/build-purpose-pages.mjs && node scripts/build-amount-examples.mjs && node scripts/build-examples-index.mjs && node scripts/build-current-accounts.mjs && node scripts/build-product-schema.mjs && node scripts/build-guide-answers.mjs && node scripts/build-related-links.mjs && node scripts/build-sitemap.cjs && node scripts/apply-site-chrome.mjs && node scripts/stamp-years.mjs && node scripts/stamp-content-dates.mjs && node scripts/build-llms-txt.mjs",
     "deploy": "npm run build && (cd worker && npx wrangler deploy)",
-    "test": "node --test 'scripts/content-agent/**/*.test.js' 'scripts/lib/**/*.test.mjs'",
+    "test": "node --test 'scripts/content-agent/**/*.test.js' 'scripts/lib/**/*.test.mjs' 'worker/*.test.mjs'",
     "rate-email": "node scripts/build-rate-email.mjs",
     "loan-bands": "node scripts/fetch-loan-bands.mjs"
   },
