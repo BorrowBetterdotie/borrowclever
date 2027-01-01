@@ -222,6 +222,16 @@
 .step-text { font-size: 0.92rem; color: #888; line-height: 1.65; padding-top: 0.3rem; }
 .step-text strong { color: #f0f0f0; }
 
+/* ── ONE STOP SHOP LISTINGS ── */
+.content .oss-heading { font-size: 1rem; font-weight: 700; color: #f0f0f0; margin: 1.75rem 0 0.5rem; }
+.content .oss-list { list-style: none; margin: 1rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.content .oss-card { background: #141414; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.oss-card h3 { font-size: 0.95rem; font-weight: 700; color: #f0f0f0; margin-bottom: 0.5rem; }
+.content .oss-card p { font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.4rem; }
+.content .oss-card .oss-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: auto 0 0; padding-top: 0.6rem; }
+.oss-tag { font-size: 0.72rem; font-weight: 600; color: #b0b0b0; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.content .oss-note { font-size: 0.85rem; }
+
 /* ── RELATED GUIDES ── */
 .related-guides {
   background: #111111;
@@ -236,7 +246,7 @@
 
 @media (max-width: 900px) {
   .content { padding: 3rem 5%; }
-  .rate-cards { grid-template-columns: 1fr; }
+  .rate-cards, .content .oss-list { grid-template-columns: 1fr; }
   .related-guides { padding: 2rem 5%; }
 }
 </style>
@@ -383,6 +393,24 @@
       <div class="step-text"><strong>Use at least 75% of the loan proceeds on qualifying energy works.</strong> This is a condition of the SBCI scheme. Using funds for other purposes would be a breach of the loan terms — confirm the exact requirement with your lender.</div>
     </div>
   </div>
+
+  <hr class="divider">
+
+  <!-- bc:one-stop-shops:start -->
+  <h2 id="one-stop-shops">How do you find a One Stop Shop?</h2>
+
+  <p>A One Stop Shop manages the whole upgrade for you, from the first home assessment to the grant paperwork and the building work. <a href="https://www.seai.ie/grants/find-a-registered-professional/one-stop-shop-providers" target="_blank" rel="noopener noreferrer">SEAI's register of One Stop Shops</a> shows every registered company and the counties each one covers.</p>
+
+  <p>Talk to more than one before you choose, and ask each of them:</p>
+
+  <ul>
+    <li>Do you cover my county, and when could you start?</li>
+    <li>What does the home assessment cost, and do I get that back if I go ahead?</li>
+    <li>Will the planned works improve my BER by at least 20%, as the SBCI loan requires?</li>
+    <li>What is the full price, and how much is left for me to pay after the SEAI grants?</li>
+    <li>When will I have the signed Home Energy Summary Report that the lender needs?</li>
+  </ul>
+  <!-- bc:one-stop-shops:end -->
 
   <hr class="divider">
 
