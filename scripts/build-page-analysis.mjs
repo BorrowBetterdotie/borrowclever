@@ -17,9 +17,10 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  loadData, loanFacts, cardFacts, savingsFacts, rateMoves,
+  loadData, loanFacts, cardFacts, purchaseRates, savingsFacts, rateMoves,
   esc, eur0, pct, longDate, label, CONDITIONAL,
 } from "./lib/rate-facts.mjs";
+import { AUTHOR } from "./lib/site-chrome.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
@@ -84,8 +85,8 @@ function cardsSection() {
   const paras = [];
   paras.push(`If you clear your balance in full every month, the APR never applies to you. Choose on fees and perks instead. The APR only matters for the balance you carry from one month to the next, and that is what this table ranks.`);
 
-  if (f.low && f.high && f.low !== f.high) {
-    paras.push(`Carry €2,000 for a year and the gap is easy to see. On the lowest-APR card we list, ${esc(f.low.lender)} ${esc(f.low.product)} at ${pct(f.low.apr)}, that costs about ${eur0(f.interestLow)} in interest. On a card at ${pct(f.high.apr)}, it costs about ${eur0(f.interestHigh)}: ${eur0(f.interestHigh - f.interestLow)} more for the same spending. Every Irish credit card also carries €30 government stamp duty a year.`);
+  if (f.interestLow && f.interestHigh && f.low !== f.high) {
+    paras.push(`Keep a €2,000 balance for a year and the gap is easy to see. On the lowest-APR card we list, ${esc(f.low.lender)} ${esc(f.low.product)} at ${pct(f.low.apr)}, €2,000 held all year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate. On ${esc(cardName(f.high))}, which has the highest purchase rate at ${pct(f.rateHigh)}, it costs about ${eur0(f.interestHigh)}: ${eur0(f.interestHigh - f.interestLow)} more for the same balance. The €30 a year government stamp duty is separate. It is normally part of the APR, which is one reason the APR is higher than the purchase rate.${f.dutyNote ? ` ${esc(f.dutyNote)}.` : ""}`);
   }
 
   if (f.count22) {
@@ -117,6 +118,55 @@ const REWARD = /cash ?back|rewards|RevPoints|Avios/i;
 const sentence = (s, re) => (String(s || "").split(/(?<=\.)\s+/).find((x) => re.test(x)) || "").replace(/\.$/, "");
 const feeText = (c) => (c.annualFee ? `€${Number(c.annualFee).toFixed(2).replace(/\.00$/, "")} annual fee` : "no annual fee");
 
+// "15.7% or 22.9% APR, depending on your credit profile" where the notes give two rates.
+const standardApr = (c) => {
+  const two = /APR is ([\d.]+)% or ([\d.]+)%/.exec(c.notes || "");
+  return two ? `${pct(two[1])} or ${pct(two[2])} APR, depending on your credit profile` : `${pct(c.apr)} APR`;
+};
+
+// Short answer under the H1: one card per use, by the same rules as the picks
+// below it. Student-only cards are left out, and cards being withdrawn are
+// never the travel pick.
+function cardsAnswer() {
+  const f = cardFacts(data);
+  const cards = data.cardsData.cards.filter((c) => typeof c.apr === "number" && !c.student);
+  const top = (months) => cards.filter(months).sort((a, b) => months(b) - months(a) || a.apr - b.apr)[0];
+  const bt = top((c) => months(c.balanceTransferOffer, BT_ZERO));
+  const buy = top(purchaseMonths);
+  // Highest headline cashback rate.
+  const cashRate = (c) => Number(/cash ?back ([\d.]+)%/i.exec(c.notes || "")?.[1] || 0);
+  const cash = top(cashRate);
+  const travel = cards.find((c) => !c.withdrawn && /travel insurance/i.test(c.notes || ""));
+  const within = /within (\d+) days/i.exec(bt?.balanceTransferOffer || "")?.[1];
+  const rows = [
+    f.low && ["Carrying a balance", f.low, `the lowest APR we list, ${pct(f.low.apr)}.`],
+    bt && ["Balance transfers", bt, `0% for ${months(bt.balanceTransferOffer, BT_ZERO)} months${within ? ` if you move the balance within ${within} days` : ""}, then ${standardApr(bt)}.`],
+    buy && ["Purchases", buy, `0% for ${purchaseMonths(buy)} months, then ${standardApr(buy)}.`],
+    cash && ["Cashback", cash, `${[sentence(cash.notes, /cash ?back \d/i).replace(/^cash ?back (\S+)/i, "$1 back"), sentence(cash.notes, /salary/i).toLowerCase()].filter(Boolean).join("; ")}.${purchaseRates(cash) ? ` Clear it every month: its purchase rate is ${pct(purchaseRates(cash)[1])}.` : ""}`],
+    travel && ["Travel", travel, `includes ${sentence(travel.notes, /travel insurance/i).toLowerCase()}; ${feeText(travel)}, ${sentence(travel.notes, /salary/i).toLowerCase()}.`],
+  ].filter(Boolean);
+  return `<div class="answer-first"><span class="answer-label">Short answer</span><p>The best credit card in Ireland depends on how you use it:</p><ul>${rows.map(([use, c, why]) => `
+      <li><strong>${esc(use)}: ${esc(cardName(c))}</strong>, ${esc(why)}</li>`).join("")}
+    </ul></div>`;
+}
+// Same byline as the guides (site-chrome.mjs), dated by the last rate check.
+const cardsByline = () => {
+  const iso = data.cardsData.meta.last_full_review;
+  return `<p class="page-header-byline" style="font-size:0.85rem;color:rgba(255,255,255,0.55);margin:0.9rem 0 0;">By <a href="/about.html" rel="author" style="color:inherit;text-decoration:underline;">${AUTHOR.name}</a> · Last checked <time datetime="${iso}">${longDate(iso)}</time></p>`;
+};
+function withCardsHeader(html) {
+  for (const [name, block] of [["cards-answer", cardsAnswer()], ["cards-byline", cardsByline()]]) {
+    const mark = new RegExp(`<!-- bc:${name}:start -->[\\s\\S]*?<!-- bc:${name}:end -->`);
+    if (!mark.test(html)) throw new Error(`cards.html: missing <!-- bc:${name}:start/end --> markers`);
+    html = html.replace(mark, () => `<!-- bc:${name}:start -->${block}<!-- bc:${name}:end -->`);
+  }
+  // The WebPage markup names the same author as the visible byline.
+  if (!/"author": \{/.test(html)) {
+    html = html.replace(/("@type": "WebPage",[\s\S]*?"dateModified": "[\d-]+",)/, (m) => `${m}\n    "author": {\n      "@type": "Person",\n      "name": "${AUTHOR.name}",\n      "url": "${AUTHOR.url}"\n    },`);
+  }
+  return html;
+}
+
 function cardPicks() {
   const f = cardFacts(data);
   const cards = data.cardsData.cards.filter((c) => typeof c.apr === "number");
@@ -124,7 +174,7 @@ function cardPicks() {
   const picks = [];
 
   if (f.low) {
-    picks.push(["Lowest standard APR", cardName(f.low), `${pct(f.low.apr)} APR, ${feeText(f.low)}. The cheapest card to carry a balance on: €2,000 for a year costs about ${eur0(f.interestLow)} in interest${f.low.balanceTransferOffer ? "" : ". There is no introductory offer"}.`]);
+    picks.push(["Lowest standard APR", cardName(f.low), `${pct(f.low.apr)} APR, ${feeText(f.low)}. The cheapest card to carry a balance on: €2,000 held for a year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, plus €30 stamp duty${f.low.balanceTransferOffer ? "" : ". There is no introductory offer"}.`]);
   }
 
   const bt = cards.filter((c) => months(c.balanceTransferOffer, BT_ZERO)).sort((a, b) => months(b.balanceTransferOffer, BT_ZERO) - months(a.balanceTransferOffer, BT_ZERO) || byApr(a, b));
@@ -138,7 +188,7 @@ function cardPicks() {
   const buy = cards.filter((c) => purchaseMonths(c)).sort((a, b) => purchaseMonths(b) - purchaseMonths(a) || byApr(a, b));
   if (buy.length) {
     const [c, next] = buy;
-    picks.push(["Spreading the cost of a purchase", cardName(c), `0% on purchases for ${purchaseMonths(c)} months, then the card's standard rate; ${feeText(c)}.${next ? ` Next longest: ${cardName(next)}, ${purchaseMonths(next)} months.` : ""}`]);
+    picks.push(["Spreading the cost of a purchase", cardName(c), `0% on purchases for ${purchaseMonths(c)} months, then ${standardApr(c)}; ${feeText(c)}.${next ? ` Also: ${cardName(next)}, ${purchaseMonths(next)} months.` : ""}`]);
   }
 
   const rewards = cards.filter((c) => REWARD.test(c.notes || "")).sort(byApr);
@@ -146,7 +196,7 @@ function cardPicks() {
     const list = rewards.map((c) => {
       const perk = sentence(c.notes, REWARD);
       const salary = sentence(c.notes, /salary/i);
-      return `<li><strong>${esc(cardName(c))}:</strong> ${esc([perk, salary && salary.toLowerCase(), c.annualFee ? feeText(c) : ""].filter(Boolean).join(", "))}</li>`;
+      return `<li><strong>${esc(cardName(c))}:</strong> ${esc([perk, salary && salary.toLowerCase(), c.annualFee ? feeText(c) : "", c.withdrawn ? `being withdrawn on ${longDate(c.withdrawn)}` : ""].filter(Boolean).join(", "))}</li>`;
     });
     const aprs = rewards.map((c) => c.apr);
     picks.push(["Rewards and cashback", rewards.length === 1 ? cardName(rewards[0]) : `${rewards.length} cards with rewards`, `Their APRs run from ${pct(Math.min(...aprs))} to ${pct(Math.max(...aprs))}, so rewards only pay if you clear the balance every month.`, `<ul class="card-pick-list">${list.join("")}</ul>`]);
@@ -154,7 +204,7 @@ function cardPicks() {
 
   const noFee = cards.filter((c) => !c.annualFee);
   const fee = cards.filter((c) => c.annualFee).sort((a, b) => b.annualFee - a.annualFee);
-  picks.push(["Everyday spending you clear in full", `${noFee.length} of ${cards.length} cards with no annual fee`, `If you repay in full each month you pay no interest on any card, so the fee matters more than the APR.${fee.length ? ` Only ${fee.map((c) => `${cardName(c)} (${feeText(c)})`).join(" and ")} charge${fee.length === 1 ? "s" : ""} one.` : ""} Every card also carries €30 government stamp duty a year.`]);
+  picks.push(["Everyday spending you clear in full", `${noFee.length} of ${cards.length} cards with no annual fee`, `If you repay in full each month you pay no interest on any card, so the fee matters more than the APR.${fee.length ? ` Only ${fee.map((c) => `${cardName(c)} (${feeText(c)})`).join(" and ")} charge${fee.length === 1 ? "s" : ""} one.` : ""} Every card also carries €30 government stamp duty a year${f.dutyNote ? `, though ${f.dutyNote}` : ""}.`]);
 
   const items = picks.map(([need, card, text, extra = ""]) => `      <div class="card-pick">
         <h3>${esc(need)}</h3>
@@ -290,9 +340,9 @@ function withSavingsPicks(html) {
 const LOWEST_Q = "Which Irish credit card has the lowest overall cost?";
 function lowestCostAnswer() {
   const f = cardFacts(data);
-  if (!f.low || !f.high || f.low === f.high) return null;
-  const fee = f.low.annualFee ? `a €${f.low.annualFee} annual fee on top of the €30 government stamp duty` : "no annual fee beyond the €30 government stamp duty every Irish card carries";
-  return `If you carry a balance, ${f.low.lender} ${f.low.product} is the cheapest Irish credit card we list, at ${pct(f.low.apr)} APR. Carrying €2,000 for a year costs about ${eur0(f.interestLow)} in interest on it, against about ${eur0(f.interestHigh)} on a ${pct(f.high.apr)} card. It has ${fee}. If you clear your balance in full every month, you pay no interest on any card, so compare fees and perks instead. Rates checked ${longDate(f.checked)}.`;
+  if (!f.interestLow || !f.interestHigh || f.low === f.high) return null;
+  const fee = f.low.annualFee ? `a €${f.low.annualFee} annual fee on top of the €30 government stamp duty` : "no annual fee, but it carries €30 a year in government stamp duty, which is on top of that interest";
+  return `If you carry a balance, ${f.low.lender} ${f.low.product} is the cheapest Irish credit card we list, at ${pct(f.low.apr)} APR. Keeping €2,000 on it for a year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, against about ${eur0(f.interestHigh)} at the ${pct(f.rateHigh)} purchase rate of ${cardName(f.high)}. It has ${fee}. If you clear your balance in full every month, you pay no interest on any card, so compare fees and perks instead. Rates checked ${longDate(f.checked)}.`;
 }
 function withLowestCost(html) {
   const text = lowestCostAnswer();
@@ -334,7 +384,7 @@ for (const [page, build] of [["loans.html", loansSection], ["cards.html", cardsS
   const html = read(page);
   if (!MARK.test(html)) throw new Error(`${page}: missing <!-- bc:analysis:start/end --> markers`);
   let out = html.replace(MARK, build());
-  if (page === "cards.html") out = withCardPicks(withLowestCost(out));
+  if (page === "cards.html") out = withCardsHeader(withCardPicks(withLowestCost(out)));
   if (page === "savings.html") out = withSavingsPicks(out);
   if (out !== html) {
     stale++;

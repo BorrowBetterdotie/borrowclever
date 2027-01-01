@@ -93,7 +93,7 @@ h(cardMoves.length
   : "Credit cards: the APR only matters if you carry a balance");
 if (cardMoves.length) ul(cardMoves.map((m) => moveText(m)));
 if (cards.low && cards.high && cards.low !== cards.high) {
-  p(`If you clear your card in full every month, ignore the APR. If you don't, carrying €2,000 for a year costs about **${eur0(cards.interestLow)}** on ${cards.low.lender} ${cards.low.product} (${pct(cards.low.apr)}, the lowest we list) against about **${eur0(cards.interestHigh)}** on a ${pct(cards.high.apr)} card.${cards.count22 ? ` ${cards.count22} of the ${cards.count} cards we track charge 22% or more.` : ""}`);
+  p(`If you clear your card in full every month, ignore the APR. If you don't, keeping €2,000 on a card for a year costs about **${eur0(cards.interestLow)}** in interest on ${cards.low.lender} ${cards.low.product} (${pct(cards.low.apr)} APR, the lowest we list) against about **${eur0(cards.interestHigh)}** on a ${pct(cards.high.apr)} APR card, plus €30 stamp duty on either.${cards.count22 ? ` ${cards.count22} of the ${cards.count} cards we track charge 22% or more.` : ""}`);
 }
 link("All cards, ranked by APR", "/cards.html");
 

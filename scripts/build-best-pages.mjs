@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { articlePage, table } from "./lib/article-page.mjs";
 import { loanItems, cardItems, savingsItems, productList, DESCENDING } from "./lib/product-schema.mjs";
-import { loadData, loanFacts, cardFacts, savingsFacts, esc, eur0, pct, money, longDate, label } from "./lib/rate-facts.mjs";
+import { loadData, loanFacts, cardFacts, interestText, savingsFacts, esc, eur0, pct, money, longDate, label } from "./lib/rate-facts.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
@@ -98,17 +98,17 @@ function cardsPage() {
   const f = cardFacts(data);
   const cards = data.cardsData.cards.filter((c) => typeof c.apr === "number").sort((a, b) => a.apr - b.apr);
   if (!f.low || cards.length < 3) throw new Error("best pages: not enough card data");
-  const rows = cards.map((c, i) => `    <tr${i === 0 ? ' class="best"' : ""}><td class="m-hide">${i + 1}</td><th scope="row">${esc(c.lender)} ${esc(c.product)}</th><td class="num rate">${pct(c.apr)}</td><td class="num m-hide">${c.annualFee ? `€${c.annualFee}` : "None"}</td><td class="num">${eur0((2000 * c.apr) / 100)}</td></tr>`);
+  const rows = cards.map((c, i) => `    <tr${i === 0 ? ' class="best"' : ""}><td class="m-hide">${i + 1}</td><th scope="row">${esc(c.lender)} ${esc(c.product)}</th><td class="num rate">${pct(c.apr)}</td><td class="num m-hide">${c.annualFee ? `€${c.annualFee}` : "None"}</td><td class="num">${interestText(c)}</td></tr>`);
   const fee = f.low.annualFee ? `a €${f.low.annualFee} annual fee` : "no annual card fee";
   const body = `
   <div class="pick">
     <div class="pick-label">Lowest-interest credit card</div>
     <div class="pick-name">${esc(f.low.lender)} ${esc(f.low.product)}, ${pct(f.low.apr)} APR</div>
-    <p>Carry €2,000 for a year and you pay about ${eur0(f.interestLow)} in interest, against about ${eur0(f.interestHigh)} on a ${pct(f.high.apr)} card. It has ${fee}, beyond the €30 government stamp duty every Irish card carries.</p>
+    <p>Keep €2,000 on it for a year and you pay about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, against about ${eur0(f.interestHigh)} at ${pct(f.rateHigh)} on ${esc(f.high.lender)} ${esc(f.high.product)}. It has ${fee}. The €30 a year government stamp duty is extra${f.dutyNote ? `, though ${esc(f.dutyNote)}` : ""}.</p>
   </div>
 
   <h2>Every Irish credit card, lowest APR first</h2>
-  <p>The APR only matters for a balance you carry from month to month. Interest on €2,000 is approximate: a year's balance at the card's APR.</p>
+  <p>The APR only matters for a balance you carry from month to month. Interest on €2,000 assumes the balance stays at €2,000 all year, at the card's purchase rate. It leaves out the €30 stamp duty and any annual fee, which are part of the APR.${f.dutyNote ? ` ${esc(f.dutyNote.replace(/ it$/, " the stamp duty"))}.` : ""}</p>
   ${table([["#", "m-hide"], ["Card"], ["APR", "num"], ["Annual fee", "num m-hide"], ["Interest on €2,000", "num"]], rows)}
 
   <h2>Which credit card is cheapest in Ireland?</h2>
@@ -118,17 +118,17 @@ function cardsPage() {
     <li><strong>You want to move an existing balance:</strong> a 0% balance-transfer offer can beat any APR, if you clear it before the offer ends. ${f.count22} of the ${f.count} cards we list charge 22% or more afterwards. See <a href="/guides/best-credit-card-balance-transfer-ireland.html">the best balance transfer cards</a>.</li>
   </ul>
 
-  <p><a href="/cards.html">See the full card comparison, with balance-transfer offers →</a></p>`;
+  <p>Want more than a low rate? Compare fees, 0% offers and rewards across the <a href="/cards.html">best credit cards in Ireland</a>.</p>`;
   return page({
     slug: "lowest-interest-credit-cards-ireland",
     title: `Lowest Interest Credit Cards in Ireland ${year(f.checked)}`,
     h1: "The lowest-interest credit cards in Ireland",
-    description: `Every Irish credit card ranked by APR. Lowest: ${f.low.lender} ${f.low.product} at ${pct(f.low.apr)}, about ${eur0(f.interestLow)} a year on a €2,000 balance against ${eur0(f.interestHigh)} at ${pct(f.high.apr)}.`,
+    description: `Every Irish credit card ranked by APR. Lowest: ${f.low.lender} ${f.low.product} at ${pct(f.low.apr)}, about ${eur0(f.interestLow)} a year in interest on a €2,000 balance, against ${eur0(f.interestHigh)} on the dearest.`,
     eyebrow: "Lowest-interest credit cards",
     sub: `All ${f.count} Irish credit cards we track, ranked by representative APR, with what carrying a balance costs in euro. Rates checked ${longDate(f.checked)}.`,
     body,
     faqs: [
-      { q: "What is the lowest interest credit card in Ireland?", a: `${f.low.lender} ${f.low.product} at ${pct(f.low.apr)} APR is the lowest we list. Carrying €2,000 for a year costs about ${eur0(f.interestLow)} in interest on it. Rates checked ${longDate(f.checked)}.` },
+      { q: "What is the lowest interest credit card in Ireland?", a: `${f.low.lender} ${f.low.product} at ${pct(f.low.apr)} APR is the lowest we list. Keeping €2,000 on it for a year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, plus €30 stamp duty. Rates checked ${longDate(f.checked)}.` },
       { q: "Do I pay interest if I clear my credit card every month?", a: "No. If you pay the full balance by the due date each month, you pay no interest on any Irish credit card, so the APR doesn't affect you. You still pay the €30 annual government stamp duty." },
     ],
     parent: { name: "Credit Cards", href: "/cards.html", cta: "Compare all Irish credit cards" },

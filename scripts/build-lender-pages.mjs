@@ -14,7 +14,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { articlePage, table } from "./lib/article-page.mjs";
-import { loadData, loanFacts, cardFacts, rateMoves, esc, eur0, pct, money, rateNum, longDate, label } from "./lib/rate-facts.mjs";
+import { loadData, loanFacts, cardFacts, interestText, rateMoves, esc, eur0, pct, money, rateNum, longDate, label } from "./lib/rate-facts.mjs";
 import { loanItems, cardItems, savingsItems, productList } from "./lib/product-schema.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -41,6 +41,38 @@ const firstDate = data.history[0]?.date;
 const latest = (a, b) => (a > b ? a : b);
 const short = (p) => label(p).replace(new RegExp(`^${p.lenderName}\\s+`), "");
 const go = (p, text) => `<a href="/go/${p.slug}" target="_blank" rel="nofollow noopener noreferrer">${text}</a>`;
+
+// Bank of Ireland's cards, one short section each. APR, fee and offer come from
+// data/cards.json; "suits" is editorial. Salary minimums were read on
+// personalbanking.bankofireland.com/borrow/credit-cards/compare-credit-cards/ on 1 January 2027.
+const BOI_CARDS = [
+  ["boi-classic", "€16,000", "You want a card with no annual fee and can clear a transferred balance, or a big purchase, inside the 0% period."],
+  ["boi-platinum-advantage", "€40,000", "You clear the card every month and travel enough to use the insurance, which applies when you pay at least half of the fare with the card."],
+  ["boi-affinity", "€16,000", "You need a full year at a low rate on a transferred balance, or want your card linked to a charity. No Bank of Ireland card without an annual fee has a lower APR."],
+  ["boi-student", null, "You are a full-time student, or finished within the last two years, and have held a Bank of Ireland student or graduate current account for six months. It includes travel insurance, and the credit limit is €600 in your first two years, then up to €1,000."],
+  ["boi-aer", "€16,000", "You fly Aer Lingus and would spend €5,000 a year on the card, the level that earns two return flights to Europe (you pay taxes and charges). You would have the benefits only until the card is withdrawn."],
+];
+const sentenceOf = (s, re) => String(s || "").split(/(?<=\.)\s+/).find((x) => re.test(x)) || "None.";
+const boiCards = () => BOI_CARDS.map(([id, salary, suits]) => {
+  const c = data.cardsData.cards.find((x) => x.id === id);
+  if (!c) throw new Error(`lender pages: ${id} is not in data/cards.json`);
+  const offer = (c.balanceTransferOffer || sentenceOf(c.notes, /0% on purchases/i)).replace(/,? then reverts to standard rate/i, "").replace(/ Then reverts to standard rate\./i, "").replace(/ Annual fee billed.*$/, "");
+  return { c, salary, suits, offer: offer.replace(/\.*$/, ".") };
+});
+const aerWithdrawal = () => {
+  const aer = data.cardsData.cards.find((c) => c.id === "boi-aer");
+  return aer?.withdrawn ? `Bank of Ireland will withdraw the Aer Credit Card and its benefits on ${longDate(aer.withdrawn)}.` : "";
+};
+const boiSection = () => `
+  ${aerWithdrawal() ? `<p><strong>${esc(aerWithdrawal())}</strong></p>` : ""}
+${boiCards().map(({ c, salary, suits, offer }) => `  <h3>${esc(c.product)}</h3>
+  <ul>
+    <li><strong>APR:</strong> ${pct(c.apr)} (purchase rate ${esc(c.purchaseRate)})</li>
+    <li><strong>Annual fee:</strong> ${c.annualFee ? `€${Number(c.annualFee).toFixed(2).replace(/\.00$/, "")}` : "none"}, plus €30 stamp duty</li>
+    <li><strong>Intro offer:</strong> ${esc(offer)}</li>
+${salary ? `    <li><strong>Minimum salary:</strong> ${salary}</li>\n` : ""}    <li><strong>Suits you if:</strong> ${esc(suits.charAt(0).toLowerCase() + suits.slice(1))}</li>
+  </ul>`).join("\n")}
+  <p>Compare them with every other lender's cards on our <a href="/cards.html">best credit cards in Ireland</a> page.</p>`;
 
 function lenderPage(lender) {
   const loans = loansAll.filter((p) => p.lenderName === lender.name).sort((a, b) => money(a.costOfCredit) - money(b.costOfCredit));
@@ -83,7 +115,7 @@ function lenderPage(lender) {
     const rank = green ? "Green loan" : `${standard.indexOf(p) + 1} of ${standard.length}`;
     return `    <tr><th scope="row">${esc(short(p))}${green ? '<span class="sub">Energy upgrades only</span>' : ""}</th><td class="num rate">${esc(p.rate)}</td><td class="num m-hide">${esc(p.monthly)}</td><td class="num">${esc(p.costOfCredit)}</td><td class="num m-hide">${rank}</td><td class="num">${go(p, "Check rate")}</td></tr>`;
   });
-  const cardRows = cards.map((p) => `    <tr><th scope="row">${esc(short(p))}</th><td class="num rate">${esc(p.apr)}</td><td class="num m-hide">${p.annualFee && Number(String(p.annualFee).replace(/[€,]/g, "")) ? esc(p.annualFee) : "None"}</td><td class="num">${eur0((2000 * rateNum(p.apr)) / 100)}</td><td class="num m-hide">${cardsAll.indexOf(p) + 1} of ${cardsAll.length}</td><td class="num">${go(p, "Check rate")}</td></tr>`);
+  const cardRows = cards.map((p) => `    <tr><th scope="row">${esc(short(p))}</th><td class="num rate">${esc(p.apr)}</td><td class="num m-hide">${p.annualFee && Number(String(p.annualFee).replace(/[€,]/g, "")) ? esc(p.annualFee) : "None"}</td><td class="num">${interestText(p)}</td><td class="num m-hide">${cardsAll.indexOf(p) + 1} of ${cardsAll.length}</td><td class="num">${go(p, "Check rate")}</td></tr>`);
   const savingsRows = savings.map((s) => `    <tr><th scope="row">${esc(s.product)}</th><td>${esc(s.accountType)}</td><td class="num rate">${pct(s.aer)}</td><td class="num">${eur0(s.aer * 100)}</td></tr>`);
 
   // ── Rate history ──
@@ -101,9 +133,9 @@ function lenderPage(lender) {
   <p>Cost of €10,000 over five years. Rank is among the ${standard.length} standard personal loans we list, cheapest first.</p>
   ${table([["Loan"], ["APR", "num"], ["Monthly", "num m-hide"], ["Total interest", "num"], ["Rank", "num m-hide"], ["", "num"]], loanRows)}` : ""}
 
-  ${cards.length ? `<h2>${esc(lender.name)} credit cards</h2>
-  <p>Interest is approximate: €2,000 carried for a year at the card's APR. Every Irish card also carries €30 a year in government stamp duty.</p>
-  ${table([["Card"], ["APR", "num"], ["Annual fee", "num m-hide"], ["Interest on €2,000", "num"], ["Rank", "num m-hide"], ["", "num"]], cardRows)}` : ""}
+  ${cards.length ? `<h2 id="credit-cards">${esc(lender.name)} credit cards</h2>
+  <p>Interest assumes a €2,000 balance held all year at the card's purchase rate. The €30 a year government stamp duty and any annual fee, which are part of the APR, are extra.${cards.some((p) => data.cardsData.cards.some((c) => c.stampDutyRefunded && `${c.lender} ${c.product}` === p.name)) ? ` ${esc(C.dutyNote.replace(/ it$/, " the stamp duty"))}.` : ""}</p>
+  ${table([["Card"], ["APR", "num"], ["Annual fee", "num m-hide"], ["Interest on €2,000", "num"], ["Rank", "num m-hide"], ["", "num"]], cardRows)}${lender.slug === "bank-of-ireland" ? boiSection() : ""}` : ""}
 
   ${savings.length ? `<h2>${esc(lender.name)} savings accounts</h2>
   <p>What €10,000 earns in a year, before 33% DIRT. Compare with <a href="/best/best-savings-accounts-ireland.html">the best rate in each type of account</a>.</p>
@@ -117,13 +149,15 @@ function lenderPage(lender) {
 
   const faqs = [];
   if (bestStd) faqs.push({ q: `What is ${lender.name}'s personal loan rate?`, a: `${lender.name}'s ${short(bestStd)} is ${bestStd.rate} APR. On €10,000 over five years that is ${bestStd.monthly} a month and ${bestStd.costOfCredit} in interest, ranking ${stdRank} of ${standard.length} standard personal loans we list. Rates checked ${longDate(data.loansData.meta.last_full_review)}.` });
-  if (cheapestCard) faqs.push({ q: `What is the interest rate on ${lender.name} credit cards?`, a: `${lender.name}'s credit cards range from ${cheapestCard.apr} APR (${short(cheapestCard)})${cards.length > 1 ? ` to ${cards.at(-1).apr} (${short(cards.at(-1))})` : ""}. The lowest APR of any Irish card we list is ${C.low.lender} ${C.low.product} at ${pct(C.low.apr)}.` });
+  if (cheapestCard) faqs.push({ q: `What is the interest rate on ${lender.name} credit cards?`, a: `${cards.length > 1 && rateNum(cards.at(-1).apr) === rateNum(cheapestCard.apr) ? `All ${lender.name} credit cards we list have a ${cheapestCard.apr} APR` : `${lender.name}'s credit cards range from ${cheapestCard.apr} APR (${short(cheapestCard)})${cards.length > 1 ? ` to ${cards.at(-1).apr} (${short(cards.at(-1))})` : ""}`}. The lowest APR of any Irish card we list is ${C.low.lender} ${C.low.product} at ${pct(C.low.apr)}.` });
+
+  if (lender.slug === "bank-of-ireland" && aerWithdrawal()) faqs.push({ q: "Is the Bank of Ireland Aer Credit Card being withdrawn?", a: aerWithdrawal() });
 
   return articlePage({
     path: `lenders/${lender.slug}.html`,
     title: `${lender.name} ${kinds.join(", ").replace(/, ([^,]*)$/, " & $1")} Rates ${dateIso.slice(0, 4)}: How They Compare`,
     h1: `${lender.name} ${join(kindsLower)} rates`,
-    description: `${lender.name}'s ${join(kindsLower)} rates, ranked against every Irish lender, with every rate change since ${longDate(firstDate)}.${bestStd ? ` Personal loan from ${bestStd.rate} APR.` : ""}`,
+    description: `${lender.name}'s ${join(kindsLower)} rates, ranked against every Irish lender, with every rate change since ${longDate(firstDate)}.${lender.slug === "bank-of-ireland" ? " Includes Bank of Ireland credit cards: Classic, Platinum Advantage, Affinity, Student and Aer." : bestStd ? ` Personal loan from ${bestStd.rate} APR.` : ""}`,
     eyebrow: `${lender.name} rates`,
     sub: `Every ${join(kindsLower)} product we list from ${esc(lender.name)}, where each ranks against the whole Irish market, and how its rates have moved. Rates checked ${longDate(dateIso)}.`,
     body,

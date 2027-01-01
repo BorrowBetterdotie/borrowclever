@@ -52,7 +52,7 @@ const ANSWERS = {
     const buy = cards.filter(purchaseMonths).sort((a, b) => purchaseMonths(b) - purchaseMonths(a))[0];
     const cashback = cards.filter((c) => /cash ?back \d/i.test(c.notes || ""));
     if (!bt || !buy) return null;
-    return `The most valuable Irish credit card benefits are the 0% windows: ${btMonths(bt)} months on balance transfers with ${cardName(bt)} and ${purchaseMonths(buy)} months on purchases with ${cardName(buy)}.${cashback.length ? ` Ongoing cashback is rare: only ${cashback.map(cardName).join(" and ")} ${cashback.length === 1 ? "pays" : "pay"} it.` : ""}`;
+    return `The most valuable Irish credit card benefits are the 0% windows: ${btMonths(bt)} months on balance transfers with ${cardName(bt)} and ${purchaseMonths(buy)} months on purchases with ${cardName(buy)}.${cashback.length ? ` Ongoing cashback is rare: of the cards we list, only ${cashback.map(cardName).join(" and ")} ${cashback.length === 1 ? "pays" : "pay"} it.` : ""}`;
   },
 
   "guides/credit-union-vs-bank-loan-ireland.html": () => {
@@ -62,10 +62,10 @@ const ANSWERS = {
   },
 
   "guides/debt-consolidation-loans-ireland.html": () => {
-    if (!L.best || !C.high) return null;
-    const card = 2000 * C.high.apr / 100;
+    if (!L.best || !C.interestHigh) return null;
+    const card = C.interestHigh;
     const loan = 2000 * rateNum(L.best.rate) / 100;
-    return `Consolidating makes sense when the new loan's rate is well below your debts' and you don't stretch the term: Irish card APRs reach ${pct(C.high.apr)}, while ${label(L.best)} is ${L.best.rate}. Each €2,000 of card debt then costs about ${eur0(loan)} a year in interest instead of ${eur0(card)}.`;
+    return `Consolidating makes sense when the new loan's rate is well below your debts' and you don't stretch the term: Irish card purchase rates reach ${pct(C.rateHigh)}, while ${label(L.best)} is ${L.best.rate}. Each €2,000 of card debt then costs about ${eur0(loan)} a year in interest instead of ${eur0(card)}.`;
   },
 
   // Budget 2027 facts, not rates: fixed text until the Finance Act changes them.
@@ -74,7 +74,7 @@ const ANSWERS = {
 
   "guides/representative-apr-explained-ireland.html": () => {
     if (!C.low || !C.high) return null;
-    return `Representative APR is the annual rate on a €1,500 balance repaid over 12 months, with the €30 government stamp duty included, so every Irish card is compared on the same basis. Irish cards currently range from ${pct(C.low.apr)} (${cardName(C.low)}) to ${pct(C.high.apr)}.`;
+    return `Representative APR is the annual rate on a €1,500 balance repaid over 12 months, with the €30 government stamp duty included, so Irish cards are compared on the same basis. Irish cards currently range from ${pct(C.low.apr)} (${cardName(C.low)}) to ${pct(C.high.apr)}.`;
   },
 
   "guides/seai-green-loan-eligibility.html": () => {

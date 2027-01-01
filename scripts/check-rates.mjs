@@ -193,6 +193,7 @@ const PARSERS = {
     if (id.includes("loan-home")) return pctNear(html, "home improvement");
     if (id === "aib-card-click") return pctNear(html, "click visa") || pctNear(html, "click card");
     if (id === "aib-card-platinum") return pctNear(html, "platinum visa") || pctNear(html, "platinum card");
+    if (id === "aib-card-student") return pctNear(html, "student visa");
     if (id === "aib-card-be") return pctNear(html, "'be'") || pctNear(html, "be visa") || pctNear(html, ">be<");
     return pctNear(html, "personal loan") || pctNear(html, "representative apr");
   },
@@ -241,7 +242,7 @@ const PARSERS = {
   "Avant Money": (html, row) => {
     // The card page leads with 0% intro offers; its representative example
     // reads "Annual Percentage Rate up to: 22.9%".
-    if (row.products_json_id === "avant-card-one") return rateAfter(html, String.raw`Annual Percentage Rate up to:? ` + RATE);
+    if (row.products_json_id.startsWith("avant-card-")) return rateAfter(html, String.raw`Annual Percentage Rate up to:? ` + RATE);
     // Rate table rows: "€5,000 to €19,999 8.2% – 18.3% 8.5% – 19.9%" (band,
     // fixed-rate range, APR range). Our figure is the APR floor of the €10k band;
     // the page's representative example is a €30k loan, so it can't be used.

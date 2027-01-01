@@ -3050,6 +3050,22 @@
       "date": "2027-01-01",
       "category": "card",
       "lender": "Bank of Ireland",
+      "product": "Bank of Ireland Student",
+      "rate": 20.2,
+      "id": "boi-card-student"
+    },
+    {
+      "date": "2027-01-01",
+      "category": "card",
+      "lender": "AIB",
+      "product": "AIB Student Visa",
+      "rate": 20.5,
+      "id": "aib-card-student"
+    },
+    {
+      "date": "2027-01-01",
+      "category": "card",
+      "lender": "Bank of Ireland",
       "product": "Bank of Ireland Classic",
       "rate": 22.1,
       "id": "boi-card-classic"
@@ -3098,9 +3114,25 @@
       "date": "2027-01-01",
       "category": "card",
       "lender": "Avant Money",
+      "product": "Avant Money Everyday+",
+      "rate": 22.9,
+      "id": "avant-card-everyday"
+    },
+    {
+      "date": "2027-01-01",
+      "category": "card",
+      "lender": "Avant Money",
       "product": "Avant Money One Card",
       "rate": 22.9,
       "id": "avant-card-one"
+    },
+    {
+      "date": "2027-01-01",
+      "category": "card",
+      "lender": "Avant Money",
+      "product": "Avant Money Reward+",
+      "rate": 22.9,
+      "id": "avant-card-reward"
     }
   ]
 }

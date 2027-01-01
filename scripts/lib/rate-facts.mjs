@@ -101,17 +101,42 @@ export function loanFacts(d) {
   };
 }
 
+/** A card's nominal purchase rate as [low, high] ("14.16%–16.79%" → both), or null if it isn't published. */
+export function purchaseRates(card) {
+  const nums = (String(card?.purchaseRate ?? "").match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  return nums.length ? [nums[0], nums.at(-1)] : null;
+}
+
+/**
+ * Interest on `balance` held all year at a card's nominal purchase rate, as [low, high], or null.
+ * Never use the APR for this: an Irish card's APR already includes the €30 stamp duty.
+ */
+export function yearInterest(card, balance = 2000) {
+  const r = purchaseRates(card);
+  return r && r.map((x) => (balance * x) / 100);
+}
+export const interestText = (card, balance = 2000) => {
+  const i = yearInterest(card, balance);
+  return !i ? "–" : i[0] === i[1] ? eur0(i[0]) : `${eur0(i[0])}–${eur0(i[1])}`;
+};
+
 export function cardFacts(d) {
   const cards = d.cardsData.cards.filter((c) => typeof c.apr === "number");
   const low = [...cards].sort((a, b) => a.apr - b.apr)[0] || null;
-  const high = [...cards].sort((a, b) => b.apr - a.apr)[0] || null;
+  // Highest APR; on a tie, the card with the highest purchase rate.
+  const high = [...cards].sort((a, b) => b.apr - a.apr || (purchaseRates(b)?.[1] ?? 0) - (purchaseRates(a)?.[1] ?? 0))[0] || null;
   const balance = 2000;
+  // Cards whose issuer refunds the stamp duty, so their APR doesn't include it.
+  const refunded = cards.filter((c) => c.stampDutyRefunded).map((c) => `${c.lender} ${c.product}`);
   return {
+    dutyNote: refunded.length ? `${refunded.join(" and ")} refund${refunded.length === 1 ? "s" : ""} it` : "",
     checked: d.cardsData.meta.last_full_review,
     count: cards.length,
     low, high, balance,
-    interestLow: low ? (balance * low.apr) / 100 : null,
-    interestHigh: high ? (balance * high.apr) / 100 : null,
+    rateLow: purchaseRates(low)?.[1] ?? null,
+    rateHigh: purchaseRates(high)?.[1] ?? null,
+    interestLow: yearInterest(low, balance)?.[1] ?? null,
+    interestHigh: yearInterest(high, balance)?.[1] ?? null,
     count22: cards.filter((c) => c.apr >= 22).length,
     changes: latestChanges(d, "card"),
   };
