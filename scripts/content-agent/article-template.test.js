@@ -168,6 +168,6 @@ test('renderArticle includes shared nav, social image, analytics and no company 
   assert.match(html, /<meta name="twitter:image" content="https:\/\/borrowclever\.ie\/og-image\.png">/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(html, /static\.cloudflareinsights\.com\/beacon\.min\.js[\s\S]*<\/body>/);
-  assert.match(html, /© 2026 BorrowClever\./);
+  assert.match(html, /© 2027 BorrowClever\./);
   assert.doesNotMatch(html, /Ireland Limited|legalName/);
 });
