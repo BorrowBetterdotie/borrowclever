@@ -23,6 +23,7 @@ const check = process.argv.includes("--check");
 
 const G = (slug) => `guides/${slug}.html`;
 const E = (slug) => `examples/${slug}.html`;
+const AER = G("aer-credit-card-withdrawal-ireland");
 const BT = G("best-credit-card-balance-transfer-ireland");
 const BENEFITS = G("credit-card-benefits-ireland");
 const CU = G("credit-union-vs-bank-loan-ireland");
@@ -48,10 +49,11 @@ const C_DIRT = "calculator/savings-after-dirt.html";
 // page → the pages it links to, most relevant first.
 export const RELATED = {
   "loans.html": [BEST_LOANS, CAR, HOME, CU_LOANS, C_BORROW, CU, TCC, SEAI, DEBT, EX10K, "examples/index.html"],
-  "cards.html": [BEST_CARDS, C_PAYOFF, C_BT, BENEFITS, BT, APR],
+  "cards.html": [BEST_CARDS, C_PAYOFF, C_BT, BENEFITS, BT, AER, APR],
   "savings.html": [BEST_SAVINGS, C_DIRT, INVEST, "current-accounts.html"],
+  [AER]: [BENEFITS, BEST_CARDS, BT, C_PAYOFF, "cards.html"],
   [BT]: [C_BT, BENEFITS, APR, DEBT, "cards.html"],
-  [BENEFITS]: [BT, APR, EXAPR, "cards.html"],
+  [BENEFITS]: [BT, AER, APR, EXAPR, "cards.html"],
   [CU]: [CU_LOANS, EX10K, TCC, DEBT, SEAI, "loans.html"],
   [DEBT]: [EXDEBT, BT, TCC, CU, "calculator/index.html", "loans.html"],
   [INVEST]: ["savings.html", C_DIRT, TCC, CU],
