@@ -196,7 +196,7 @@ function cardPicks() {
     const list = rewards.map((c) => {
       const perk = sentence(c.notes, REWARD);
       const salary = sentence(c.notes, /salary/i);
-      return `<li><strong>${esc(cardName(c))}:</strong> ${esc([perk, salary && salary.toLowerCase(), c.annualFee ? feeText(c) : "", c.withdrawn ? `being withdrawn on ${longDate(c.withdrawn)}` : ""].filter(Boolean).join(", "))}</li>`;
+      return `<li><strong>${esc(cardName(c))}:</strong> ${esc([perk, salary && salary.toLowerCase(), c.annualFee ? feeText(c) : "", c.withdrawn ? `being withdrawn on ${longDate(c.withdrawn)}` : ""].filter(Boolean).join(", "))}${c.id === "boi-aer" && c.withdrawn ? ` (<a href="/guides/aer-credit-card-withdrawal-ireland.html">what to do if you have one</a>)` : ""}</li>`;
     });
     const aprs = rewards.map((c) => c.apr);
     picks.push(["Rewards and cashback", rewards.length === 1 ? cardName(rewards[0]) : `${rewards.length} cards with rewards`, `Their APRs run from ${pct(Math.min(...aprs))} to ${pct(Math.max(...aprs))}, so rewards only pay if you clear the balance every month.`, `<ul class="card-pick-list">${list.join("")}</ul>`]);

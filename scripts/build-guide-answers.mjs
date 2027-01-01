@@ -39,6 +39,12 @@ const interest = (rate) => amortize(10000, rate, 60).totalInterest;
 
 // Each answer: plain text (escaped on output), or null to leave the guide alone.
 const ANSWERS = {
+  "guides/aer-credit-card-withdrawal-ireland.html": () => {
+    const aer = cards.find((c) => c.id === "boi-aer");
+    if (!aer?.withdrawn) return null;
+    return `The Aer Credit Card ends on ${longDate(aer.withdrawn)}. Until then it works as normal. Book your two flights before that date, and before you switch, because the other benefits stop the day you leave. Your Avios are safe.`;
+  },
+
   "guides/best-credit-card-balance-transfer-ireland.html": () => {
     const bt = cards.filter(btMonths).sort((a, b) => btMonths(b) - btMonths(a) || a.apr - b.apr);
     if (!bt.length) return null;
@@ -90,6 +96,38 @@ const ANSWERS = {
   },
 };
 
+// The Aer guide's replacement table. Fees and APRs come from data/cards.json.
+const AER_GUIDE = "guides/aer-credit-card-withdrawal-ireland.html";
+const AER_OPTIONS = [
+  ["boi-platinum-advantage", "Travel insurance"],
+  ["revolut-credit-card", "Avios, by converting RevPoints"],
+  ["aib-platinum", "Rewards, as cash back on higher spending"],
+  ["avant-everyday-plus", "Rewards, as cash back on groceries and fuel"],
+];
+function aerOptions(html) {
+  const re = /<!-- bc:aer-options:start -->[\s\S]*?<!-- bc:aer-options:end -->/;
+  if (!re.test(html)) throw new Error(`${AER_GUIDE}: missing bc:aer-options markers`);
+  const rows = AER_OPTIONS.map(([id, replaces]) => {
+    const c = cards.find((x) => x.id === id);
+    if (!c) throw new Error(`${AER_GUIDE}: no card ${id} in data/cards.json`);
+    const fee = c.annualFee ? `€${c.annualFee.toFixed(2).replace(/\.00$/, "")}` : "None";
+    return `
+        <tr><td><strong>${esc(cardName(c))}</strong></td><td>${esc(replaces)}</td><td>${fee}</td><td>${pct(c.apr)}</td></tr>`;
+  }).join("");
+  return html.replace(re, () => `<!-- bc:aer-options:start -->
+  <div class="table-wrap">
+    <table class="rate-table">
+      <thead>
+        <tr><th>Card</th><th>What it replaces</th><th>Annual fee</th><th>APR</th></tr>
+      </thead>
+      <tbody>${rows}
+      </tbody>
+    </table>
+  </div>
+  <p>Every card also carries €30 a year in government stamp duty, which Avant Money Everyday+ refunds. Compare them all on our <a href="/cards.html">credit cards page</a>.</p>
+  <!-- bc:aer-options:end -->`);
+}
+
 const START = "<!-- bc:answer:start -->";
 const END = "<!-- bc:answer:end -->";
 const box = (text) => `${START}
@@ -110,6 +148,7 @@ for (const [path, answer] of Object.entries(ANSWERS)) {
     if (!html.includes('<div class="content">\n')) throw new Error(`${path}: no <div class="content"> to place the answer in`);
     out = html.replace('<div class="content">\n', () => `<div class="content">\n\n  ${box(text)}\n`);
   }
+  if (path === AER_GUIDE) out = aerOptions(out);
   if (out === html) continue;
   stale++;
   if (check) console.error(`${path}: short answer is out of date`);

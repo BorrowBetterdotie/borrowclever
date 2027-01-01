@@ -64,7 +64,7 @@ const aerWithdrawal = () => {
   return aer?.withdrawn ? `Bank of Ireland will withdraw the Aer Credit Card and its benefits on ${longDate(aer.withdrawn)}.` : "";
 };
 const boiSection = () => `
-  ${aerWithdrawal() ? `<p><strong>${esc(aerWithdrawal())}</strong></p>` : ""}
+  ${aerWithdrawal() ? `<p><strong>${esc(aerWithdrawal())}</strong> If you have one, see <a href="/guides/aer-credit-card-withdrawal-ireland.html">what to do before it ends</a>.</p>` : ""}
 ${boiCards().map(({ c, salary, suits, offer }) => `  <h3>${esc(c.product)}</h3>
   <ul>
     <li><strong>APR:</strong> ${pct(c.apr)} (purchase rate ${esc(c.purchaseRate)})</li>
