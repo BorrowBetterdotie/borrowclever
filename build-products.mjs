@@ -7,12 +7,14 @@
 // The Worker is never edited by hand.
 
 import { readFileSync, writeFileSync } from "node:fs";
+import { loadListings, goEntries } from "./scripts/lib/one-stop-shops.mjs";
 
 const products = JSON.parse(readFileSync(new URL("./products.json", import.meta.url)));
 
 const seen = new Set();
 const map = {};
-for (const p of products) {
+// Approved One Stop Shop listings (data/one-stop-shops.json) get counted links too.
+for (const p of [...products, ...goEntries(loadListings())]) {
   if (p.active === false) continue;                 // optional: hide a row
   if (!p.slug || !p.url) { console.warn("skipping (missing slug/url):", p.name); continue; }
   if (seen.has(p.slug)) throw new Error(`Duplicate slug: ${p.slug}`);

@@ -114,6 +114,8 @@ jobs:
           node scripts/build-product-schema.mjs
           # One-sentence 'Short answer' at the top of each guide, from the same rates.
           node scripts/build-guide-answers.mjs
+          # Takes ended One Stop Shop listings off the SEAI guide.
+          node scripts/build-one-stop-shops.mjs
           # /llms.txt carries the headline rates and their checked dates.
           node scripts/build-llms-txt.mjs
 
@@ -124,7 +126,7 @@ jobs:
         run: |
           git config user.name "borrowclever-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add rates/ rate-tracker/ best/ lenders/ loans-for/ data/loan-bands.json examples/*-euro-loan-ireland.html calculator/*-*.html data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml llms.txt guides/
+          git add rates/ rate-tracker/ best/ lenders/ loans-for/ data/loan-bands.json examples/*-euro-loan-ireland.html calculator/*-*.html data/loans.json data/cards.json index.html loans.html cards.html savings.html sitemap.xml llms.txt guides/ how-we-make-money.html
           if git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
