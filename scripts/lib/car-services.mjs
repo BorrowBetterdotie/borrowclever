@@ -5,10 +5,9 @@
 // listing can never end up in a loan table or ranking.
 
 import { readFileSync } from "node:fs";
-import { esc } from "./rate-facts.mjs";
-import { validateListings, toGoEntries, visitLine, payingSentence } from "./listings.mjs";
+import { validateListings, toGoEntries, groupedCards, payingSentence } from "./listings.mjs";
 
-export { todayIso, liveListings } from "./listings.mjs";
+export { todayIso, liveListings, cardCss as sectionCss } from "./listings.mjs";
 
 export const CATEGORY = "car-service";
 const PREFIX = "car-";
@@ -35,39 +34,11 @@ export const loadListings = () =>
 
 export const goEntries = (listings) => toGoEntries(listings, { prefix: PREFIX, category: CATEGORY });
 
-const card = (l) => `    <li class="oss-card">
-      <h4>${esc(l.name)}</h4>
-      <p><strong>Covers:</strong> ${esc(l.area)}</p>
-      <p><strong>Services:</strong> ${esc(l.services.join(", "))}</p>
-      <p class="oss-foot">${visitLine(l)}</p>
-    </li>`;
-
-const group = ([type, heading], live) => {
-  const cards = live.filter((l) => l.type === type);
-  return cards.length ? `
-  <h3 class="oss-heading">${heading}</h3>
-  <ul class="oss-list">
-${cards.map(card).join("\n")}
-  </ul>` : "";
-};
-
-/** Only needed when there are cards to style. */
-export const sectionCss = (live) => (live.length ? `.content .oss-heading { font-size: 1rem; font-weight: 700; color: #f0f0f0; margin: 1.75rem 0 0.5rem; }
-.content .oss-list { list-style: none; margin: 1rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.content .oss-card { background: #141414; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; overflow-wrap: anywhere; }
-.oss-card h4 { font-size: 0.95rem; font-weight: 700; color: #f0f0f0; margin-bottom: 0.5rem; }
-.content .oss-card p { font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.4rem; }
-.content .oss-card .oss-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: auto 0 0; padding-top: 0.6rem; }
-.oss-tag { font-size: 0.72rem; font-weight: 600; color: #b0b0b0; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 0.15rem 0.6rem; }
-.content .oss-note { font-size: 0.85rem; }
-@media (max-width: 600px) { .content .oss-list { grid-template-columns: 1fr; } }
-` : "");
-
 export function sectionHtml(live) {
   const list = live.length ? `
 
   <p>The companies below agreed to be listed here. They're in alphabetical order, not ranked, and they aren't the only ones, so compare prices and what each one covers.</p>
-${Object.entries(TYPES).map((t) => group(t, live)).join("")}
+${groupedCards(TYPES, live)}
   <p class="oss-note">Listings don't affect our loan rankings. See <a href="/how-we-make-money.html">how we make money</a>.</p>` : "";
   return `<h2 id="car-services">What should you check before you buy a used car?</h2>
   <p>A loan gives you the money to pay the seller in full, so do these checks before you hand it over:</p>

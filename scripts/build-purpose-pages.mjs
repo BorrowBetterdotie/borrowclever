@@ -25,6 +25,7 @@ import { articlePage, table } from "./lib/article-page.mjs";
 import { loadData, loanFacts, esc, eur0, pct, money, rateNum, longDate, label } from "./lib/rate-facts.mjs";
 import { amortize } from "../lib/amortization.mjs";
 import * as carServices from "./lib/car-services.mjs";
+import * as homeEnergy from "./lib/home-energy.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
@@ -103,6 +104,7 @@ function homePage() {
   const sbci = loans.filter((p) => p.product === "sbci-energy").sort((a, b) => paused(a) - paused(b) || byCost(a, b));
   const green = loans.filter((p) => p.product === "green-personal" || p.product === "green-car-home").sort(byCost);
   const homeImprove = loans.filter((p) => p.product === "home-improve");
+  const services = homeEnergy.liveListings(homeEnergy.loadListings(), homeEnergy.todayIso());
   const body = `
   ${sbci[0] ? `<div class="pick">
     <div class="pick-label">Cheapest home-improvement borrowing</div>
@@ -120,9 +122,12 @@ function homePage() {
 
   <h2>Any other home improvement: personal loans</h2>
   <p>For a kitchen, extension or anything else, you borrow on a personal loan.${homeImprove.length ? ` ${homeImprove.map((p) => esc(label(p))).join(", ")} ${homeImprove.length === 1 ? "is" : "are"} sold for home improvements, but ${homeImprove.length === 1 ? "it isn't" : "they aren't"} cheaper than the general personal loans below.` : ""} Some lenders lend for up to ten years on bigger amounts, which lowers the monthly repayment but raises the total interest.</p>
-  ${table(HEAD, standard.map((p, i) => row(p, i)))}`;
+  ${table(HEAD, standard.map((p, i) => row(p, i)))}
+
+  ${homeEnergy.sectionHtml(services)}`;
   return articlePage({
     path: "loans-for/home-improvement-loans-ireland.html",
+    css: homeEnergy.sectionCss(services),
     title: `Home Improvement Loans Ireland ${year}: SBCI, Green and Personal Loans Compared`,
     h1: "Home improvement loans in Ireland, compared",
     description: `Every way to borrow for home improvements from an Irish bank, ranked by total cost.${sbci[0] ? ` With an SEAI grant: ${label(sbci[0])} at ${sbci[0].rate} APR.` : ""} Without: ${label(L.best)} at ${L.best.rate} APR.`,
