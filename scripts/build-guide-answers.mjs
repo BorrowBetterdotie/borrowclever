@@ -78,10 +78,10 @@ const ANSWERS = {
   },
 
   "guides/seai-green-loan-eligibility.html": () => {
-    const sbci = d.products.filter((p) => p.product === "sbci-energy" && rateNum(p.rate)).map((p) => rateNum(p.rate));
+    const sbci = d.products.filter((p) => p.product === "sbci-energy" && p.status !== "paused" && rateNum(p.rate)).map((p) => rateNum(p.rate));
     if (!sbci.length) return null;
     const lo = Math.min(...sbci), hi = Math.max(...sbci);
-    return `To get an SBCI home energy loan at ${lo.toFixed(2)}% to ${hi.toFixed(2)}% APR, you need a confirmed SEAI home energy grant, and at least 75% of the loan must go on the qualifying energy upgrade works. Without a grant, the cheapest standard loan is ${L.best ? `${label(L.best)} at ${L.best.rate}` : "a standard personal loan"}.`;
+    return `To get an SBCI home energy loan at ${lo.toFixed(2)}% to ${hi.toFixed(2)}% APR, you need an SEAI grant and a registered One Stop Shop or Community Project Co-ordinator, with at least 75% spent on the works. Without a grant, the cheapest standard loan is ${L.best ? `${label(L.best)} at ${L.best.rate}` : "a standard personal loan"}.`;
   },
 
   "guides/total-cost-of-credit-explained.html": () => {

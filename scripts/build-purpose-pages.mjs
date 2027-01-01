@@ -93,7 +93,9 @@ function carPage() {
 
 // ── Home improvement loans ─────────────────────────────────────────────────
 function homePage() {
-  const sbci = loans.filter((p) => p.product === "sbci-energy").sort(byCost);
+  // Open loans first: a paused one is listed but never recommended.
+  const paused = (p) => p.status === "paused";
+  const sbci = loans.filter((p) => p.product === "sbci-energy").sort((a, b) => paused(a) - paused(b) || byCost(a, b));
   const green = loans.filter((p) => p.product === "green-personal" || p.product === "green-car-home").sort(byCost);
   const homeImprove = loans.filter((p) => p.product === "home-improve");
   const body = `
@@ -104,8 +106,8 @@ function homePage() {
   </div>` : ""}
 
   <h2>Energy upgrades with an SEAI grant: SBCI loans</h2>
-  <p>The SBCI Home Energy Upgrade loans are government-backed and the cheapest borrowing we list. You need an SEAI grant, and most of the loan must go on qualifying works. See <a href="/guides/seai-green-loan-eligibility.html">who qualifies</a>.</p>
-  ${table(HEAD, sbci.map((p, i) => row(p, i, "SEAI grant required")))}
+  <p>The SBCI Home Energy Upgrade loans are government-backed and the cheapest borrowing we list. You need an SEAI grant, the work must be done through an SEAI-registered One Stop Shop or a Community Project Co-ordinator, and at least 75% of the loan must go on qualifying works. See <a href="/guides/seai-green-loan-eligibility.html">who qualifies</a>.</p>
+  ${table(HEAD, sbci.map((p, i) => row(p, i, paused(p) ? "Applications paused" : "SEAI grant required")))}
 
   ${green.length ? `<h2>Green loans without an SEAI grant</h2>
   <p>Banks' own green loans need part of the money to go on energy-efficiency work, but no grant.</p>

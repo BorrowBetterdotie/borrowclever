@@ -113,7 +113,7 @@ function lenderPage(lender) {
   const loanRows = loans.map((p) => {
     const green = GREEN.has(p.product);
     const rank = green ? "Green loan" : `${standard.indexOf(p) + 1} of ${standard.length}`;
-    return `    <tr><th scope="row">${esc(short(p))}${green ? '<span class="sub">Energy upgrades only</span>' : ""}</th><td class="num rate">${esc(p.rate)}</td><td class="num m-hide">${esc(p.monthly)}</td><td class="num">${esc(p.costOfCredit)}</td><td class="num m-hide">${rank}</td><td class="num">${go(p, "Check rate")}</td></tr>`;
+    return `    <tr><th scope="row">${esc(short(p))}${p.status === "paused" ? '<span class="sub">Applications paused</span>' : green ? '<span class="sub">Energy upgrades only</span>' : ""}</th><td class="num rate">${esc(p.rate)}</td><td class="num m-hide">${esc(p.monthly)}</td><td class="num">${esc(p.costOfCredit)}</td><td class="num m-hide">${rank}</td><td class="num">${go(p, "Check rate")}</td></tr>`;
   });
   const cardRows = cards.map((p) => `    <tr><th scope="row">${esc(short(p))}</th><td class="num rate">${esc(p.apr)}</td><td class="num m-hide">${p.annualFee && Number(String(p.annualFee).replace(/[€,]/g, "")) ? esc(p.annualFee) : "None"}</td><td class="num">${interestText(p)}</td><td class="num m-hide">${cardsAll.indexOf(p) + 1} of ${cardsAll.length}</td><td class="num">${go(p, "Check rate")}</td></tr>`);
   const savingsRows = savings.map((s) => `    <tr><th scope="row">${esc(s.product)}</th><td>${esc(s.accountType)}</td><td class="num rate">${pct(s.aer)}</td><td class="num">${eur0(s.aer * 100)}</td></tr>`);

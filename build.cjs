@@ -42,7 +42,7 @@ const savingsMeta = savingsData.meta;
 const LOANS_FAQ = [
   {
     q: 'What are green loan rates and how do I qualify?',
-    a: 'SBCI green loan rates are exclusively available to homeowners with an approved SEAI home energy grant. At least 75% of the loan must be used for SEAI-qualifying energy upgrade works. Apply through Bank of Ireland, AIB or PTSB after your SEAI grant is confirmed.',
+    a: 'SBCI green loan rates are only for homeowners getting an SEAI home energy grant, with the work done through an SEAI-registered One Stop Shop or a Community Project Co-ordinator. At least 75% of the loan must go on that work. Of the lenders we list, Bank of Ireland and PTSB offer the loan; AIB has paused applications.',
   },
   {
     q: 'How do credit union loan rates work in Ireland?',

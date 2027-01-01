@@ -73,7 +73,7 @@
         "name": "What are green loan rates and how do I qualify?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SBCI green loan rates are exclusively available to homeowners with an approved SEAI home energy grant. At least 75% of the loan must be used for SEAI-qualifying energy upgrade works. Apply through Bank of Ireland, AIB or PTSB after your SEAI grant is confirmed."
+          "text": "SBCI green loan rates are only for homeowners getting an SEAI home energy grant, with the work done through an SEAI-registered One Stop Shop or a Community Project Co-ordinator. At least 75% of the loan must go on that work. Of the lenders we list, Bank of Ireland and PTSB offer the loan; AIB has paused applications."
         }
       },
       {
@@ -124,7 +124,7 @@
   "name": "Irish personal loans ranked by total cost of credit on €10,000 over 5 years",
   "url": "https://borrowclever.ie/loans.html",
   "itemListOrder": "https://schema.org/ItemListOrderAscending",
-  "numberOfItems": 13,
+  "numberOfItems": 12,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -161,36 +161,6 @@
       "position": 2,
       "item": {
         "@type": "LoanOrCredit",
-        "name": "AIB SBCI Home Energy Upgrade",
-        "provider": {
-          "@type": "BankOrCreditUnion",
-          "name": "AIB"
-        },
-        "annualPercentageRate": 3.55,
-        "amount": {
-          "@type": "MonetaryAmount",
-          "value": 10000,
-          "currency": "EUR"
-        },
-        "loanTerm": {
-          "@type": "QuantitativeValue",
-          "value": 60,
-          "unitCode": "MON"
-        },
-        "currency": "EUR",
-        "areaServed": {
-          "@type": "Country",
-          "name": "Ireland"
-        },
-        "description": "3.55% APR (variable). SEAI grant required. On €10,000 over 5 years: €182.27 a month, €936.20 in interest, €10,936.20 repaid in total. Rate checked 1 January 2027.",
-        "url": "https://www.aib.ie/our-products/loans/Personal-Lending-Interest-Rates"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "LoanOrCredit",
         "name": "PTSB SBCI Home Energy Upgrade",
         "provider": {
           "@type": "BankOrCreditUnion",
@@ -218,7 +188,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 3,
       "item": {
         "@type": "LoanOrCredit",
         "name": "AIB Green Personal Loan",
@@ -248,7 +218,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 4,
       "item": {
         "@type": "LoanOrCredit",
         "name": "Bank of Ireland Green Car / Home Improvement",
@@ -278,7 +248,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 5,
       "item": {
         "@type": "LoanOrCredit",
         "name": "Revolut Personal Loan",
@@ -308,7 +278,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 6,
       "item": {
         "@type": "LoanOrCredit",
         "name": "PTSB Personal Loan",
@@ -338,7 +308,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 7,
       "item": {
         "@type": "LoanOrCredit",
         "name": "Bank of Ireland Personal Loan",
@@ -368,7 +338,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 8,
       "item": {
         "@type": "LoanOrCredit",
         "name": "An Post Money Personal Loan",
@@ -398,7 +368,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 9,
       "item": {
         "@type": "LoanOrCredit",
         "name": "Avant Money Personal Loan (under €30k)",
@@ -428,7 +398,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 10,
       "item": {
         "@type": "LoanOrCredit",
         "name": "First Choice CU Personal Loan (€15k–€25k)",
@@ -458,7 +428,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 11,
       "item": {
         "@type": "LoanOrCredit",
         "name": "AIB Home Improvement Loan",
@@ -488,7 +458,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 12,
       "item": {
         "@type": "LoanOrCredit",
         "name": "AIB Personal Loan",
@@ -737,6 +707,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
 .badge-cheapest { background: #22c55e; color: #0c0c0c; }
 .badge-best { background: #3b82f6; color: #ffffff; }
 .badge-seai { background: rgba(254,243,199,0.08); color: #fbbf24; border-color: rgba(253,230,138,0.2); }
+.badge-paused { background: rgba(248,113,113,0.1); color: #fca5a5; border: 1px solid rgba(248,113,113,0.3); }
 .badge-green-prod { background: rgba(220,252,231,0.07); color: #4ade80; border-color: rgba(187,247,208,0.15); }
 .badge-cu { background: rgba(204,251,241,0.07); color: #2dd4bf; border-color: rgba(153,246,228,0.15); }
 .cta-link { background: #22c55e; color: #0c0c0c !important; }
@@ -898,9 +869,10 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
             <td class="bc-secondary" data-label="Total repayable"><span class="cell-total">€10,936.20</span></td>
             <td class="bc-notes">
               <div class="badges">
+                <span class="badge badge-paused">Applications paused</span>
                 <a class="badge badge-seai" href="/guides/seai-green-loan-eligibility.html" title="SEAI green loan eligibility: full requirements">SEAI grant required</a>
               </div>
-              <div class="note-text" style="margin-top:5px;">75% of loan on qualifying energy works</div>
+              <div class="note-text" style="margin-top:5px;">AIB is not taking new applications (checked 1 January 2027). 75% of loan on qualifying energy works</div>
             </td>
             <td class="bc-cta">
               <!-- affiliate-swap: change href to tracked URL and set rel="sponsored noopener noreferrer" -->
@@ -1185,7 +1157,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#1a6e42" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><path d="M12 2a7 7 0 11-4.88 12.03"/></svg>
       </div>
       <h4>Green loan rates (from 3.00%)</h4>
-      <p>SBCI green loan rates are exclusively available to homeowners with an approved SEAI home energy grant. At least 75% of the loan must be used for SEAI-qualifying energy upgrade works. Apply through Bank of Ireland, AIB or PTSB after your SEAI grant is confirmed.</p>
+      <p>SBCI green loan rates are only for homeowners getting an SEAI home energy grant, with the work done through an SEAI-registered One Stop Shop or a Community Project Co-ordinator. At least 75% of the loan must go on that work. Of the lenders we list, Bank of Ireland and PTSB offer the loan; AIB has paused applications.</p>
     </div>
     <div class="note-card">
       <div class="note-icon">
@@ -1262,7 +1234,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
       </a>
       <a href="/guides/seai-green-loan-eligibility.html" class="related-guide-card">
         <span class="related-guide-label">Guide</span>
-        <span class="related-guide-title">SEAI Green Loan Eligibility Ireland 2026: Full Requirements</span>
+        <span class="related-guide-title">SEAI Green Loan Eligibility Ireland 2027: Full Requirements</span>
         <span class="related-guide-arrow">→</span>
       </a>
       <a href="/guides/debt-consolidation-loans-ireland.html" class="related-guide-card">
@@ -1277,7 +1249,7 @@ tbody tr.section-row td { background: #141414; color: #555; border-color: rgba(2
       </a>
       <a href="/examples/" class="related-guide-card">
         <span class="related-guide-label">Worked example</span>
-        <span class="related-guide-title">Irish Loan Examples 2026: Repayments by Amount and Worked Calculations</span>
+        <span class="related-guide-title">Irish Loan Examples 2027: Repayments by Amount and Worked Calculations</span>
         <span class="related-guide-arrow">→</span>
       </a>
     </div>

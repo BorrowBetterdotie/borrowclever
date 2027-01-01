@@ -43,7 +43,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 
 ## Worked examples
 
-- [Irish Loan Examples 2026: Repayments by Amount and Worked Calculations](https://borrowclever.ie/examples/): What €5,000 to €30,000 loans cost at every Irish lender, plus worked examples of debt consolidation and representative APR, calculated from current rates.
+- [Irish Loan Examples 2027: Repayments by Amount and Worked Calculations](https://borrowclever.ie/examples/): What €5,000 to €30,000 loans cost at every Irish lender, plus worked examples of debt consolidation and representative APR, calculated from current rates.
 - [€5,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/5000-euro-loan-ireland.html): What a €5,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: An Post Money Personal Loan at 8.4%, €102 a month over five years.
 - [€10,000 Loan Over 5 Years: Bank vs Credit Union vs Avant Money](https://borrowclever.ie/examples/10000-loan-5-years-bank-vs-credit-union-vs-avant.html): Full repayment comparison on a €10,000 loan over 60 months: PTSB Personal Loan costs €1,873 in interest vs €2,734 at the credit union average (ilcu) — with the complete month-by-month schedule.
 - [€15,000 Loan Ireland: Monthly Repayments and Cheapest Lenders Compared](https://borrowclever.ie/examples/15000-euro-loan-ireland.html): What a €15,000 personal loan costs at every Irish lender, at the rate each charges for that amount. Cheapest: PTSB Personal Loan at 7.2%, €297 a month over five years.
@@ -70,7 +70,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 - [Debt Consolidation Loans in Ireland: When They Make Sense (2026)](https://borrowclever.ie/guides/debt-consolidation-loans-ireland.html): When rolling card and loan debts into one personal loan saves money in Ireland — the rate maths, the balance-transfer alternative, and the term trap to avoid.
 - [Ireland's New Investment Account Explained (Budget 2027)](https://borrowclever.ie/guides/irish-investment-account-explained.html): Budget 2027's Irish Investment Account opens 1 July 2027: €50,000 tax-free threshold, 1% annual tax on value above it, €12,000 yearly cap. How it works, worked examples, and who it suits.
 - [Representative APR Explained: How Irish Credit Card Rates Work](https://borrowclever.ie/guides/representative-apr-explained-ireland.html): What representative APR means on Irish credit cards — the €1,500 / 12-month formula, why it differs from the purchase rate, and when it should (and shouldn't) drive your choice.
-- [SEAI Green Loan Eligibility Ireland 2026: Full Requirements](https://borrowclever.ie/guides/seai-green-loan-eligibility.html): Do you qualify for Ireland's cheapest personal loan (from 3.00% APR)? Full eligibility criteria, qualifying works, and step-by-step process for SEAI-backed green loans.
+- [SEAI Green Loan Eligibility Ireland 2027: Full Requirements](https://borrowclever.ie/guides/seai-green-loan-eligibility.html): Do you qualify for Ireland's cheapest personal loan (from 3.00% APR)? Full eligibility criteria, qualifying works, and step-by-step process for SEAI-backed green loans.
 - [Total Cost of Credit Explained: What Borrowing Really Costs](https://borrowclever.ie/guides/total-cost-of-credit-explained.html): Total cost of credit is the real price of a loan — not the headline rate. How it's calculated, why the loan term matters as much as the APR, and how to cut it.
 
 ## Data and API
