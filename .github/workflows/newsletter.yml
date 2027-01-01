@@ -2,7 +2,8 @@ name: Fortnightly newsletter
 
 # When a rate check is merged (the "last checked" date in data/loans.json
 # moves), write the newsletter from what changed since the previous merged
-# check and put it in Brevo as a draft. Merging the rate-check PR is the
+# check and put it in Brevo as a draft. Fortnights with no changes get a "no
+# rate changes, review current rates" issue, to keep a regular cadence. Merging the rate-check PR is the
 # sign-off that the rates were reviewed; sending the draft is the second one.
 #
 # Settings → Secrets and variables → Actions
@@ -19,10 +20,6 @@ on:
     inputs:
       first:
         description: "First issue: include the welcome line"
-        type: boolean
-        default: false
-      quiet_ok:
-        description: "Create it even if nothing changed"
         type: boolean
         default: false
 
@@ -78,5 +75,4 @@ jobs:
           NEWSLETTER_TEST_EMAIL: ${{ secrets.NEWSLETTER_TEST_EMAIL }}
           NEWSLETTER_MODE: ${{ vars.NEWSLETTER_MODE }}
           DATE: ${{ steps.build.outputs.date }}
-          QUIET: ${{ inputs.quiet_ok && '--quiet-ok' || '' }}
-        run: node scripts/send-rate-email.mjs --date "$DATE" $QUIET
+        run: node scripts/send-rate-email.mjs --date "$DATE"

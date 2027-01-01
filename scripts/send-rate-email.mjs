@@ -2,8 +2,9 @@
 // Puts the newsletter written by scripts/build-rate-email.mjs into Brevo.
 // By default it only creates a DRAFT campaign: a person sends it from Brevo.
 //
-// Run:  node scripts/send-rate-email.mjs [--date YYYY-MM-DD] [--quiet-ok]
-//   --quiet-ok  create the campaign even when nothing changed
+// Run:  node scripts/send-rate-email.mjs [--date YYYY-MM-DD]
+// Every check gets a campaign, changes or not, so subscribers hear from us
+// each fortnight.
 //
 // Environment:
 //   BREVO_API_KEY          required
@@ -12,7 +13,7 @@
 //   NEWSLETTER_TEST_EMAIL  optional: also send a test copy to this address
 //   NEWSLETTER_MODE        "draft" (default) or "send" (to the whole list)
 //
-// Exit codes: 0 done or nothing to do, 1 failed.
+// Exit codes: 0 done, 1 failed.
 
 import { appendFileSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -79,10 +80,6 @@ async function main() {
   const issue = JSON.parse(readFileSync(new URL(`rate-check-${date}.json`, dir), "utf8"));
   issue.html = readFileSync(new URL(`rate-check-${date}.html`, dir), "utf8");
   const note = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${s}\n\n`); };
-  if (!issue.changes && !args.includes("--quiet-ok")) {
-    note("Nothing changed since the last check, so no newsletter was created.");
-    return;
-  }
   await publish(issue, process.env, { log: note });
 }
 

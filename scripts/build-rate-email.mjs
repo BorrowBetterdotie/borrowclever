@@ -70,9 +70,9 @@ if (moves.length === 1) {
 } else if (changeCount) {
   subject = "This fortnight's Irish rate check: no rates moved, but our list did";
 } else {
-  subject = "This fortnight's Irish rate check: nothing moved";
+  subject = "No rate changes this fortnight: review current Irish rates now";
 }
-const preview = `${moves.length ? `What moved since ${dayMonth(prevCheck.date)}, w` : "W"}hat €10,000 costs at each lender${cards.low ? `, the ${pct(cards.low.apr)} card` : ""}, and where savings actually earn something.`;
+const preview = !changeCount ? `We checked again and nothing has moved since ${dayMonth(prevCheck.date)}. Here are the rates to beat.` : `${moves.length ? `What moved since ${dayMonth(prevCheck.date)}, w` : "W"}hat €10,000 costs at each lender${cards.low ? `, the ${pct(cards.low.apr)} card` : ""}, and where savings actually earn something.`;
 
 // ── Body, as paragraphs in a tiny markdown: **bold**, [text](url), "- " bullets ──
 const blocks = [];
@@ -84,10 +84,12 @@ const link = (text, path) => blocks.push({ link: { text, url: SITE + path } });
 p("Hi,");
 p(first
   ? "This is the first BorrowClever rate check. After each fortnightly check of the Irish loan, credit card and savings rates we track, you'll get a short email: what changed, and what it means in euro. No news roundups and no sponsored picks."
+  : !changeCount
+  ? "We've rechecked the Irish loan, credit card and savings rates we track. There are no rate changes this fortnight, so here's where current rates stand, and what they mean in euro."
   : "Here's what changed in the Irish loan, credit card and savings rates we track, and what it means in euro.");
 
 // What changed
-h(moves.length ? `What changed since ${dayMonth(prevCheck.date)}` : `No rates moved since ${dayMonth(prevCheck.date)}`);
+h(!changeCount ? "No current rate changes: review current rates now" : moves.length ? `What changed since ${dayMonth(prevCheck.date)}` : `No rates moved since ${dayMonth(prevCheck.date)}`);
 const KINDS = [["loan", "Personal loans"], ["creditUnion", "Credit union loans"], ["card", "Credit cards"], ["savings", "Savings"], ["account", "Current accounts"]];
 for (const [kind, title] of KINDS) {
   const own = moves.filter((m) => m.kind === kind).sort((a, b) => Math.abs(b.impact?.euro ?? 0) - Math.abs(a.impact?.euro ?? 0));
@@ -105,6 +107,15 @@ if (changes.corrected.length) {
   p("**We corrected**");
   p("These were errors on our side, not rate changes by the lender:");
   ul(changes.corrected.map((c) => `${c.name}: we showed ${amount(c, c.from)} ${c.measure}, the right figure is ${amount(c, c.to)}.${c.note ? ` ${c.note}` : ""}`));
+}
+if (!changeCount) {
+  p(`Nothing we track has moved since our ${dayMonth(prevCheck.date)} check. If you've been meaning to compare, these rates are current:`);
+  ul([
+    `[Personal loans](${SITE}/loans.html)`,
+    `[Credit cards](${SITE}/cards.html)`,
+    `[Savings accounts](${SITE}/savings.html)`,
+    `[Current accounts](${SITE}/current-accounts.html)`,
+  ]);
 }
 link("Every past rate, on the rate tracker", "/rate-tracker/");
 
