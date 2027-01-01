@@ -1,0 +1,4 @@
+{
+  "about": "Changes in our data that were our own mistake, not the lender moving its rate. The newsletter lists these under \"We corrected\". date is the check date (last_full_review); id is the products.json slug, or the id in data/savings.json, data/current-accounts.json or data/credit-unions.json. Add :fee to a card slug for its annual fee.",
+  "corrections": []
+}

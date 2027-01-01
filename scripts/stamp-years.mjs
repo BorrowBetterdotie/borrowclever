@@ -61,7 +61,7 @@ export function sitePages() {
   const walk = (dir) => {
     for (const name of readdirSync(path.join(ROOT, dir))) {
       const rel = dir ? `${dir}/${name}` : name;
-      if (/^(node_modules|scripts|docs|worker|\.)/.test(rel)) continue;
+      if (/^(node_modules|newsletter-drafts|scripts|docs|worker|\.)/.test(rel)) continue;
       if (statSync(path.join(ROOT, rel)).isDirectory()) walk(rel);
       else if (rel.endsWith(".html")) out.push(rel);
     }

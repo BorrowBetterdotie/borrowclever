@@ -1,53 +1,78 @@
 // scripts/build-rate-email.mjs
-// Writes the fortnightly BorrowClever rate-check email, ready to paste into
-// Brevo, from the same facts as the site's "Our analysis" sections
-// (scripts/lib/rate-facts.mjs). Every number comes from products.json,
-// data/*.json and rates/rate-history.json, so the email can't disagree with
-// the site. Read it before sending: the wording is fixed, the facts are not.
+// Writes the fortnightly newsletter: which rates changed between the last two
+// merged rate checks, then what today's rates mean in euro. Changes come from
+// scripts/lib/rate-changes.mjs; the rest from the same facts as the site's
+// "Our analysis" sections (scripts/lib/rate-facts.mjs), so the email can't
+// disagree with the site.
 //
-// Output (git-ignored, never published by GitHub Pages):
-//   newsletter-drafts/rate-check-YYYY-MM-DD.html  → Brevo: new campaign →
-//       "Paste your code" editor. Includes Brevo's {{ unsubscribe }} tag.
-//   newsletter-drafts/rate-check-YYYY-MM-DD.txt   → subject, preview text and
-//       the plain-text version.
+// .github/workflows/newsletter.yml runs this when a rate-check PR is merged,
+// then scripts/send-rate-email.mjs puts it in Brevo as a draft.
 //
-// Run:  node scripts/build-rate-email.mjs [--first] [--date YYYY-MM-DD]
+// Output (git-ignored, never published by GitHub Pages), named by check date:
+//   newsletter-drafts/rate-check-YYYY-MM-DD.html  the email, with Brevo's
+//       {{ unsubscribe }} tag
+//   newsletter-drafts/rate-check-YYYY-MM-DD.txt   the same as plain text
+//   newsletter-drafts/rate-check-YYYY-MM-DD.json  subject, preview, change count
+//
+// Run:  node scripts/build-rate-email.mjs [--first] [--back N]
 //   --first  include the one-off "this is the first rate check" welcome line
-//   --date   the send date (default: today), used for the file name and the
-//            "next check" line
+//   --back   rebuild the change list of an older check (1 = the one before the
+//            latest). For testing: the other figures are always today's.
+//
+// Needs full git history. Our own corrections go in data/newsletter-corrections.json.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
-  loadData, loanFacts, cardFacts, savingsFacts, rateMoves, nextCheckDate,
+  loadData, loanFacts, cardFacts, savingsFacts, nextCheckDate,
   eur0, pct, longDate, label,
 } from "./lib/rate-facts.mjs";
+import { mergedChecks, dataAt, diffRates } from "./lib/rate-changes.mjs";
 
 const SITE = "https://borrowclever.ie";
 const args = process.argv.slice(2);
 const first = args.includes("--first");
-const dateArg = args[args.indexOf("--date") + 1];
-const today = args.includes("--date") && /^\d{4}-\d{2}-\d{2}$/.test(dateArg || "") ? dateArg : new Date().toISOString().slice(0, 10);
+const back = args.includes("--back") ? Number(args[args.indexOf("--back") + 1]) : 0;
+if (!Number.isInteger(back) || back < 0) throw new Error("--back takes a whole number");
+
+const repo = fileURLToPath(new URL("../", import.meta.url));
+const [check, prevCheck] = mergedChecks(repo, back + 2).slice(back);
+if (!check || !prevCheck) throw new Error("need two merged rate checks in the git history (fetch-depth: 0)");
+const today = check.date;
+const { corrections } = JSON.parse(readFileSync(new URL("../data/newsletter-corrections.json", import.meta.url), "utf8"));
+const changes = diffRates(dataAt(repo, prevCheck.sha), dataAt(repo, check.sha), { date: check.date, corrections });
+const changeCount = changes.moves.length + changes.corrected.length + changes.added.length + changes.removed.length;
 
 const data = loadData();
 const loans = loanFacts(data);
 const cards = cardFacts(data);
 const savings = savingsFacts(data);
 const dayMonth = (iso) => longDate(iso).replace(/ \d{4}$/, "");
-const moveText = (m) => `${m.name} ${m.to < m.from ? "fell" : "rose"} from ${pct(m.from)} to ${pct(m.to)}`;
+const amount = (c, v) => (c.unit === "%" ? pct(v) : v ? `€${v.toFixed(2).replace(/\.00$/, "")}` : "nothing");
+const impactText = ({ impact }) => {
+  const e = impact && Math.round(Math.abs(impact.euro));
+  if (!e) return "";
+  const more = impact.euro > 0 ? "more" : "less";
+  if (impact.basis === "savings") return ` That's €${e} a year ${more} on €10,000, before tax.`;
+  if (impact.basis === "card") return ` That's €${e} a year ${more} in interest on a €2,000 balance.`;
+  return ` That's €${e} ${more} in interest on €10,000 over five years.`;
+};
+const moveText = (c) => `**${c.name}:** ${c.measure} ${c.to < c.from ? "down" : "up"} from ${amount(c, c.from)} to ${amount(c, c.to)}.${impactText(c)}`;
 
 // ── Headline ────────────────────────────────────────────────────────────────
-const loanMoves = loans.changes?.moves || [];
-const cardMoves = cards.changes?.moves || [];
+const { moves } = changes;
 let subject;
-if (loanMoves.length || cardMoves.length) {
-  const n = loanMoves.length + cardMoves.length;
-  subject = `${n === 1 ? "One rate moved" : `${n} rates moved`} this fortnight. Here's what it means in euro`;
-} else if (loans.changes?.lastMove) {
-  subject = `No loan rate has moved since ${dayMonth(loans.changes.lastMove.date)}. Here's what it costs to pick the wrong one`;
+if (moves.length === 1) {
+  const [m] = moves;
+  subject = `${m.name}: ${m.measure} ${m.to < m.from ? "down" : "up"} to ${amount(m, m.to)}`;
+} else if (moves.length) {
+  subject = `${moves.length} Irish rates changed this fortnight`;
+} else if (changeCount) {
+  subject = "This fortnight's Irish rate check: no rates moved, but our list did";
 } else {
-  subject = "This fortnight's Irish loan, card and savings rates, in euro";
+  subject = "No rate changes this fortnight: review current Irish rates now";
 }
-const preview = `What €10,000 costs at each lender${cards.low ? `, the ${pct(cards.low.apr)} card` : ""}, and where savings actually earn something.`;
+const preview = !changeCount ? `We checked again and nothing has moved since ${dayMonth(prevCheck.date)}. Here are the rates to beat.` : `${moves.length ? `What moved since ${dayMonth(prevCheck.date)}, w` : "W"}hat €10,000 costs at each lender${cards.low ? `, the ${pct(cards.low.apr)} card` : ""}, and where savings actually earn something.`;
 
 // ── Body, as paragraphs in a tiny markdown: **bold**, [text](url), "- " bullets ──
 const blocks = [];
@@ -58,23 +83,46 @@ const link = (text, path) => blocks.push({ link: { text, url: SITE + path } });
 
 p("Hi,");
 p(first
-  ? "This is the first BorrowClever rate check. After each fortnightly check of every Irish personal loan, credit card and savings rate, you'll get a short email: what moved, and what it means in euro. No news roundups and no sponsored picks."
-  : `Here's the BorrowClever rate check: every Irish personal loan, credit card and savings rate we track, checked again, and what it means in euro.`);
+  ? "This is the first BorrowClever rate check. After each fortnightly check of the Irish loan, credit card and savings rates we track, you'll get a short email: what changed, and what it means in euro. No news roundups and no sponsored picks."
+  : !changeCount
+  ? "We've rechecked the Irish loan, credit card and savings rates we track. There are no rate changes this fortnight, so here's where current rates stand, and what they mean in euro."
+  : "Here's what changed in the Irish loan, credit card and savings rates we track, and what it means in euro.");
+
+// What changed
+h(!changeCount ? "No current rate changes: review current rates now" : moves.length ? `What changed since ${dayMonth(prevCheck.date)}` : `No rates moved since ${dayMonth(prevCheck.date)}`);
+const KINDS = [["loan", "Personal loans"], ["creditUnion", "Credit union loans"], ["card", "Credit cards"], ["savings", "Savings"], ["account", "Current accounts"]];
+for (const [kind, title] of KINDS) {
+  const own = moves.filter((m) => m.kind === kind).sort((a, b) => Math.abs(b.impact?.euro ?? 0) - Math.abs(a.impact?.euro ?? 0));
+  if (own.length) { p(`**${title}**`); ul(own.map(moveText)); }
+}
+if (changes.added.length) {
+  p("**Added to our comparison**");
+  ul(changes.added.map((a) => `${a.name}: ${amount(a, a.value)} ${a.measure}`));
+}
+if (changes.removed.length) {
+  p("**No longer listed**");
+  ul(changes.removed.map((a) => a.name));
+}
+if (changes.corrected.length) {
+  p("**We corrected**");
+  p("These were errors on our side, not rate changes by the lender:");
+  ul(changes.corrected.map((c) => `${c.name}: we showed ${amount(c, c.from)} ${c.measure}, the right figure is ${amount(c, c.to)}.${c.note ? ` ${c.note}` : ""}`));
+}
+if (!changeCount) {
+  p(`Nothing we track has moved since our ${dayMonth(prevCheck.date)} check. If you've been meaning to compare, these rates are current:`);
+  ul([
+    `[Personal loans](${SITE}/loans.html)`,
+    `[Credit cards](${SITE}/cards.html)`,
+    `[Savings accounts](${SITE}/savings.html)`,
+    `[Current accounts](${SITE}/current-accounts.html)`,
+  ]);
+}
+link("Every past rate, on the rate tracker", "/rate-tracker/");
 
 // Loans
-if (loanMoves.length) {
-  h(`Loans: ${loanMoves.length === 1 ? "one rate moved" : `${loanMoves.length} rates moved`} since ${dayMonth(loans.changes.prevDate)}`);
-  ul(loanMoves.map((m) => moveText(m)));
-} else if (loans.changes?.lastMove) {
-  const last = loans.changes.lastMove;
-  h(`Loans: nothing has moved since ${dayMonth(last.date)}`);
-  const year = today.slice(0, 4);
-  const earlier = rateMoves(data, "loan").filter((m) => m.date.startsWith(year) && m !== last && m.date !== last.date);
-  const biggest = earlier.sort((a, b) => Math.abs(b.to - b.from) - Math.abs(a.to - a.from))[0];
-  p(`None of the ${loans.changes.tracked} personal loan rates we track has changed since the ${longDate(last.date)} check, when ${moveText(last)}.${biggest ? ` The biggest move this year was ${biggest.name}, from ${pct(biggest.from)} to ${pct(biggest.to)} APR in ${longDate(biggest.date).replace(/^\d+ /, "")}.` : ""}`);
-}
+h("Loans: what €10,000 costs now");
 if (loans.gap !== null) {
-  p("Whatever the rates do, the choice matters. On €10,000 over five years:");
+  p("Over five years:");
   ul([
     `**${label(loans.best)}, ${loans.best.rate} APR:** ${eur0(loans.best.costOfCredit.replace(/[€,]/g, ""))} in interest. This is the cheapest standard loan we list.`,
     `**${label(loans.worst)}, ${loans.worst.rate} APR:** ${eur0(loans.worst.costOfCredit.replace(/[€,]/g, ""))}. That's ${eur0(loans.gap)} more for the same loan.`,
@@ -88,12 +136,9 @@ if (loans.revolutRange) {
 link("All loans, ranked by total cost", "/loans.html");
 
 // Cards
-h(cardMoves.length
-  ? `Credit cards: ${cardMoves.length === 1 ? "one rate moved" : `${cardMoves.length} rates moved`}`
-  : "Credit cards: the APR only matters if you carry a balance");
-if (cardMoves.length) ul(cardMoves.map((m) => moveText(m)));
+h("Credit cards: the APR only matters if you carry a balance");
 if (cards.low && cards.high && cards.low !== cards.high) {
-  p(`If you clear your card in full every month, ignore the APR. If you don't, keeping €2,000 on a card for a year costs about **${eur0(cards.interestLow)}** in interest on ${cards.low.lender} ${cards.low.product} (${pct(cards.low.apr)} APR, the lowest we list) against about **${eur0(cards.interestHigh)}** on a ${pct(cards.high.apr)} APR card, plus €30 stamp duty on either.${cards.count22 ? ` ${cards.count22} of the ${cards.count} cards we track charge 22% or more.` : ""}`);
+  p(`If you clear your card in full every month, ignore the APR. If you don't, keeping €2,000 on a card for a year costs about **${eur0(cards.interestLow)}** in interest on ${cards.low.lender} ${cards.low.product} (${pct(cards.low.apr)} APR, the lowest we list) against about **${eur0(cards.interestHigh)}** on ${cards.high.lender} ${cards.high.product}, the dearest. The €30 a year stamp duty is extra${cards.dutyNote ? `, though ${cards.dutyNote}` : ""}.${cards.count22 ? ` ${cards.count22} of the ${cards.count} cards we track charge 22% or more.` : ""}`);
 }
 link("All cards, ranked by APR", "/cards.html");
 
@@ -107,7 +152,7 @@ if (savings.bond) {
 }
 link("All savings accounts", "/savings.html");
 
-p(`Every past check is charted on the [rate tracker](${SITE}/rate-tracker/). The next check is due on ${longDate(nextCheckDate(today))}.`);
+p(`The next check is due on ${longDate(nextCheckDate(today))}.`);
 p(`Luke\nBorrowClever · [How we make money](${SITE}/how-we-make-money.html)`);
 
 const footer = "General information, not financial advice. Always confirm rates with the lender before applying.";
@@ -160,5 +205,7 @@ const dir = new URL("../newsletter-drafts/", import.meta.url);
 mkdirSync(dir, { recursive: true });
 writeFileSync(new URL(`rate-check-${today}.html`, dir), html);
 writeFileSync(new URL(`rate-check-${today}.txt`, dir), text + "\n");
-console.log(`rate-check email: newsletter-drafts/rate-check-${today}.{html,txt}`);
+writeFileSync(new URL(`rate-check-${today}.json`, dir), JSON.stringify({ date: today, since: prevCheck.date, subject, preview, changes: changeCount }, null, 2) + "\n");
+console.log(`rate-check email: newsletter-drafts/rate-check-${today}.{html,txt,json}, ${changeCount} change(s) since ${prevCheck.date}`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `date=${today}\n`);
 console.log(`subject: ${subject}`);

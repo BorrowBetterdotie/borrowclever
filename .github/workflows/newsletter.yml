@@ -1,0 +1,78 @@
+name: Fortnightly newsletter
+
+# When a rate check is merged (the "last checked" date in data/loans.json
+# moves), write the newsletter from what changed since the previous merged
+# check and put it in Brevo as a draft. Fortnights with no changes get a "no
+# rate changes, review current rates" issue, to keep a regular cadence. Merging the rate-check PR is the
+# sign-off that the rates were reviewed; sending the draft is the second one.
+#
+# Settings → Secrets and variables → Actions
+#   Secrets:    BREVO_API_KEY          Brevo → SMTP & API → API keys
+#               NEWSLETTER_TEST_EMAIL  optional: gets a test copy of each draft
+#   Variables:  BREVO_LIST_ID          number of the subscriber list in Brevo
+#               NEWSLETTER_MODE        optional: "send" skips the draft step and
+#                                      emails the whole list. Default: draft
+on:
+  push:
+    branches: [main]
+    paths: [data/loans.json]
+  workflow_dispatch:
+    inputs:
+      first:
+        description: "First issue: include the welcome line"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # changes are worked out from the git history
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Other edits to data/loans.json must not create a newsletter.
+      - name: Was a rate check merged?
+        id: merged
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          date_at() { git show "$1:data/loans.json" 2>/dev/null | jq -r '.meta.last_full_review // empty'; }
+          now=$(date_at HEAD)
+          if [ "$EVENT" = workflow_dispatch ] || [ "$(date_at "$BEFORE")" != "$now" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new rate check in this push (still $now)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Write the newsletter
+        if: steps.merged.outputs.run == 'true'
+        id: build
+        env:
+          FIRST: ${{ inputs.first && '--first' || '' }}
+        run: |
+          node scripts/build-rate-email.mjs $FIRST
+          { echo '```'; cat newsletter-drafts/rate-check-*.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Put it in Brevo
+        if: steps.merged.outputs.run == 'true'
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          NEWSLETTER_SENDER: luke@borrowclever.ie
+          NEWSLETTER_TEST_EMAIL: ${{ secrets.NEWSLETTER_TEST_EMAIL }}
+          NEWSLETTER_MODE: ${{ vars.NEWSLETTER_MODE }}
+          DATE: ${{ steps.build.outputs.date }}
+        run: node scripts/send-rate-email.mjs --date "$DATE"
