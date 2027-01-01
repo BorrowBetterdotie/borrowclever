@@ -92,6 +92,19 @@ Solar installers and BER assessors, shown on the home improvement loans page. Bu
 | `area` | string | Where it works, in the company's words, e.g. `"Nationwide"`. Replaces `counties` |
 | `registerCheckedOn` | date | The day you confirmed it is on SEAI's register of [solar companies](https://www.seai.ie/grants/find-a-registered-professional/solar-pv-companies) or [BER assessors](https://ndber.seai.ie/PASS/Assessors/Search.aspx). Needed before it can be published |
 
+## Renovation listings (`renovation.json`)
+
+Quantity surveyors, architects and home design services, shown on the home improvement loans page. Built by the same scripts as home energy, and the fields are the same as for One Stop Shops, except:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `slug` | string | `reno-company-name` |
+| `type` | string | `"surveyor"`, `"architect"` or `"design"` (design advice and drawings); sets the heading it appears under |
+| `area` | string | Where it works, in the company's words, e.g. `"Nationwide"`. Replaces `counties` |
+| `registerCheckedOn` | date | `surveyor` and `architect` only: the day you confirmed it on the [register of quantity surveyors](https://scsi.ie/the-register/check-the-register/is-your-qs-registered/) or the [register of architects](https://www.riai.ie/work-with-an-architect/register-of-architects). Needed before it can be published |
+
+"Architect" and "surveyor" are protected titles, so a `design` listing can't use either word in its name or services.
+
 ## Travel listings (`travel-services.json`)
 
 Airport parking, coaches, travel agents, tour operators and eSIMs, shown on the Aer Credit Card guide. `scripts/build-listing-disclosures.mjs` writes both the section and its disclosure. The fields are the same as for One Stop Shops, except:

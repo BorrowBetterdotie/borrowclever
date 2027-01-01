@@ -11,13 +11,14 @@ import * as oneStopShops from "./scripts/lib/one-stop-shops.mjs";
 import * as carServices from "./scripts/lib/car-services.mjs";
 import * as homeEnergy from "./scripts/lib/home-energy.mjs";
 import * as travelServices from "./scripts/lib/travel-services.mjs";
+import * as renovation from "./scripts/lib/renovation.mjs";
 
 const products = JSON.parse(readFileSync(new URL("./products.json", import.meta.url)));
 
 const seen = new Set();
 const map = {};
-// Approved company listings (data/one-stop-shops.json, car-services.json, home-energy.json, travel-services.json) get counted links too.
-const listings = [oneStopShops, carServices, homeEnergy, travelServices].flatMap((m) => m.goEntries(m.loadListings()));
+// Approved company listings (data/one-stop-shops.json, car-services.json, home-energy.json, travel-services.json, renovation.json) get counted links too.
+const listings = [oneStopShops, carServices, homeEnergy, travelServices, renovation].flatMap((m) => m.goEntries(m.loadListings()));
 for (const p of [...products, ...listings]) {
   if (p.active === false) continue;                 // optional: hide a row
   if (!p.slug || !p.url) { console.warn("skipping (missing slug/url):", p.name); continue; }

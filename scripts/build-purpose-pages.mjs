@@ -26,6 +26,7 @@ import { loadData, loanFacts, esc, eur0, pct, money, rateNum, longDate, label } 
 import { amortize } from "../lib/amortization.mjs";
 import * as carServices from "./lib/car-services.mjs";
 import * as homeEnergy from "./lib/home-energy.mjs";
+import * as renovation from "./lib/renovation.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
@@ -105,6 +106,7 @@ function homePage() {
   const green = loans.filter((p) => p.product === "green-personal" || p.product === "green-car-home").sort(byCost);
   const homeImprove = loans.filter((p) => p.product === "home-improve");
   const services = homeEnergy.liveListings(homeEnergy.loadListings(), homeEnergy.todayIso());
+  const renovators = renovation.liveListings(renovation.loadListings(), renovation.todayIso());
   const body = `
   ${sbci[0] ? `<div class="pick">
     <div class="pick-label">Cheapest home-improvement borrowing</div>
@@ -124,10 +126,12 @@ function homePage() {
   <p>For a kitchen, extension or anything else, you borrow on a personal loan.${homeImprove.length ? ` ${homeImprove.map((p) => esc(label(p))).join(", ")} ${homeImprove.length === 1 ? "is" : "are"} sold for home improvements, but ${homeImprove.length === 1 ? "it isn't" : "they aren't"} cheaper than the general personal loans below.` : ""} Some lenders lend for up to ten years on bigger amounts, which lowers the monthly repayment but raises the total interest.</p>
   ${table(HEAD, standard.map((p, i) => row(p, i)))}
 
+  ${renovation.sectionHtml(renovators)}
+
   ${homeEnergy.sectionHtml(services)}`;
   return articlePage({
     path: "loans-for/home-improvement-loans-ireland.html",
-    css: homeEnergy.sectionCss(services),
+    css: homeEnergy.sectionCss([...services, ...renovators]),
     title: `Home Improvement Loans Ireland ${year}: SBCI, Green and Personal Loans Compared`,
     h1: "Home improvement loans in Ireland, compared",
     description: `Every way to borrow for home improvements from an Irish bank, ranked by total cost.${sbci[0] ? ` With an SEAI grant: ${label(sbci[0])} at ${sbci[0].rate} APR.` : ""} Without: ${label(L.best)} at ${L.best.rate} APR.`,

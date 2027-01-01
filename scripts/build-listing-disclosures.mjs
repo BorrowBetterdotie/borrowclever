@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 // scripts/build-listing-disclosures.mjs
-// Writes the car services, home energy and travel disclosures on
-// how-we-make-money.html from data/car-services.json, data/home-energy.json
-// and data/travel-services.json, and the travel section on the Aer Credit Card
-// guide, between <!-- bc:name:start/end --> markers. The car and home energy
-// listings are on the loans-for pages, which build-purpose-pages.mjs
+// Writes the car services, home energy, renovation and travel disclosures on
+// how-we-make-money.html from their files in data/, and the travel section on
+// the Aer Credit Card guide, between <!-- bc:name:start/end --> markers. The
+// other listings are on the loans-for pages, which build-purpose-pages.mjs
 // generates. The fortnightly rate check runs both, so a listing and its
 // disclosure change together.
 //
@@ -14,12 +13,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import * as carServices from "./lib/car-services.mjs";
 import * as homeEnergy from "./lib/home-energy.mjs";
+import * as renovation from "./lib/renovation.mjs";
 import * as travelServices from "./lib/travel-services.mjs";
 import { fillMarkers, liveListings, todayIso } from "./lib/listings.mjs";
 
 const check = process.argv.includes("--check");
 const pages = { "how-we-make-money.html": [], "guides/aer-credit-card-withdrawal-ireland.html": [] };
-for (const [name, kind] of Object.entries({ "car-services": carServices, "home-energy": homeEnergy, "travel-services": travelServices })) {
+for (const [name, kind] of Object.entries({ "car-services": carServices, "home-energy": homeEnergy, renovation, "travel-services": travelServices })) {
   const live = liveListings(kind.loadListings(), todayIso());
   pages["how-we-make-money.html"].push([name, kind.disclosureHtml(live)]);
   if (kind === travelServices) pages["guides/aer-credit-card-withdrawal-ireland.html"].push([name, kind.sectionHtml(live)]);
