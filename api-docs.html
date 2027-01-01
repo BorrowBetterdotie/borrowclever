@@ -38,7 +38,7 @@
     "description": "JSON API for Irish personal loan APRs and credit card rates, verified fortnightly from lender websites and CCPC.ie.",
     "url": "https://borrowclever.ie/api-docs.html",
     "documentation": "https://borrowclever.ie/api-docs.html",
-    "dateModified": "2026-12-20",
+    "dateModified": "2027-01-01",
     "inLanguage": "en-IE",
     "areaServed": { "@type": "Country", "name": "Ireland" },
     "provider": { "@type": "Organization", "name": "BorrowClever", "url": "https://borrowclever.ie", "sameAs": ["https://www.instagram.com/borrowclever/"] },
@@ -198,6 +198,7 @@
     <li><code>green</code> (boolean, optional) — present and <code>true</code> only on green/energy-upgrade loans</li>
     <li><code>seai</code> (boolean, optional) — present and <code>true</code> only on loans that require an SEAI grant</li>
     <li><code>creditUnion</code> (boolean, optional) — present and <code>true</code> only on credit union loans</li>
+    <li><code>status</code> (string, optional) — <code>"paused"</code> when the lender publishes a rate but is not taking applications</li>
     <li><code>typeNote</code> (string, optional) — a short qualifier shown alongside some loans, e.g. "3-hour decision", "No early repayment fee"</li>
     <li><code>notes</code> (string, optional) — free-text notes/caveats (not present on every loan)</li>
     <li><code>badgeCheapestOverall</code> (boolean, optional) — present and <code>true</code> only on the single cheapest loan overall</li>

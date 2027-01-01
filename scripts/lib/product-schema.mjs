@@ -12,7 +12,7 @@
 // Averages (the credit-union average loan and savings rate) are not products,
 // so they are left out.
 
-import { money, rateNum, longDate, label, loanFacts } from "./rate-facts.mjs";
+import { money, rateNum, longDate, label, loanFacts, isPaused } from "./rate-facts.mjs";
 
 const BASE = "https://borrowclever.ie";
 const LOAN = { amount: 10000, months: 60 };
@@ -35,12 +35,12 @@ function loanCondition(p, revolutRange) {
   return "";
 }
 
-/** Standard and green loans from products.json, cheapest total cost first. */
+/** Standard and green loans open to applications, from products.json, cheapest total cost first. */
 export function loanItems(d) {
   const checked = longDate(d.loansData.meta.last_full_review);
   const { revolutRange } = loanFacts(d);
   return d.products
-    .filter((p) => p.category === "loan" && money(p.costOfCredit) && rateNum(p.rate) && !isAverage(p.slug))
+    .filter((p) => p.category === "loan" && !isPaused(p) && money(p.costOfCredit) && rateNum(p.rate) && !isAverage(p.slug))
     .sort((a, b) => money(a.costOfCredit) - money(b.costOfCredit))
     .map((p) => ({
       "@type": "LoanOrCredit",

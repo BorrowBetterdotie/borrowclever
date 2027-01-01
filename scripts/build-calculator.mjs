@@ -24,7 +24,7 @@ const fmtLong = (iso) => {
 };
 
 const loans = products
-  .filter((p) => p.category === "loan")
+  .filter((p) => p.category === "loan" && p.status !== "paused")
   .map((p) => {
     const m = String(p.rate).match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
     return m ? { slug: p.slug, label: p.name, rate: Number(m[1]) } : null;

@@ -26,7 +26,8 @@
       "rateType": "Variable",
       "green": true,
       "seai": true,
-      "notes": "75% of loan on qualifying energy works"
+      "status": "paused",
+      "notes": "Applications paused: AIB is not taking new applications (checked 1 January 2027). 75% of loan on qualifying energy works"
     },
     {
       "id": "ptsb-sbci-green",

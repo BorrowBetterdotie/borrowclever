@@ -39,6 +39,9 @@ export const label = (p) => {
 
 const GREEN = new Set(["sbci-energy", "green-personal", "green-car-home"]);
 
+/** True when the lender publishes a rate but is not taking applications. */
+export const isPaused = (p) => p.status === "paused";
+
 /** Rate moves for one category ("loan" | "card") between consecutive snapshots. */
 export function rateMoves(d, category) {
   const bySlug = new Map(d.products.map((p) => [p.slug, p]));
@@ -88,7 +91,7 @@ export function loanFacts(d) {
     ? { cu, avg: cuAvg, avgCost: amortize(10000, rateNum(cuAvg.rate), 60).totalInterest }
     : null;
 
-  const green = loans.filter((p) => p.product === "sbci-energy" && money(p.costOfCredit))
+  const green = loans.filter((p) => p.product === "sbci-energy" && !isPaused(p) && money(p.costOfCredit))
     .sort((a, b) => money(a.costOfCredit) - money(b.costOfCredit))[0] || null;
 
   return {

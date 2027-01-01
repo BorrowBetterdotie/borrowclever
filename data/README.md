@@ -24,6 +24,7 @@ Source-of-truth JSON for all rate data. Edit here, run `node build.cjs`, then di
 | `typeNote` | string | Short feature note shown on homepage card, e.g. `"No conditions"` |
 | `green` | boolean | Marks green/energy loan rows |
 | `seai` | boolean | Requires SEAI home energy grant |
+| `status` | string (optional) | `"paused"` when the lender publishes a rate but is not taking applications. Set it in `products.json` too: paused loans stay in the tables with a label, but are left out of recommendations, the calculator and product markup |
 | `creditUnion` | boolean | Credit union product |
 | `homepage` | boolean | **Featured on the homepage mini-table** — see below |
 | `notes` | string | Footnote text in the full loans table |

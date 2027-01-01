@@ -30,7 +30,8 @@
     "monthly": "€182.27",
     "costOfCredit": "€936.20",
     "totalRepayable": "€10,936.20",
-    "notes": "SEAI grant required · 75% of loan on qualifying energy works"
+    "status": "paused",
+    "notes": "SEAI grant required · 75% of loan on qualifying energy works · Applications paused: AIB is not taking new applications (checked 1 January 2027)"
   },
   {
     "slug": "ptsb-loan-sbci-energy",
