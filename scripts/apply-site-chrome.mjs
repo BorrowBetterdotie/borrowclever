@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { applySiteChrome } from "./lib/site-chrome.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const SKIP_DIRS = new Set(["docs", "node_modules", "worker", "research", "rates", "scripts", ".git", ".github"]);
+const SKIP_DIRS = new Set(["docs", "node_modules", "worker", "research", "rates", "scripts", "newsletter-drafts", ".git", ".github"]);
 const SKIP_FILES = new Set(["table-preview.html"]);
 const check = process.argv.includes("--check");
 

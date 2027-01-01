@@ -27,6 +27,12 @@ test("reports each kind of change with its effect in euro", () => {
   assert.equal(by["a-card"].name, "Bank A Classic");
 });
 
+test("a loan rate changed without its stored cost fails", () => {
+  const at = (rate, costOfCredit) => data([{ ...loan(rate), costOfCredit }]);
+  assert.throws(() => diffRates(at("7.20%", "€1,873.02"), at("7.50%", "€1,873.02")), /costOfCredit is still/);
+  assert.equal(diffRates(at("7.20%", "€1,873.02"), at("7.50%", "€1,952.73")).moves.length, 1);
+});
+
 test("formatting differences are not changes", () => {
   assert.deepEqual(diffRates(data([loan("3%")]), data([loan("3.00%")])).moves, []);
 });

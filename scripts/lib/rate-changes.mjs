@@ -49,7 +49,7 @@ function items(d) {
     const value = num(p.category === "loan" ? p.rate : p.apr);
     if ((p.category !== "loan" && p.category !== "card") || value === null) continue;
     const name = withLender(p.lenderName, p.name);
-    out.push({ id: p.slug, kind: p.category, unit: "%", measure: "APR", name, value, purchaseRate: num(p.purchaseRate) });
+    out.push({ id: p.slug, kind: p.category, unit: "%", measure: "APR", name, value, purchaseRate: num(p.purchaseRate), cost: p.category === "loan" ? p.costOfCredit : undefined });
     if (p.category === "card") out.push({ id: `${p.slug}:fee`, kind: "card", unit: "€", measure: "annual fee", name, value: num(p.annualFee) ?? 0 });
   }
   for (const s of d.savings?.savings || []) {
@@ -91,6 +91,8 @@ export function diffRates(before, after, { date, corrections = [] } = {}) {
     const was = old.get(i.id);
     if (!was) { if (i.measure !== "annual fee") res.added.push(i); continue; }
     if (was.value === i.value) continue;
+    // The site and the email print the stored cost, so it must move with the rate.
+    if (i.cost && i.cost === was.cost) throw new Error(`products.json: ${i.id} went from ${was.value}% to ${i.value}% but its costOfCredit is still ${i.cost}`);
     const change = { ...i, from: was.value, to: i.value, impact: impact(was, i) };
     const c = fixed.get(i.id);
     if (c) res.corrected.push({ ...change, note: c.note || "" });

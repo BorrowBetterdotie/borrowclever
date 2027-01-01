@@ -27,7 +27,6 @@ import {
   loadData, loanFacts, cardFacts, savingsFacts, nextCheckDate,
   eur0, pct, longDate, label,
 } from "./lib/rate-facts.mjs";
-import { amortize } from "../lib/amortization.mjs";
 import { mergedChecks, dataAt, diffRates } from "./lib/rate-changes.mjs";
 
 const SITE = "https://borrowclever.ie";
@@ -48,12 +47,6 @@ const data = loadData();
 const loans = loanFacts(data);
 const cards = cardFacts(data);
 const savings = savingsFacts(data);
-// A rate corrected without its stored cost would print a wrong euro figure.
-for (const l of new Set([loans.best, loans.worst, loans.green].filter(Boolean))) {
-  const stored = Number(l.costOfCredit.replace(/[€,]/g, ""));
-  const due = amortize(10000, Number(l.rate.replace("%", "")), 60).totalInterest;
-  if (Math.abs(stored - due) > 5) throw new Error(`products.json: ${l.slug} is ${l.rate} but its costOfCredit (${l.costOfCredit}) should be about €${due.toFixed(2)}`);
-}
 const dayMonth = (iso) => longDate(iso).replace(/ \d{4}$/, "");
 const amount = (c, v) => (c.unit === "%" ? pct(v) : v ? `€${v.toFixed(2).replace(/\.00$/, "")}` : "nothing");
 const impactText = ({ impact }) => {
