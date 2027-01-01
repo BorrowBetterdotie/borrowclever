@@ -28,7 +28,7 @@
       "apr": 15.7,
       "balanceTransferOffer": null,
       "annualFee": 0,
-      "notes": "0% on purchases for 12 months (Ireland's longest purchase intro). Money transfers 5.9% for 24 months. Instalment plan from 8.6% APR on purchases over €250."
+      "notes": "0% on purchases for 12 months. Standard APR is 15.7% or 22.9%, depending on your credit profile. Money transfers 5.9% for 24 months. Instalment plan from 8.6% APR on purchases over €250."
     },
     {
       "id": "aib-platinum",
@@ -119,7 +119,8 @@
       "apr": 22.7,
       "balanceTransferOffer": "0% on balance transfers for 7 months or 0% on purchases for 6 months (new customers choose one), then reverts to standard rate. Annual fee billed as €6.50/month.",
       "annualFee": 78,
-      "notes": "Aer Lingus / AerClub rewards."
+      "notes": "Aer Lingus / AerClub rewards. Card and benefits to be withdrawn on 30 November 2027.",
+      "withdrawn": "2027-11-30"
     },
     {
       "id": "aib-be",

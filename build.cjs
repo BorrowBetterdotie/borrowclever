@@ -86,7 +86,7 @@ const CARDS_FAQ = [
   },
   {
     q: 'What annual fees do Irish credit cards charge?',
-    a: 'All Irish credit cards carry the government stamp duty of €30 per year — this applies to every card on this page. Most cards have no additional annual card fee beyond the stamp duty. Exceptions: Bank of Ireland Platinum Advantage charges approximately €76.18/year, and the BOI Aer Credit Card charges approximately €78/year. Confirm current fee amounts with Bank of Ireland directly.',
+    a: 'All Irish credit cards carry the government stamp duty of €30 per year — this applies to every card on this page. Most cards have no additional annual card fee beyond the stamp duty. Exceptions: Bank of Ireland Platinum Advantage charges approximately €76.18/year, and the BOI Aer Credit Card charges approximately €78/year. Bank of Ireland will withdraw the Aer card and its benefits on 30 November 2027. Confirm current fee amounts with Bank of Ireland directly.',
   },
   {
     q: 'What is the cheapest way to use a credit card?',
@@ -255,8 +255,8 @@ require('./scripts/build-sitemap.cjs');
   const jsonld = ldScript([
     org(),
     webpage(`${BASE}/cards.html`,
-      `Best Credit Cards Ireland ${dateIso.slice(0, 4)}: Every Card Compared | BorrowClever`,
-      'The best credit cards in Ireland, ranked by APR: every card from AIB, Bank of Ireland, PTSB, An Post, Avant and Revolut, with balance-transfer offers and fees. Verified fortnightly.',
+      `Best Credit Cards in Ireland ${dateIso.slice(0, 4)}: 12 Cards Compared | BorrowClever`,
+      'The best credit cards in Ireland for carrying a balance, balance transfers, purchases, cashback and travel. APRs, fees and 0% offers on 12 cards compared.',
       dateIso),
     breadcrumb([
       { name: 'Home', url: `${BASE}/` },
