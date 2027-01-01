@@ -72,7 +72,7 @@ Drafts in this file are visible in the repository, so don't add a company before
 
 ## Car services listings (`car-services.json`)
 
-Shown on the car loans page by `scripts/build-purpose-pages.mjs`, with the disclosure written by `scripts/build-car-services.mjs`. The fields, the draft rule and the publishing steps are the same as for One Stop Shops, except:
+Shown on the car loans page by `scripts/build-purpose-pages.mjs`, with the disclosure written by `scripts/build-listing-disclosures.mjs`. The fields, the draft rule and the publishing steps are the same as for One Stop Shops, except:
 
 | Field | Type | Notes |
 |-------|------|-------|
@@ -80,6 +80,17 @@ Shown on the car loans page by `scripts/build-purpose-pages.mjs`, with the discl
 | `type` | string | `"history-check"`, `"inspection"` or `"ev-charger"`; sets the heading it appears under |
 | `area` | string | Where it works, in the company's words, e.g. `"Nationwide"`. Replaces `counties` |
 | `registerCheckedOn` | | Not used |
+
+## Home energy listings (`home-energy.json`)
+
+Solar installers and BER assessors, shown on the home improvement loans page. Built by the same scripts as car services, and the fields are the same as for One Stop Shops, except:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `slug` | string | `home-company-name` |
+| `type` | string | `"solar"` or `"ber"`; sets the heading it appears under |
+| `area` | string | Where it works, in the company's words, e.g. `"Nationwide"`. Replaces `counties` |
+| `registerCheckedOn` | date | The day you confirmed it is on SEAI's register of [solar companies](https://www.seai.ie/grants/find-a-registered-professional/solar-pv-companies) or [BER assessors](https://ndber.seai.ie/PASS/Assessors/Search.aspx). Needed before it can be published |
 
 ## Homepage hero generation
 
