@@ -18,10 +18,14 @@ AIB,Platinum Visa,aib-card-platinum,apr,17.0,17,OK,lender page unreachable (HTTP
 Revolut,Credit Card,revolut-card,apr,17.99,17.99,OK,lender page unreachable (HTTP 403) — rate taken from CCPC: Revolut — Revolut Credit Card,ccpc,17.99
 Bank of Ireland,Platinum Advantage,boi-card-platinum,apr,19.6,19.6,OK,,lender,19.6
 Bank of Ireland,Affinity,boi-card-affinity,apr,20.2,20.2,OK,,lender,
+Bank of Ireland,Student,boi-card-student,apr,20.2,20.2,OK,,lender,20.2
 Bank of Ireland,Classic,boi-card-classic,apr,22.1,22.1,OK,,lender,22.1
 PTSB,Ice Visa,ptsb-card-ice,apr,22.53,22.53,OK,lender page unreachable (HTTP 403) — rate taken from CCPC: ptsb — ICE Visa Credit Card,ccpc,22.53
 Bank of Ireland,Aer Credit Card,boi-card-aer,apr,22.7,22.7,OK,,lender,22.7
 AIB,'be',aib-card-be,apr,22.9,22.9,OK,lender page unreachable (HTTP 403) — rate taken from CCPC: AIB — be Visa Card,ccpc,22.9
+AIB,Student Visa,aib-card-student,apr,20.5,20.5,OK,lender page unreachable (HTTP 403) — rate taken from CCPC: AIB — AIB Student Visa Card,ccpc,20.5
 An Post Money,Classic,anpost-card-classic,apr,22.9,22.9,OK,,lender,22.9
 An Post Money,Flex,anpost-card-flex,apr,15.7,15.7,OK,lender page unparseable — rate taken from CCPC: An Post Money — An Post Money Flex Credit Card,ccpc,15.7
 Avant Money,One Card,avant-card-one,apr,22.9,22.9,OK,,lender,22.9
+Avant Money,Everyday+,avant-card-everyday,apr,22.9,22.9,OK,,lender,22.9
+Avant Money,Reward+,avant-card-reward,apr,22.9,22.9,OK,,lender,22.9
