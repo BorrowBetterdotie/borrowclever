@@ -45,7 +45,7 @@ export const OG_IMAGE = {
   alt: "BorrowClever — Compare Irish loans by what they really cost",
 };
 
-export const COPYRIGHT = "© 2026 BorrowClever.";
+export const COPYRIGHT = "© 2027 BorrowClever.";
 
 // Top-nav order. `key` matches the section returned by sectionFor().
 const NAV = [
