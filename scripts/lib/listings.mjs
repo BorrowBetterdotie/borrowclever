@@ -1,6 +1,6 @@
 // scripts/lib/listings.mjs
 // Rules shared by every kind of company listing (One Stop Shops, car
-// services, home energy, travel):
+// services, home energy, travel, renovation):
 // nothing is published until the company has approved its wording, listings come
 // off after their last day, and they are alphabetical and labelled.
 
