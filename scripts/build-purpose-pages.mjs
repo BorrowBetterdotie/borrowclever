@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { articlePage, table } from "./lib/article-page.mjs";
 import { loadData, loanFacts, esc, eur0, pct, money, rateNum, longDate, label } from "./lib/rate-facts.mjs";
 import { amortize } from "../lib/amortization.mjs";
+import * as carServices from "./lib/car-services.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
@@ -57,6 +58,7 @@ const related = [{ href: "/loans.html", label: "Compare all personal loan rates"
 // ── Car loans ──────────────────────────────────────────────────────────────
 function carPage() {
   const greenCar = loans.find((p) => p.product === "green-car-home");
+  const services = carServices.liveListings(carServices.loadListings(), carServices.todayIso());
   const five = amortize(10000, rateNum(L.best.rate), 60), seven = amortize(10000, rateNum(L.best.rate), 84);
   const longest = standard.map((p) => [p, limits(p)]).filter(([, l]) => l).sort((a, b) => b[1].months - a[1].months)[0];
   const body = `
@@ -74,9 +76,12 @@ function carPage() {
   <p>Dealers often offer PCP (personal contract plan) or hire purchase. With both, the finance company owns the car until the last payment, and PCP ends with a large optional final payment. A personal loan makes you the owner from day one, and you can sell the car or clear the loan early. We don't compare PCP or hire purchase deals, so ask the dealer for the APR and total cost of credit and compare them with the table above.</p>
 
   <h2>How long can you borrow for?</h2>
-  <p>${longest ? `The longest term we list is ${longest[1].months} months, at ${esc(longest[0].lenderName)}.` : ""} A longer term lowers the monthly repayment but raises the total interest: €10,000 at ${esc(L.best.rate)} costs ${eur0(five.monthly)} a month and ${eur0(five.totalInterest)} in interest over five years, or ${eur0(seven.monthly)} a month and ${eur0(seven.totalInterest)} over seven. Try other amounts in our <a href="/calculator/">loan calculator</a>.</p>`;
+  <p>${longest ? `The longest term we list is ${longest[1].months} months, at ${esc(longest[0].lenderName)}.` : ""} A longer term lowers the monthly repayment but raises the total interest: €10,000 at ${esc(L.best.rate)} costs ${eur0(five.monthly)} a month and ${eur0(five.totalInterest)} in interest over five years, or ${eur0(seven.monthly)} a month and ${eur0(seven.totalInterest)} over seven. Try other amounts in our <a href="/calculator/">loan calculator</a>.</p>
+
+  ${carServices.sectionHtml(services)}`;
   return articlePage({
     path: "loans-for/car-loans-ireland.html",
+    css: carServices.sectionCss(services),
     title: `Car Loans Ireland ${year}: Cheapest Bank Loans for a Car Compared`,
     h1: "Car loans in Ireland, compared",
     description: `Every Irish bank loan you can use to buy a car, ranked by total cost.${greenCar ? ` Electric or plug-in hybrid: ${label(greenCar)} at ${greenCar.rate} APR.` : ""} Any car: ${label(L.best)} at ${L.best.rate} APR.`,

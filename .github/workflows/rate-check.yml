@@ -116,6 +116,8 @@ jobs:
           node scripts/build-guide-answers.mjs
           # Takes ended One Stop Shop listings off the SEAI guide.
           node scripts/build-one-stop-shops.mjs
+          # Keeps the car services disclosure in step with the car loans page.
+          node scripts/build-car-services.mjs
           # /llms.txt carries the headline rates and their checked dates.
           node scripts/build-llms-txt.mjs
 

@@ -6,63 +6,32 @@
 
 import { readFileSync } from "node:fs";
 import { esc } from "./rate-facts.mjs";
+import { validateListings, toGoEntries, visitLine, payingSentence } from "./listings.mjs";
+
+export { todayIso, liveListings } from "./listings.mjs";
 
 export const CATEGORY = "one-stop-shop";
 export const REGISTER_URL = "https://www.seai.ie/grants/find-a-registered-professional/one-stop-shop-providers";
 
 export const COUNTIES = ["Carlow", "Cavan", "Clare", "Cork", "Donegal", "Dublin", "Galway", "Kerry", "Kildare", "Kilkenny", "Laois", "Leitrim", "Limerick", "Longford", "Louth", "Mayo", "Meath", "Monaghan", "Offaly", "Roscommon", "Sligo", "Tipperary", "Waterford", "Westmeath", "Wexford", "Wicklow"];
-const PLACEMENTS = ["free-trial", "paid"];
-
-const isDate = (s) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return false;
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
-};
-const isHttps = (s) => { try { return new URL(s).protocol === "https:"; } catch { return false; } };
+const PREFIX = "oss-";
 
 /** Throws, naming the entry, if any listing is incomplete or malformed. */
-export function validate(listings) {
-  const seen = new Set();
-  for (const l of listings) {
-    const fail = (why) => { throw new Error(`data/one-stop-shops.json: ${l.slug || l.name || "entry"}: ${why}`); };
-    if (!/^oss-[a-z0-9-]+$/.test(l.slug || "")) fail('slug must look like "oss-company-name"');
-    if (seen.has(l.slug)) fail("duplicate slug");
-    seen.add(l.slug);
-    if (!l.name?.trim()) fail("name is missing");
-    if (!isHttps(l.url)) fail("url must be a full https address");
+export const validate = (listings) => validateListings(listings, {
+  file: "data/one-stop-shops.json",
+  prefix: PREFIX,
+  dates: ["registerCheckedOn"],
+  extra: (l, fail) => {
     if (!Array.isArray(l.counties) || !l.counties.length) fail("counties is empty");
     const unknown = l.counties.filter((c) => !COUNTIES.includes(c));
     if (unknown.length) fail(`unknown county: ${unknown.join(", ")}`);
-    if (!Array.isArray(l.services) || !l.services.length) fail("services is empty");
-    if (!PLACEMENTS.includes(l.placement)) fail(`placement must be ${PLACEMENTS.join(" or ")}`);
-    if (l.approvedOn == null) continue; // a draft: dates are filled in on approval
-    for (const k of ["approvedOn", "registerCheckedOn", "startsOn", "endsOn"]) if (!isDate(l[k])) fail(`${k} must be a YYYY-MM-DD date`);
-    if (l.endsOn < l.startsOn) fail("endsOn is before startsOn");
-    if (l.startsOn < l.approvedOn) fail("startsOn is before approvedOn");
-  }
-  return listings;
-}
+  },
+});
 
 export const loadListings = () =>
   validate(JSON.parse(readFileSync(new URL("../../data/one-stop-shops.json", import.meta.url), "utf8")).listings);
 
-/** Today's date in Ireland, YYYY-MM-DD. */
-export const todayIso = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Dublin" }).format(new Date());
-
-/** Approved listings running on `today` (endsOn is the last day shown), A to Z. */
-export const liveListings = (listings, today) =>
-  listings
-    .filter((l) => l.approvedOn && l.approvedOn <= today && l.startsOn <= today && today <= l.endsOn)
-    .sort((a, b) => a.name.localeCompare(b.name, "en-IE"));
-
-/**
- * Worker /go/ entries: every approved listing, including ended ones, so an old
- * link still reaches the company instead of the homepage.
- */
-export const goEntries = (listings) =>
-  listings.filter((l) => l.approvedOn).map((l) => ({
-    slug: l.slug, lender: l.slug.slice(4), category: CATEGORY, product: l.placement, name: l.name, url: l.url,
-  }));
+export const goEntries = (listings) => toGoEntries(listings, { prefix: PREFIX, category: CATEGORY });
 
 const counties = (l) => (l.counties.length === COUNTIES.length ? "Nationwide" : [...l.counties].sort().join(", "));
 
@@ -70,7 +39,7 @@ const card = (l) => `    <li class="oss-card">
       <h3>${esc(l.name)}</h3>
       <p><strong>Covers:</strong> ${esc(counties(l))}</p>
       <p><strong>Services:</strong> ${esc(l.services.join(", "))}</p>
-      <p class="oss-foot"><a href="/go/${l.slug}" target="_blank" rel="${l.placement === "paid" ? "sponsored " : ""}nofollow noopener noreferrer">Visit ${esc(l.name)}</a> <span class="oss-tag">${l.placement === "paid" ? "Paid listing" : "Free trial listing"}</span></p>
+      <p class="oss-foot">${visitLine(l)}</p>
     </li>`;
 
 export function sectionHtml(live) {
@@ -99,12 +68,8 @@ ${live.map(card).join("\n")}
 }
 
 export function disclosureHtml(live) {
-  const paid = live.filter((l) => l.placement === "paid");
-  const now = paid.length ? `${paid.length === 1 ? "One company currently pays" : `${paid.length} companies currently pay`} for a listing: ${paid.map((l) => esc(l.name)).join(", ")}.`
-    : live.length ? "All of the current listings are free trials, so no company is paying for one."
-    : "No company is listed or paying for a listing at the moment.";
   return `<h2>One Stop Shop listings</h2>
-  <p>Our <a href="/guides/seai-green-loan-eligibility.html#one-stop-shops">SEAI green loan guide</a> can list One Stop Shops, the companies that manage home energy upgrades. ${now}</p>
+  <p>Our <a href="/guides/seai-green-loan-eligibility.html#one-stop-shops">SEAI green loan guide</a> can list One Stop Shops, the companies that manage home energy upgrades. ${payingSentence(live)}</p>
   <p>We offer companies a free trial, and may charge for listings after that. Every listing is labelled as free or paid, and they appear in alphabetical order. They're kept apart from our loan tables and have no effect on how loans are ranked.</p>`;
 }
 

@@ -47,14 +47,14 @@ async function handleStats(request, env) {
     "FROM clicks GROUP BY month, category ORDER BY month DESC, category"
   ).all();
 
-  // Each One Stop Shop is sent its own clicks per calendar month.
+  // Each listed company is sent its own clicks per calendar month.
   const listings = await env.DB.prepare(
-    "SELECT substr(day,1,7) AS month, slug, SUM(count) AS clicks " +
-    "FROM clicks WHERE category = 'one-stop-shop' GROUP BY month, slug ORDER BY month DESC, slug"
+    "SELECT substr(day,1,7) AS month, category, slug, SUM(count) AS clicks " +
+    "FROM clicks WHERE category IN ('one-stop-shop', 'car-service') GROUP BY month, category, slug ORDER BY month DESC, category, slug"
   ).all();
 
   if (url.searchParams.get("format") === "json") {
-    return Response.json({ generated: new Date().toISOString(), per_product: rows.results, by_month: byMonth.results, one_stop_shops_by_month: listings.results });
+    return Response.json({ generated: new Date().toISOString(), per_product: rows.results, by_month: byMonth.results, listings_by_month: listings.results });
   }
 
   const productRows = (rows.results || []).map((r) => {
@@ -75,7 +75,7 @@ async function handleStats(request, env) {
   ).join("");
 
   const listingRows = (listings.results || []).map((r) =>
-    `<tr><td>${esc(r.month)}</td><td>${esc(PRODUCTS[r.slug]?.name || r.slug)}</td><td class="n">${r.clicks}</td></tr>`
+    `<tr><td>${esc(r.month)}</td><td>${esc(r.category)}</td><td>${esc(PRODUCTS[r.slug]?.name || r.slug)}</td><td class="n">${r.clicks}</td></tr>`
   ).join("");
 
   const html = `<!doctype html>
@@ -104,10 +104,10 @@ async function handleStats(request, env) {
     <thead><tr><th>Month</th><th>Type</th><th class="n">Clicks</th></tr></thead>
     <tbody>${monthRows || '<tr><td colspan="3" class="muted">No data yet.</td></tr>'}</tbody>
   </table>
-  <h2>One Stop Shop listings by month</h2>
+  <h2>Company listings by month</h2>
   <table>
-    <thead><tr><th>Month</th><th>Company</th><th class="n">Clicks</th></tr></thead>
-    <tbody>${listingRows || '<tr><td colspan="3" class="muted">No data yet.</td></tr>'}</tbody>
+    <thead><tr><th>Month</th><th>Type</th><th>Company</th><th class="n">Clicks</th></tr></thead>
+    <tbody>${listingRows || '<tr><td colspan="4" class="muted">No data yet.</td></tr>'}</tbody>
   </table>
 </body></html>`;
 
