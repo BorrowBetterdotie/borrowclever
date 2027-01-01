@@ -8,7 +8,7 @@ import { navLinks, mobileNavLinks, socialImageMeta, analyticsBeacon, SITE_CSS_LI
 import { esc, longDate } from "./rate-facts.mjs";
 import { SAME_AS } from "./same-as.mjs";
 
-export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso, extraLd = [] }) {
+export function articlePage({ path, title, h1, description, eyebrow, sub, body, faqs, crumbs, related, dateIso, extraLd = [], css = "" }) {
   const url = `${BASE}/${path.replace(/(^|\/)index\.html$/, "$1")}`; // a folder index is canonical at its folder URL
   const jsonld = [
     { "@context": "https://schema.org", "@type": "Article", headline: h1, url, description, dateModified: dateIso, inLanguage: "en-IE",
@@ -86,7 +86,7 @@ ${SITE_CSS_LINK}
   .rate-table thead th, .rate-table thead th.num { white-space: normal; padding: 0.6rem; font-size: 0.62rem; }
   .rate-table .sub { font-size: 0.7rem; }
 }
-</style>
+${css}</style>
 </head>
 <body>
 

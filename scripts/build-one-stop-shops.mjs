@@ -10,21 +10,19 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadListings, liveListings, sectionHtml, disclosureHtml, todayIso } from "./lib/one-stop-shops.mjs";
+import { fillMarkers } from "./lib/listings.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
 const live = liveListings(loadListings(), todayIso());
 
-const START = "<!-- bc:one-stop-shops:start -->";
-const END = "<!-- bc:one-stop-shops:end -->";
 const PAGES = { "guides/seai-green-loan-eligibility.html": sectionHtml(live), "how-we-make-money.html": disclosureHtml(live) };
 
 let stale = 0;
 for (const [path, body] of Object.entries(PAGES)) {
   const file = new URL(path, root);
   const html = readFileSync(file, "utf8");
-  if (!html.includes(START) || !html.includes(END)) throw new Error(`${path}: bc:one-stop-shops markers are missing`);
-  const out = html.replace(new RegExp(`${START}[\\s\\S]*?${END}`), () => `${START}\n  ${body}\n  ${END}`);
+  const out = fillMarkers(html, "one-stop-shops", body, path);
   if (out === html) continue;
   stale++;
   if (check) console.error(`${path}: One Stop Shop section is out of date`);
