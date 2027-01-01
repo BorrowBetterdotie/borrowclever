@@ -50,7 +50,7 @@ async function handleStats(request, env) {
   // Each listed company is sent its own clicks per calendar month.
   const listings = await env.DB.prepare(
     "SELECT substr(day,1,7) AS month, category, slug, SUM(count) AS clicks " +
-    "FROM clicks WHERE category IN ('one-stop-shop', 'car-service', 'home-energy') GROUP BY month, category, slug ORDER BY month DESC, category, slug"
+    "FROM clicks WHERE category IN ('one-stop-shop', 'car-service', 'home-energy', 'travel-service') GROUP BY month, category, slug ORDER BY month DESC, category, slug"
   ).all();
 
   if (url.searchParams.get("format") === "json") {

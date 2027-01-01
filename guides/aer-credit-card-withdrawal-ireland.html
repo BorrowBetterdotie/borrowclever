@@ -255,6 +255,17 @@
 
 .table-wrap + p { margin-top: 1rem; }
 
+/* ── TRAVEL LISTINGS (see scripts/lib/travel-services.mjs) ── */
+.content .oss-heading { font-size: 1rem; font-weight: 700; color: #f0f0f0; margin: 1.75rem 0 0.5rem; }
+.content .oss-list { list-style: none; margin: 1rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.content .oss-card { background: #141414; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.oss-card h4 { font-size: 0.95rem; font-weight: 700; color: #f0f0f0; margin-bottom: 0.5rem; }
+.content .oss-card p { font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.4rem; }
+.content .oss-card .oss-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: auto 0 0; padding-top: 0.6rem; }
+.oss-tag { font-size: 0.72rem; font-weight: 600; color: #b0b0b0; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.content .oss-note { font-size: 0.85rem; }
+@media (max-width: 600px) { .content .oss-list { grid-template-columns: 1fr; } }
+
 /* ── RELATED GUIDES ── */
 .related-guides {
   background: #111111;
@@ -440,6 +451,18 @@
   </div>
 
   <p>Either way you'll get a new card number, so update any subscriptions or bills that are charged to the old one. If you have additional cardholders, let them know too.</p>
+
+  <hr class="divider">
+
+  <!-- bc:travel-services:start -->
+  <h2 id="travel-services">Planning a trip before the card ends? Check these first</h2>
+  <ul>
+    <li><strong>Are your flights confirmed?</strong> Sending the request form isn't a booking. Wait until Aer Lingus confirms your flights before you pay for anything you can't cancel.</li>
+    <li><strong>Can you change your parking?</strong> Your dates may move while you wait for your flights, so check what it costs to change or cancel before you book.</li>
+    <li><strong>Is your travel agent licensed?</strong> Travel agents and tour operators selling trips abroad need a licence and a bond, which protects your money if they go out of business. Check the <a href="https://www.iaa.ie/travel-trade/consumer" target="_blank" rel="noopener noreferrer">Irish Aviation Authority's list</a>.</li>
+    <li><strong>Do you need an eSIM?</strong> Probably not in the EU, Norway, Iceland or Liechtenstein, where <a href="https://www.comreg.ie/advice-information/roaming-2/using-your-mobile-within-the-eu/" target="_blank" rel="noopener noreferrer">you can use your Irish plan</a> at no extra cost, within fair use limits. Check your network's charges before you go to other countries, including the UK, Switzerland and Turkey.</li>
+  </ul>
+  <!-- bc:travel-services:end -->
 
   <hr class="divider">
 
