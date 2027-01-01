@@ -336,7 +336,7 @@ function fillRates(selId, rateId, list, fmt) {
 }
 document.querySelectorAll(".calc-panel input, .calc-panel select").forEach((el) => el.addEventListener("input", () => calc()));
 
-const CARDS = [{"label":"AIB Click Visa","rate":13.8},{"label":"An Post Money Flex","rate":15.7},{"label":"AIB Platinum Visa","rate":17},{"label":"Revolut Credit Card","rate":17.99},{"label":"Bank of Ireland Platinum Advantage","rate":19.6},{"label":"Bank of Ireland Affinity","rate":20.2},{"label":"Bank of Ireland Classic","rate":22.1},{"label":"PTSB Ice Visa","rate":22.53},{"label":"Bank of Ireland Aer Credit Card","rate":22.7},{"label":"AIB 'be'","rate":22.9},{"label":"An Post Money Classic","rate":22.9},{"label":"Avant Money One Card","rate":22.9}];
+const CARDS = [{"label":"AIB Click Visa","rate":13.8},{"label":"An Post Money Flex","rate":15.7},{"label":"AIB Platinum Visa","rate":17},{"label":"Revolut Credit Card","rate":17.99},{"label":"Bank of Ireland Platinum Advantage","rate":19.6},{"label":"Bank of Ireland Affinity","rate":20.2},{"label":"Bank of Ireland Student","rate":20.2},{"label":"AIB Student Visa","rate":20.5},{"label":"Bank of Ireland Classic","rate":22.1},{"label":"PTSB Ice Visa","rate":22.53},{"label":"Bank of Ireland Aer Credit Card","rate":22.7},{"label":"AIB 'be'","rate":22.9},{"label":"An Post Money Classic","rate":22.9},{"label":"Avant Money Everyday+","rate":22.9},{"label":"Avant Money One Card","rate":22.9},{"label":"Avant Money Reward+","rate":22.9}];
 fillRates("product", "rate", CARDS, (p) => p.label + " — " + p.rate + "%");
 $("product").value = String(CARDS.findIndex((c) => c.rate >= 22) >= 0 ? CARDS.findIndex((c) => c.rate >= 22) : 0); $("rate").value = CARDS[$("product").value].rate;
 function calc() {

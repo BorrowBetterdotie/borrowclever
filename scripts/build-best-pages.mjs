@@ -104,11 +104,11 @@ function cardsPage() {
   <div class="pick">
     <div class="pick-label">Lowest-interest credit card</div>
     <div class="pick-name">${esc(f.low.lender)} ${esc(f.low.product)}, ${pct(f.low.apr)} APR</div>
-    <p>Keep €2,000 on it for a year and you pay about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, against about ${eur0(f.interestHigh)} at ${pct(f.rateHigh)} on a ${pct(f.high.apr)} APR card. It has ${fee}. The €30 a year government stamp duty is extra on every Irish card.</p>
+    <p>Keep €2,000 on it for a year and you pay about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, against about ${eur0(f.interestHigh)} at ${pct(f.rateHigh)} on ${esc(f.high.lender)} ${esc(f.high.product)}. It has ${fee}. The €30 a year government stamp duty is extra${f.dutyNote ? `, though ${esc(f.dutyNote)}` : ""}.</p>
   </div>
 
   <h2>Every Irish credit card, lowest APR first</h2>
-  <p>The APR only matters for a balance you carry from month to month. Interest on €2,000 assumes the balance stays at €2,000 all year, at the card's purchase rate. It leaves out the €30 stamp duty and any annual fee, which are part of the APR.</p>
+  <p>The APR only matters for a balance you carry from month to month. Interest on €2,000 assumes the balance stays at €2,000 all year, at the card's purchase rate. It leaves out the €30 stamp duty and any annual fee, which are part of the APR.${f.dutyNote ? ` ${esc(f.dutyNote.replace(/ it$/, " the stamp duty"))}.` : ""}</p>
   ${table([["#", "m-hide"], ["Card"], ["APR", "num"], ["Annual fee", "num m-hide"], ["Interest on €2,000", "num"]], rows)}
 
   <h2>Which credit card is cheapest in Ireland?</h2>

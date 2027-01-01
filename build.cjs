@@ -82,7 +82,7 @@ const CARDS_FAQ = [
   },
   {
     q: 'How do balance-transfer offers work?',
-    a: 'An introductory balance-transfer offer lets you move debt from another card at a lower rate for a set period. Offers vary widely: some are 0% (Revolut: up to 6 months; PTSB Ice: 6 months; BOI Classic/Platinum Advantage/Aer: 7 months; Avant One Card: 9 months; An Post Money Classic: 12 months) while others are a reduced rate rather than 0% (AIB Platinum: 3.83% variable for 12 months; BOI Affinity: 2.9% fixed for 12 months). Several BOI offers are new-customer-only and an either/or choice with a 0% purchase offer. Some require the transfer within a deadline (Avant and An Post Money Classic: 90 days from opening). Some have a balance cap (AIB Platinum: €5,000). All terms change frequently — always confirm directly with the issuer before applying.',
+    a: 'An introductory balance-transfer offer lets you move debt from another card at a lower rate for a set period. Offers vary widely: some are 0% (Revolut: up to 6 months; PTSB Ice: 6 months; Avant Everyday+: 6 months; BOI Classic/Platinum Advantage/Aer: 7 months; Avant One Card: 9 months; An Post Money Classic: 12 months) while others are a reduced rate rather than 0% (AIB Platinum: 3.83% variable for 12 months; BOI Affinity: 2.9% fixed for 12 months). Several BOI offers are new-customer-only and an either/or choice with a 0% purchase offer. Some require the transfer within a deadline (Avant and An Post Money Classic: 90 days from opening). Some have a balance cap (AIB Platinum: €5,000). All terms change frequently — always confirm directly with the issuer before applying.',
   },
   {
     q: 'What annual fees do Irish credit cards charge?',
@@ -98,7 +98,7 @@ const CARDS_FAQ = [
   },
   {
     q: 'What is the government stamp duty on Irish credit cards?',
-    a: 'A €30 government stamp duty applies to all Irish credit cards each year. It is charged once per card per year — not per transaction — and is collected by your card issuer on behalf of Revenue. The €30 is built into the representative APR calculation for each card shown here, so the APR figures already account for it.',
+    a: 'A €30 government stamp duty applies to all Irish credit cards each year. Avant Money Everyday+ refunds it the same day. It is charged once per card per year — not per transaction — and is collected by your card issuer on behalf of Revenue. The €30 is built into the representative APR of every other card shown here, so the APR figures already account for it.',
   },
 ];
 
@@ -255,8 +255,8 @@ require('./scripts/build-sitemap.cjs');
   const jsonld = ldScript([
     org(),
     webpage(`${BASE}/cards.html`,
-      `Best Credit Cards in Ireland ${dateIso.slice(0, 4)}: 12 Cards Compared | BorrowClever`,
-      'The best credit cards in Ireland for carrying a balance, balance transfers, purchases, cashback and travel. APRs, fees and 0% offers on 12 cards compared.',
+      `Best Credit Cards in Ireland ${dateIso.slice(0, 4)}: 16 Cards Compared | BorrowClever`,
+      'The best credit cards in Ireland for carrying a balance, balance transfers, purchases, cashback and travel. APRs, fees and 0% offers on 16 cards compared.',
       dateIso),
     breadcrumb([
       { name: 'Home', url: `${BASE}/` },

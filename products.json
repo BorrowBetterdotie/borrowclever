@@ -310,6 +310,38 @@
     "network": "Mastercard"
   },
   {
+    "slug": "boi-card-student",
+    "lender": "boi",
+    "lenderName": "Bank of Ireland",
+    "category": "card",
+    "product": "student",
+    "name": "Bank of Ireland Student",
+    "url": "https://personalbanking.bankofireland.com/borrow/credit-cards/student-credit-card/features-benefits/",
+    "todo": true,
+    "purchaseRate": "14.54%",
+    "apr": "20.2%",
+    "balanceTransfer": "No balance-transfer offer",
+    "annualFee": "None",
+    "notes": "0% on purchases for 6 months for new customers. Worldwide travel insurance. Full-time students, and graduates for 2 years after finishing; needs a Bank of Ireland student or graduate current account held for 6 months. Credit limit €600 in years 1 and 2, up to €1,000 after.",
+    "network": "Mastercard"
+  },
+  {
+    "slug": "aib-card-student",
+    "lender": "aib",
+    "lenderName": "AIB",
+    "category": "card",
+    "product": "student",
+    "name": "AIB Student Visa",
+    "url": "https://www.aib.ie/our-products/credit-cards/student-visa-card",
+    "todo": true,
+    "purchaseRate": "14.85%",
+    "apr": "20.5%",
+    "balanceTransfer": "No balance-transfer offer",
+    "annualFee": "None",
+    "notes": "3.83% (variable) on purchases for the first 12 months. Full-time third-level students with an AIB Student Plus Account only. Credit limit up to €1,000.",
+    "network": "Visa"
+  },
+  {
     "slug": "boi-card-classic",
     "lender": "boi",
     "lenderName": "Bank of Ireland",
@@ -406,6 +438,22 @@
     "network": "Mastercard"
   },
   {
+    "slug": "avant-card-everyday",
+    "lender": "avant",
+    "lenderName": "Avant Money",
+    "category": "card",
+    "product": "everyday-plus",
+    "name": "Avant Money Everyday+",
+    "url": "https://www.avantmoney.ie/credit-cards/everydayplus",
+    "todo": true,
+    "purchaseRate": "20.8%",
+    "apr": "22.9%",
+    "balanceTransfer": "0% on balance transfers for 6 months (transfer within 90 days of opening), then reverts to standard rate.",
+    "annualFee": "None",
+    "notes": "Cashback 5% on groceries and fuel at selected retailers for the first 12 months, then 1%, and 0.1% on other spending (max €25 a month). €30 stamp duty refunded.",
+    "network": "Mastercard"
+  },
+  {
     "slug": "avant-card-one",
     "lender": "avant",
     "lenderName": "Avant Money",
@@ -419,6 +467,22 @@
     "balanceTransfer": "0% on balance transfers for 9 months (transfer within 90 days of opening), then reverts to standard rate. €150 cashback on a €1,000+ balance transfer.",
     "annualFee": "None",
     "notes": "0% on purchases for 3 months; 0% on balance transfers for 9 months; €150 cashback conditional on €1,000+ balance transfer within 90 days. Confirmed 21 Jul 2026 via CCPC.ie (Avant Money's own site blocks automated checks) — the 9-month balance-transfer window is correct; the separate 12-month window mentioned on Avant's site is for their distinct \"money transfer\" feature, not balance transfer.",
+    "network": "Mastercard"
+  },
+  {
+    "slug": "avant-card-reward",
+    "lender": "avant",
+    "lenderName": "Avant Money",
+    "category": "card",
+    "product": "reward-plus",
+    "name": "Avant Money Reward+",
+    "url": "https://www.avantmoney.ie/credit-cards/rewardplus",
+    "todo": true,
+    "purchaseRate": "16.8%",
+    "apr": "22.9%",
+    "balanceTransfer": "No balance-transfer offer",
+    "annualFee": "None",
+    "notes": "€150 cashback if you spend €500 in each of the first three months. 25% of purchase interest refunded, up to €24 a month.",
     "network": "Mastercard"
   },
   {

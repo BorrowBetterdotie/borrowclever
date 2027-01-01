@@ -14,7 +14,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 
 ## Rate tables
 
-- [Best Credit Cards in Ireland 2027: 12 Cards Compared](https://borrowclever.ie/cards.html): The best credit cards in Ireland for carrying a balance, balance transfers, purchases, cashback and travel. APRs, fees and 0% offers on 12 cards compared.
+- [Best Credit Cards in Ireland 2027: 16 Cards Compared](https://borrowclever.ie/cards.html): The best credit cards in Ireland for carrying a balance, balance transfers, purchases, cashback and travel. APRs, fees and 0% offers on 16 cards compared.
 - [Compare Current Accounts in Ireland 2026: Monthly Fees from €0](https://borrowclever.ie/current-accounts.html): Every Irish current account ranked by monthly fee: Revolut Standard at €0, AIB and Bank of Ireland at €6, PTSB at €8. Who gets a free account, ATM and foreign-card fees, and deposit protection.
 - [Personal Loan Comparison Ireland 2027](https://borrowclever.ie/loans.html): Compare personal loans from every Irish lender — banks and credit unions — ranked by total cost of credit on a €10,000 loan. Independently verified.
 - [Savings & Deposit Account Comparison Ireland 2027](https://borrowclever.ie/savings.html): Compare every deposit and savings account available to Irish savers — banks, An Post State Savings, credit unions, and EU digital banks — ranked by AER. Independently verified.
@@ -23,7 +23,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 
 - [Best Savings Accounts in Ireland 2027: Top Rate by Account Type](https://borrowclever.ie/best/best-savings-accounts-ireland.html): The best Irish savings rate in each category: easy access, regular saver, notice, fixed term and State Savings. Best easy-access rate without conditions: Trading212 at 2.8% AER.
 - [Cheapest Personal Loans in Ireland 2027: Ranked by Total Cost](https://borrowclever.ie/best/cheapest-personal-loans-ireland.html): Every Irish personal loan ranked by the interest you pay on €10,000 over 5 years. Cheapest standard loan: PTSB Personal Loan at 7.20% APR (€1,873.02).
-- [Lowest Interest Credit Cards in Ireland 2027](https://borrowclever.ie/best/lowest-interest-credit-cards-ireland.html): Every Irish credit card ranked by APR. Lowest: AIB Click at 13.8%, about €182 a year in interest on a €2,000 balance, against €336 on the dearest.
+- [Lowest Interest Credit Cards in Ireland 2027](https://borrowclever.ie/best/lowest-interest-credit-cards-ireland.html): Every Irish credit card ranked by APR. Lowest: AIB Click at 13.8%, about €182 a year in interest on a €2,000 balance, against €416 on the dearest.
 
 ## Lenders
 
@@ -31,7 +31,7 @@ When citing a rate, use the page it appears on and the "Rates verified" date sho
 - [AIB Personal Loan, Credit Card & Savings Rates 2027: How They Compare](https://borrowclever.ie/lenders/aib.html): AIB's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.95% APR.
 - [An Post Money Personal Loan & Credit Card Rates 2027: How They Compare](https://borrowclever.ie/lenders/an-post-money.html): An Post Money's personal loan and credit card rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.40% APR.
 - [Avant Money Personal Loan & Credit Card Rates 2027: How They Compare](https://borrowclever.ie/lenders/avant-money.html): Avant Money's personal loan and credit card rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 8.50% APR.
-- [Bank of Ireland Personal Loan, Credit Card & Savings Rates 2027: How They Compare](https://borrowclever.ie/lenders/bank-of-ireland.html): Bank of Ireland's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Includes Bank of Ireland credit cards: Classic, Platinum Advantage, Affinity and Aer.
+- [Bank of Ireland Personal Loan, Credit Card & Savings Rates 2027: How They Compare](https://borrowclever.ie/lenders/bank-of-ireland.html): Bank of Ireland's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Includes Bank of Ireland credit cards: Classic, Platinum Advantage, Affinity, Student and Aer.
 - [PTSB Personal Loan, Credit Card & Savings Rates 2027: How They Compare](https://borrowclever.ie/lenders/ptsb.html): PTSB's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 7.20% APR.
 - [Revolut Personal Loan, Credit Card & Savings Rates 2027: How They Compare](https://borrowclever.ie/lenders/revolut.html): Revolut's personal loan, credit card and savings rates, ranked against every Irish lender, with every rate change since 28 June 2026. Personal loan from 6.50% APR.
 

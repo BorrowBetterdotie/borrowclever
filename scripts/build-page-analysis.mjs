@@ -17,7 +17,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  loadData, loanFacts, cardFacts, savingsFacts, rateMoves,
+  loadData, loanFacts, cardFacts, purchaseRates, savingsFacts, rateMoves,
   esc, eur0, pct, longDate, label, CONDITIONAL,
 } from "./lib/rate-facts.mjs";
 import { AUTHOR } from "./lib/site-chrome.mjs";
@@ -86,7 +86,7 @@ function cardsSection() {
   paras.push(`If you clear your balance in full every month, the APR never applies to you. Choose on fees and perks instead. The APR only matters for the balance you carry from one month to the next, and that is what this table ranks.`);
 
   if (f.interestLow && f.interestHigh && f.low !== f.high) {
-    paras.push(`Keep a €2,000 balance for a year and the gap is easy to see. On the lowest-APR card we list, ${esc(f.low.lender)} ${esc(f.low.product)} at ${pct(f.low.apr)}, €2,000 held all year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate. On a ${pct(f.high.apr)} APR card with a ${pct(f.rateHigh)} purchase rate, it costs about ${eur0(f.interestHigh)}: ${eur0(f.interestHigh - f.interestLow)} more for the same balance. The €30 a year government stamp duty is separate. It is part of every card's APR, which is why the APR is higher than the purchase rate.`);
+    paras.push(`Keep a €2,000 balance for a year and the gap is easy to see. On the lowest-APR card we list, ${esc(f.low.lender)} ${esc(f.low.product)} at ${pct(f.low.apr)}, €2,000 held all year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate. On ${esc(cardName(f.high))}, which has the highest purchase rate at ${pct(f.rateHigh)}, it costs about ${eur0(f.interestHigh)}: ${eur0(f.interestHigh - f.interestLow)} more for the same balance. The €30 a year government stamp duty is separate. It is normally part of the APR, which is one reason the APR is higher than the purchase rate.${f.dutyNote ? ` ${esc(f.dutyNote)}.` : ""}`);
   }
 
   if (f.count22) {
@@ -125,21 +125,24 @@ const standardApr = (c) => {
 };
 
 // Short answer under the H1: one card per use, by the same rules as the picks
-// below it. Cards being withdrawn are never the travel pick.
+// below it. Student-only cards are left out, and cards being withdrawn are
+// never the travel pick.
 function cardsAnswer() {
   const f = cardFacts(data);
-  const cards = data.cardsData.cards.filter((c) => typeof c.apr === "number");
+  const cards = data.cardsData.cards.filter((c) => typeof c.apr === "number" && !c.student);
   const top = (months) => cards.filter(months).sort((a, b) => months(b) - months(a) || a.apr - b.apr)[0];
   const bt = top((c) => months(c.balanceTransferOffer, BT_ZERO));
   const buy = top(purchaseMonths);
-  const cash = cards.find((c) => /cash ?back \d/i.test(c.notes || ""));
+  // Highest headline cashback rate.
+  const cashRate = (c) => Number(/cash ?back ([\d.]+)%/i.exec(c.notes || "")?.[1] || 0);
+  const cash = top(cashRate);
   const travel = cards.find((c) => !c.withdrawn && /travel insurance/i.test(c.notes || ""));
   const within = /within (\d+) days/i.exec(bt?.balanceTransferOffer || "")?.[1];
   const rows = [
     f.low && ["Carrying a balance", f.low, `the lowest APR we list, ${pct(f.low.apr)}.`],
     bt && ["Balance transfers", bt, `0% for ${months(bt.balanceTransferOffer, BT_ZERO)} months${within ? ` if you move the balance within ${within} days` : ""}, then ${standardApr(bt)}.`],
     buy && ["Purchases", buy, `0% for ${purchaseMonths(buy)} months, then ${standardApr(buy)}.`],
-    cash && ["Cashback", cash, `${sentence(cash.notes, /cash ?back \d/i).replace(/^cash ?back (\S+)/i, "$1 back")}; ${sentence(cash.notes, /salary/i).toLowerCase()}.`],
+    cash && ["Cashback", cash, `${[sentence(cash.notes, /cash ?back \d/i).replace(/^cash ?back (\S+)/i, "$1 back"), sentence(cash.notes, /salary/i).toLowerCase()].filter(Boolean).join("; ")}.${purchaseRates(cash) ? ` Clear it every month: its purchase rate is ${pct(purchaseRates(cash)[1])}.` : ""}`],
     travel && ["Travel", travel, `includes ${sentence(travel.notes, /travel insurance/i).toLowerCase()}; ${feeText(travel)}, ${sentence(travel.notes, /salary/i).toLowerCase()}.`],
   ].filter(Boolean);
   return `<div class="answer-first"><span class="answer-label">Short answer</span><p>The best credit card in Ireland depends on how you use it:</p><ul>${rows.map(([use, c, why]) => `
@@ -201,7 +204,7 @@ function cardPicks() {
 
   const noFee = cards.filter((c) => !c.annualFee);
   const fee = cards.filter((c) => c.annualFee).sort((a, b) => b.annualFee - a.annualFee);
-  picks.push(["Everyday spending you clear in full", `${noFee.length} of ${cards.length} cards with no annual fee`, `If you repay in full each month you pay no interest on any card, so the fee matters more than the APR.${fee.length ? ` Only ${fee.map((c) => `${cardName(c)} (${feeText(c)})`).join(" and ")} charge${fee.length === 1 ? "s" : ""} one.` : ""} Every card also carries €30 government stamp duty a year.`]);
+  picks.push(["Everyday spending you clear in full", `${noFee.length} of ${cards.length} cards with no annual fee`, `If you repay in full each month you pay no interest on any card, so the fee matters more than the APR.${fee.length ? ` Only ${fee.map((c) => `${cardName(c)} (${feeText(c)})`).join(" and ")} charge${fee.length === 1 ? "s" : ""} one.` : ""} Every card also carries €30 government stamp duty a year${f.dutyNote ? `, though ${f.dutyNote}` : ""}.`]);
 
   const items = picks.map(([need, card, text, extra = ""]) => `      <div class="card-pick">
         <h3>${esc(need)}</h3>
@@ -338,8 +341,8 @@ const LOWEST_Q = "Which Irish credit card has the lowest overall cost?";
 function lowestCostAnswer() {
   const f = cardFacts(data);
   if (!f.interestLow || !f.interestHigh || f.low === f.high) return null;
-  const fee = f.low.annualFee ? `a €${f.low.annualFee} annual fee on top of the €30 government stamp duty` : "no annual fee, but like every Irish card it carries €30 a year in government stamp duty, which is on top of that interest";
-  return `If you carry a balance, ${f.low.lender} ${f.low.product} is the cheapest Irish credit card we list, at ${pct(f.low.apr)} APR. Keeping €2,000 on it for a year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, against about ${eur0(f.interestHigh)} at the ${pct(f.rateHigh)} purchase rate of a ${pct(f.high.apr)} APR card. It has ${fee}. If you clear your balance in full every month, you pay no interest on any card, so compare fees and perks instead. Rates checked ${longDate(f.checked)}.`;
+  const fee = f.low.annualFee ? `a €${f.low.annualFee} annual fee on top of the €30 government stamp duty` : "no annual fee, but it carries €30 a year in government stamp duty, which is on top of that interest";
+  return `If you carry a balance, ${f.low.lender} ${f.low.product} is the cheapest Irish credit card we list, at ${pct(f.low.apr)} APR. Keeping €2,000 on it for a year costs about ${eur0(f.interestLow)} in interest at its ${pct(f.rateLow)} purchase rate, against about ${eur0(f.interestHigh)} at the ${pct(f.rateHigh)} purchase rate of ${cardName(f.high)}. It has ${fee}. If you clear your balance in full every month, you pay no interest on any card, so compare fees and perks instead. Rates checked ${longDate(f.checked)}.`;
 }
 function withLowestCost(html) {
   const text = lowestCostAnswer();

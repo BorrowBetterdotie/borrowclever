@@ -24,7 +24,7 @@ export const CCPC_CARDS_URL = "https://compare.ccpc.ie/credit-card/get-credit-ca
 export const CCPC_AMOUNT = 10000;
 export const CCPC_TERM_YEARS = 5;
 const CCPC_LOAN_TYPE_ID = 5; // personal loans — confirmed by content in docs/ccpc-endpoint-notes.md
-const CCPC_CARD_TYPE_ID = 3; // credit cards (4 = student cards, not tracked)
+const CCPC_CARD_TYPE_ID = 3; // credit cards (includes the student cards)
 
 async function postJsonArray(url, body) {
   let res;

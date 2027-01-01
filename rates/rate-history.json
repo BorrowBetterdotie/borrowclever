@@ -708,13 +708,17 @@
         "revolut-card": 17.99,
         "boi-card-platinum": 19.6,
         "boi-card-affinity": 20.2,
+        "boi-card-student": 20.2,
+        "aib-card-student": 20.5,
         "boi-card-classic": 22.1,
         "ptsb-card-ice": 22.53,
         "boi-card-aer": 22.7,
         "aib-card-be": 22.9,
         "anpost-card-classic": 22.9,
         "anpost-card-flex": 15.7,
-        "avant-card-one": 22.9
+        "avant-card-everyday": 22.9,
+        "avant-card-one": 22.9,
+        "avant-card-reward": 22.9
       },
       "savings": {
         "trading212-cash-instant": 2.8,

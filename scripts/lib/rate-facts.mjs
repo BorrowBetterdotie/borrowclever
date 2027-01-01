@@ -126,7 +126,10 @@ export function cardFacts(d) {
   // Highest APR; on a tie, the card with the highest purchase rate.
   const high = [...cards].sort((a, b) => b.apr - a.apr || (purchaseRates(b)?.[1] ?? 0) - (purchaseRates(a)?.[1] ?? 0))[0] || null;
   const balance = 2000;
+  // Cards whose issuer refunds the stamp duty, so their APR doesn't include it.
+  const refunded = cards.filter((c) => c.stampDutyRefunded).map((c) => `${c.lender} ${c.product}`);
   return {
+    dutyNote: refunded.length ? `${refunded.join(" and ")} refund${refunded.length === 1 ? "s" : ""} it` : "",
     checked: d.cardsData.meta.last_full_review,
     count: cards.length,
     low, high, balance,

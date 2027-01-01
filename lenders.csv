@@ -18,10 +18,14 @@ AIB,Platinum Visa,https://www.aib.ie/our-products/credit-cards/platinum-visa-car
 Revolut,Credit Card,https://www.revolut.com/en-IE/,apr,revolut-card,card|Revolut|Revolut Credit Card,revolut-credit-card
 Bank of Ireland,Platinum Advantage,https://personalbanking.bankofireland.com/borrow/credit-cards/platinum-advantage-card/features-benefits/,apr,boi-card-platinum,card|Bank of Ireland|Platinum Advantage Credit Card,boi-platinum-advantage
 Bank of Ireland,Affinity,https://personalbanking.bankofireland.com/borrow/credit-cards/affinity-cards/features-benefits/,apr,boi-card-affinity,,boi-affinity
+Bank of Ireland,Student,https://personalbanking.bankofireland.com/borrow/credit-cards/student-credit-card/features-benefits/,apr,boi-card-student,card|Bank of Ireland|Student Credit Card,boi-student
 Bank of Ireland,Classic,https://personalbanking.bankofireland.com/borrow/credit-cards/classic-credit-card/,apr,boi-card-classic,card|Bank of Ireland|Classic Credit Card,boi-classic
 PTSB,Ice Visa,https://www.ptsb.ie/everyday-banking/credit-cards/ice-visa-credit-card/,apr,ptsb-card-ice,card|ptsb|ICE Visa Credit Card,ptsb-ice
 Bank of Ireland,Aer Credit Card,https://personalbanking.bankofireland.com/borrow/credit-cards/aer-credit-card/travel-rewards/,apr,boi-card-aer,card|Bank of Ireland|Aer Credit Card,boi-aer
 AIB,'be',https://www.aib.ie/our-products/credit-cards/be-visa-card,apr,aib-card-be,card|AIB|be Visa Card,aib-be
+AIB,Student Visa,https://www.aib.ie/our-products/credit-cards/student-visa-card,apr,aib-card-student,card|AIB|AIB Student Visa Card,aib-student
 An Post Money,Classic,https://www.anpost.com/Money/Credit-Card,apr,anpost-card-classic,card|An Post Money|An Post Money Classic Credit Card,anpost-classic
 An Post Money,Flex,https://www.anpost.com/Money/Credit-Card,apr,anpost-card-flex,card|An Post Money|An Post Money Flex Credit Card,anpost-flex
 Avant Money,One Card,https://www.avantmoney.ie/credit-cards/one-card,apr,avant-card-one,card|Avant Money|One Card,avant-one-card
+Avant Money,Everyday+,https://www.avantmoney.ie/credit-cards/everydayplus,apr,avant-card-everyday,card|Avant Money|Everyday+,avant-everyday-plus
+Avant Money,Reward+,https://www.avantmoney.ie/credit-cards/rewardplus,apr,avant-card-reward,card|Avant Money|Reward+ Credit Card,avant-reward-plus

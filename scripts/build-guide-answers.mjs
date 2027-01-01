@@ -74,7 +74,7 @@ const ANSWERS = {
 
   "guides/representative-apr-explained-ireland.html": () => {
     if (!C.low || !C.high) return null;
-    return `Representative APR is the annual rate on a €1,500 balance repaid over 12 months, with the €30 government stamp duty included, so every Irish card is compared on the same basis. Irish cards currently range from ${pct(C.low.apr)} (${cardName(C.low)}) to ${pct(C.high.apr)}.`;
+    return `Representative APR is the annual rate on a €1,500 balance repaid over 12 months, with the €30 government stamp duty included, so Irish cards are compared on the same basis. Irish cards currently range from ${pct(C.low.apr)} (${cardName(C.low)}) to ${pct(C.high.apr)}.`;
   },
 
   "guides/seai-green-loan-eligibility.html": () => {

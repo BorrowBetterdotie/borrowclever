@@ -83,6 +83,34 @@
       "notes": "Charity-linked cards."
     },
     {
+      "id": "boi-student",
+      "lender": "Bank of Ireland",
+      "product": "Student",
+      "icon": "BOI",
+      "iconCls": "boi",
+      "network": "Mastercard",
+      "purchaseRate": "14.54%",
+      "apr": 20.2,
+      "balanceTransferOffer": null,
+      "annualFee": 0,
+      "notes": "0% on purchases for 6 months for new customers. Worldwide travel insurance. Full-time students, and graduates for 2 years after finishing; needs a Bank of Ireland student or graduate current account held for 6 months. Credit limit €600 in years 1 and 2, up to €1,000 after.",
+      "student": true
+    },
+    {
+      "id": "aib-student",
+      "lender": "AIB",
+      "product": "Student",
+      "icon": "AIB",
+      "iconCls": "aib",
+      "network": "Visa",
+      "purchaseRate": "14.85%",
+      "apr": 20.5,
+      "balanceTransferOffer": null,
+      "annualFee": 0,
+      "notes": "3.83% (variable) on purchases for the first 12 months. Full-time third-level students with an AIB Student Plus Account only. Credit limit up to €1,000.",
+      "student": true
+    },
+    {
       "id": "boi-classic",
       "lender": "Bank of Ireland",
       "product": "Classic",
@@ -149,6 +177,20 @@
       "notes": null
     },
     {
+      "id": "avant-everyday-plus",
+      "lender": "Avant Money",
+      "product": "Everyday+",
+      "icon": "AVANT",
+      "iconCls": "avant",
+      "network": "Mastercard",
+      "purchaseRate": "20.8%",
+      "apr": 22.9,
+      "balanceTransferOffer": "0% on balance transfers for 6 months (must transfer within 90 days of opening), then reverts to 20.8% standard rate.",
+      "annualFee": 0,
+      "notes": "Cashback 5% on groceries and fuel at selected retailers for the first 12 months, then 1%, and 0.1% on other spending (max €25 a month). €30 stamp duty refunded.",
+      "stampDutyRefunded": true
+    },
+    {
       "id": "avant-one-card",
       "lender": "Avant Money",
       "product": "One Card",
@@ -160,6 +202,19 @@
       "balanceTransferOffer": "0% on balance transfers for 9 months (must transfer within 90 days of opening), then reverts to 16.8% standard rate.",
       "annualFee": 0,
       "notes": "Also 0% on purchases (3 mths) & 0% on money transfers (12 mths). €150 cashback on a €1,000+ balance transfer. One of Ireland's longest 0% BT windows."
+    },
+    {
+      "id": "avant-reward-plus",
+      "lender": "Avant Money",
+      "product": "Reward+",
+      "icon": "AVANT",
+      "iconCls": "avant",
+      "network": "Mastercard",
+      "purchaseRate": "16.8%",
+      "apr": 22.9,
+      "balanceTransferOffer": null,
+      "annualFee": 0,
+      "notes": "€150 cashback if you spend €500 in each of the first three months. 25% of purchase interest refunded, up to €24 a month."
     }
   ]
 }

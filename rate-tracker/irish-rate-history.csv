@@ -379,10 +379,14 @@ date,category,lender,product,rate_pct,id
 2027-01-01,card,Revolut,Revolut Credit Card,17.99,revolut-card
 2027-01-01,card,Bank of Ireland,Bank of Ireland Platinum Advantage,19.6,boi-card-platinum
 2027-01-01,card,Bank of Ireland,Bank of Ireland Affinity,20.2,boi-card-affinity
+2027-01-01,card,Bank of Ireland,Bank of Ireland Student,20.2,boi-card-student
+2027-01-01,card,AIB,AIB Student Visa,20.5,aib-card-student
 2027-01-01,card,Bank of Ireland,Bank of Ireland Classic,22.1,boi-card-classic
 2027-01-01,card,PTSB,PTSB Ice Visa,22.53,ptsb-card-ice
 2027-01-01,card,Bank of Ireland,Bank of Ireland Aer Credit Card,22.7,boi-card-aer
 2027-01-01,card,AIB,AIB 'be',22.9,aib-card-be
 2027-01-01,card,An Post Money,An Post Money Classic,22.9,anpost-card-classic
 2027-01-01,card,An Post Money,An Post Money Flex,15.7,anpost-card-flex
+2027-01-01,card,Avant Money,Avant Money Everyday+,22.9,avant-card-everyday
 2027-01-01,card,Avant Money,Avant Money One Card,22.9,avant-card-one
+2027-01-01,card,Avant Money,Avant Money Reward+,22.9,avant-card-reward
