@@ -1,6 +1,6 @@
 // scripts/lib/listings.mjs
 // Rules shared by every kind of company listing (One Stop Shops, car
-// services, home energy):
+// services, home energy, travel):
 // nothing is published until the company has approved its wording, listings come
 // off after their last day, and they are alphabetical and labelled.
 
@@ -18,7 +18,8 @@ const isHttps = (s) => { try { return new URL(s).protocol === "https:"; } catch 
 /**
  * Throws, naming the entry, if any listing is incomplete or malformed.
  * `prefix` starts every slug, `extra(l, fail)` checks fields only this kind of
- * listing has, and `dates` names any further dates an approved entry needs.
+ * listing has, and `dates` (a list, or a function of the entry) names any
+ * further dates an approved entry needs.
  */
 export function validateListings(listings, { file, prefix, extra = () => {}, dates = [] }) {
   const seen = new Set();
@@ -33,7 +34,8 @@ export function validateListings(listings, { file, prefix, extra = () => {}, dat
     if (!PLACEMENTS.includes(l.placement)) fail(`placement must be ${PLACEMENTS.join(" or ")}`);
     extra(l, fail);
     if (l.approvedOn == null) continue; // a draft: dates are filled in on approval
-    for (const k of ["approvedOn", ...dates, "startsOn", "endsOn"]) if (!isDate(l[k])) fail(`${k} must be a YYYY-MM-DD date`);
+    const more = typeof dates === "function" ? dates(l) : dates;
+    for (const k of ["approvedOn", ...more, "startsOn", "endsOn"]) if (!isDate(l[k])) fail(`${k} must be a YYYY-MM-DD date`);
     if (l.endsOn < l.startsOn) fail("endsOn is before startsOn");
     if (l.startsOn < l.approvedOn) fail("startsOn is before approvedOn");
   }

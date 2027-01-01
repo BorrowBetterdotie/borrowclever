@@ -116,7 +116,8 @@ jobs:
           node scripts/build-guide-answers.mjs
           # Takes ended One Stop Shop listings off the SEAI guide.
           node scripts/build-one-stop-shops.mjs
-          # Keeps the listing disclosures in step with the loans-for pages.
+          # Takes ended travel listings off the Aer card guide, and keeps the
+          # listing disclosures in step with the loans-for pages.
           node scripts/build-listing-disclosures.mjs
           # /llms.txt carries the headline rates and their checked dates.
           node scripts/build-llms-txt.mjs
